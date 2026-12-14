@@ -69,11 +69,12 @@
     box.append(link(lead.company,url),node('p',lead.reason+(date?' · filed '+date:'')+' · verify before outreach'));box.lastChild.className='contact-lead-note';
     research.append(box);
    }
-   if(state.textContent&&record.state==='NJ'){
+   if(state.textContent&&['NJ','PA','FL'].includes(record.state)){
     const address=V().parcel(record).address;
     const hasNumber=/^\d/.test(String(address||'').trim());
     const name=hasNumber?[address,record.municipality,record.state].filter(Boolean).join(', '):Number.isFinite(record.lat)&&Number.isFinite(record.lon)?record.lat+','+record.lon:'';
-    research.append(link('Check NJ business filings','https://www.njportal.com/DOR/BusinessNameSearch/'));
+    const registry={NJ:['Check NJ business filings','https://www.njportal.com/DOR/BusinessNameSearch/'],PA:['Check PA business filings','https://file.dos.pa.gov/search/business'],FL:['Check Florida business filings','https://search.sunbiz.org/Inquiry/CorporationSearch/ByName']}[record.state];
+    research.append(link(registry[0],registry[1]));
     if(name)research.append(link(hasNumber?'Find businesses at the parcel address':'Open parcel location for business research','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)));
    }
   }
