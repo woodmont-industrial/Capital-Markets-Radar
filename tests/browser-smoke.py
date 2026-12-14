@@ -223,6 +223,28 @@ try:
         assert 'asking sale price per building square foot' in natural.locator('#agentLog').inner_text()
         assert 'current sale availability' in natural.locator('#resultInfo').inner_text()
         assert 'remain unverified' in natural.locator('#agentLog .bot').last.inner_text()
+        # Exact live regression prompt: the acquisition qualifiers must be visible above the same GIS-only candidates.
+        basic='Find industrial parcels at least 7 acres within 2 miles of Perth Amboy, NJ'
+        def submit_checked(q):
+            natural.fill('#agentPrompt',q)
+            natural.locator('#agentPrompt').press('Enter')
+            natural.wait_for_function('!document.querySelector("#agentForm button[type=submit]").disabled && PublicRadarBridge.getMeta().complete')
+        submit_checked(basic)
+        baseline=natural.evaluate('PublicRadarBridge.getResults().map(r=>r.key)')
+        assert baseline, 'The fixture must return industrial candidates for the baseline'
+        submit_checked(basic+' that are for sale and have not traded in the last three years, with verified seller contacts')
+        assert natural.evaluate('PublicRadarBridge.getResults().map(r=>r.key)')==baseline
+        checks=natural.locator('.chat-properties:not(.previous-search):not(.superseded) .search-criteria').last
+        assert checks.is_visible()
+        assert checks.locator('ul').first.locator('li').all_text_contents()==[
+            '2-mile search area · Perth Amboy, NJ','Assessment class: Industrial','Acreage: at least 7 acres']
+        assert checks.locator('ul').last.locator('li').all_text_contents()==[
+            'current sale availability','recorded sale and transfer history','verified seller or listing-broker contacts']
+        assert 'Candidates only' in checks.inner_text()
+        assert checks.evaluate("e => Boolean(e.compareDocumentPosition(e.parentElement.querySelector('.chat-property-grid')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+        submit_checked('Find industrial parcels exactly 999 acres within 2 miles of Perth Amboy, NJ with verified seller contacts')
+        assert natural.evaluate('PublicRadarBridge.getResults().length')==0
+        assert 'verified seller or listing-broker contacts' in natural.locator('.chat-properties:not(.previous-search):not(.superseded) .search-criteria').last.inner_text()
         natural.fill('#agentPrompt','Find warehouses about 6 acres near Edison NJ')
         natural.locator('#agentForm button[type=submit]').click()
         natural.wait_for_function('window.PublicRadarBridge.getMeta().complete && window.PublicRadarBridge.getSearch().acreage.op==="between"')

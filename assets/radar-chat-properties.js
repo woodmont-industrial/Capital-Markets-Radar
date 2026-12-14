@@ -4,16 +4,43 @@
   const P=window.RadarProperty,bridge=()=>window.PublicRadarBridge;
   const button=(label,action)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.addEventListener('click',action);return b;};
   const link=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
-  let lastRows=[],lastScan=null;
+  let lastRows=[],lastScan=null,criteriaScan=null,criteriaLocation=null;
+  function criteriaChecklist(meta,search){
+    const section=document.createElement('section');section.className='search-criteria';section.setAttribute('aria-label','Search criteria');
+    const group=(label,items)=>{
+      const heading=document.createElement('strong');heading.textContent=label;
+      const ul=document.createElement('ul');
+      for(const item of items){const li=document.createElement('li');li.textContent=item;ul.append(li);}
+      section.append(heading,ul);
+    };
+    const applied=[search.scope==='county'?search.countyLabel+' County, '+search.state+' (countywide)':search.radius+'-mile search area · '+(criteriaLocation||'selected map center')];
+    const type={industrial:'Industrial',multifamily:'Multifamily',vacant:'Vacant'}[search.type];
+    if(type)applied.push('Assessment class: '+type);
+    else applied.push('All assessment classes searched');
+    const a=search.acreage;
+    if(a?.op==='between')applied.push('Acreage: '+a.value+'–'+a.max+' acres');
+    else if(a&&(a.op!=='>='||a.value>0))applied.push('Acreage: '+({'>=':'at least','>':'more than','<':'under','<=':'at most','=':'exactly'}[a.op]||'')+' '+a.value+' acres');
+    if(search.year)applied.push('Published year built: '+(search.year.op==='<'?'before ':'after ')+search.year.value);
+    group(meta.complete?'Applied':'Applied to retrieved records',applied);
+    if(meta.unverified?.length){
+      group('Not verified · not used to filter',meta.unverified);
+      const note=document.createElement('p');note.textContent='Candidates only.'+(meta.unverified.includes('verified seller or listing-broker contacts')?' An on-site contact is not a verified seller or listing broker.':'');
+      section.append(note);
+    }
+    return section;
+  }
   function render(rows,meta){
     lastRows=rows.slice();lastScan=meta.scanId;
-    if(!rows.length)return;
+    if(meta.showCriteria){if(criteriaScan!==meta.scanId)criteriaLocation=meta.criteriaLocation;else criteriaLocation=meta.criteriaLocation||criteriaLocation;criteriaScan=meta.scanId;}
+    const search=!meta.subjectParcel&&!meta.selectedParcel&&!meta.yearUnknown&&criteriaScan===meta.scanId?bridge().getSearch():null;
+    if(!rows.length&&!search)return;
     const host=document.getElementById('agentLog'),section=document.createElement('section');section.className='agent-message bot chat-properties';
     host.dataset.scrollAnchor='';section.dataset.scan=String(meta.scanId);
-    const heading=document.createElement('strong');heading.textContent=meta.subjectParcel?(rows[0].subjectLabel||'Subject parcel'):meta.selectedParcel?'Selected parcel · search results retained':`${rows.length} ${meta.yearUnknown?'year not published — not year-filter matches':meta.complete?(rows.length===1?'property':'properties'):'partial results'} · ${meta.complete?'select a property below':'search incomplete; more properties may exist'}`;
+    const heading=document.createElement('strong');heading.textContent=meta.subjectParcel?(rows[0].subjectLabel||'Subject parcel'):meta.selectedParcel?'Selected parcel · search results retained':!rows.length?'No retrieved parcels matched the applied filters':`${rows.length} ${meta.yearUnknown?'year not published — not year-filter matches':meta.complete?(rows.length===1?'property':'properties'):'partial results'} · ${meta.complete?'select a property below':'search incomplete; more properties may exist'}`;
     section.append(heading);
+    if(search)section.append(criteriaChecklist(meta,search));
     const radiusNote=document.createElement('p');radiusNote.textContent=meta.scope==='county'?'Countywide search in '+meta.countyLabel+' County. No radius limit; rankings cover retrieved records only.': 'Parcels touching the search circle qualify. Distances are to a map reference point, so edge parcels can show a distance beyond the radius.';
-    let criteriaNote=null;if(meta.unverified?.length){criteriaNote=document.createElement('p');criteriaNote.textContent='Candidates only: '+meta.unverified.join(', ')+' remain unverified.';}
+    let criteriaNote=null;if(!search&&meta.unverified?.length){criteriaNote=document.createElement('p');criteriaNote.textContent='Candidates only: '+meta.unverified.join(', ')+' remain unverified.';}
     // A second list for the same search (for example the designated-tract matches after the full radius list) replaces
     // the first as the current one. The earlier list stays in the log, marked, so it is not mistaken for the answer.
     if(!meta.subjectParcel&&!meta.selectedParcel)for(const earlier of host.querySelectorAll('.chat-properties:not(.previous-search):not(.superseded):not(.subject-list)'))if(earlier.dataset.scan===section.dataset.scan){earlier.classList.add('superseded');const h=earlier.querySelector(':scope > strong');if(h)h.textContent='Earlier list — '+h.textContent;}
@@ -54,7 +81,7 @@
       }
       shown=end;more.hidden=shown>=rows.length;more.textContent=`Show more properties (${shown} of ${rows.length} shown)`;
     }
-    section.append(more,radiusNote);if(criteriaNote)section.append(criteriaNote);host.append(section);page();
+    if(rows.length)section.append(more,radiusNote);if(criteriaNote)section.append(criteriaNote);host.append(section);page();
     while(host.children.length>16)host.firstChild.remove();
     host.scrollTop=section.offsetTop-host.offsetTop;
   }

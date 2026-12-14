@@ -54,8 +54,8 @@ export function createHostedAssistant({apiKey=process.env.NIM_API_KEY,model=proc
     async answer(input,{identity='workspace',signal}={}){
       if(!configured)return {status:503,body:{error:'Result summaries are not available right now. Search and source links remain available.'}};
       const question=clean(input?.question,600),rows=sanitizedRecords(input?.records);
-      const allowedCriteria=new Set(['lease renewal dates','current sale availability','closed-sale comparables','asking price per building square foot','verified owner names','purchase budget matching','acquisition deadline feasibility','OZ 2 designation and tax eligibility']);
-      const unverifiedCriteria=Array.isArray(input?.unverifiedCriteria)?input.unverifiedCriteria.filter(value=>allowedCriteria.has(value)).slice(0,5):[];
+      const allowedCriteria=new Set(['lease renewal dates','current sale availability','recorded sale and transfer history','verified seller or listing-broker contacts','institutional ownership status','closed-sale comparables','asking price per building square foot','verified owner names','purchase budget matching','acquisition deadline feasibility','OZ 2 designation and tax eligibility']);
+      const unverifiedCriteria=Array.isArray(input?.unverifiedCriteria)?input.unverifiedCriteria.filter(value=>allowedCriteria.has(value)).slice(0,allowedCriteria.size):[];
       const total=Number(input?.totalCount),retrievedAt=clean(input?.retrievedAt,60);
       const partial=input?.scanComplete===false&&input?.scanStatus==='partial';
       const complete=input?.scanComplete===true&&(!input?.scanStatus||input.scanStatus==='complete');

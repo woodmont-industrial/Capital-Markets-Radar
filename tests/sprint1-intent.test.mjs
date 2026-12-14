@@ -63,3 +63,21 @@ for(const [county,state] of [['Palm Beach','FL'],['Broward','FL'],['Miami-Dade',
 test('county detection preserves city/address scope and handles missing state',()=>{assert.equal(parse('industrial in Edison NJ').countywide,false);assert.equal(parse('industrial over 10 acres near 7777 Southern Blvd Palm Beach County FL').countywide,false);assert.equal(parse('industrial over 10 acres in Monmouth County').state,'NJ');assert.equal(parse('industrial in Miami Dade County FL').countywide,true);assert.equal(parse('industrial near Miami in Miami-Dade County FL').countywide,false);});
 
 for(const q of ['QOZ?','qoz?','OZ?','opp zone?','Is the first one in an OZ?','Is the selected parcel nominated?'])test('OZ shorthand routes to source verification: '+q,()=>{assert.equal(parse(q).questionOZ,true);assert.equal(parse(q).search,false);});
+
+test('acquisition prompt keeps GIS filters while identifying evidence gaps',()=>{
+ const p=parse('Find industrial parcels at least 7 acres within 2 miles of Perth Amboy, NJ that are for sale and have not traded in the last three years, with verified seller contacts');
+ assert.equal(p.search,true);assert.equal(p.type,'industrial');assert.equal(p.acres,7);assert.equal(p.radius,2);
+ assert.equal(p.forSale,true);assert.equal(p.questionTradeHistory,true);assert.equal(p.questionSellerContacts,true);assert.equal(p.year,null);
+});
+test('trade dates do not become construction dates',()=>{
+ const p=parse('Find industrial parcels in Edison NJ sold after 2023');
+ assert.equal(p.questionTradeHistory,true);assert.equal(p.year,null);
+ const built=parse('Find industrial parcels in Edison NJ built before 1990 that have not sold in 3 years');
+ assert.equal(built.questionTradeHistory,true);assert.equal(built.year?.value,1990);
+});
+test('simple parcel searches do not invent acquisition evidence requirements',()=>{
+ const p=parse('Find multifamily parcels under 3 acres within 2 miles of Edison, NJ');
+ assert.equal(p.questionTradeHistory,false);assert.equal(p.questionSellerContacts,false);assert.equal(p.questionInstitutionalOwner,false);assert.equal(p.type,'multifamily');
+ const owner=parse('Find non-institutional industrial parcels in Edison NJ with the listing broker');
+ assert.equal(owner.questionInstitutionalOwner,true);assert.equal(owner.questionSellerContacts,true);
+});
