@@ -238,3 +238,14 @@ body.radar-v34 a.executive-route{display:flex;align-items:center;justify-content
 body.radar-v34 a.executive-route::after{content:"↗";color:var(--accent)}
 body.radar-v34 a.executive-route:is(:hover,:focus-visible){border-color:var(--accent);background:var(--raise)}
 body.radar-v34 .executive-route-note{margin:0;color:var(--muted);font-size:.86em}
+
+/* Play: contacts shown in the recommendation, coverage line and sourced-contact filter */
+body.radar-v34 .property-play-coverage{margin:6px 0;color:#fff;font-weight:650}
+body.radar-v34 .property-play-coverage:empty{display:none}
+body.radar-v34 .property-play-only{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;cursor:pointer}
+body.radar-v34 .property-play-only input{width:20px;height:20px;accent-color:var(--accent)}
+body.radar-v34 .property-play-contacts{display:grid;gap:8px;margin:10px 0}
+body.radar-v34 .property-play-contacts h5{margin:0;font-size:1em;color:#fff}
+body.radar-v34 .property-play-contact{display:grid;gap:6px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
+body.radar-v34 .property-play-contact p{margin:0;color:var(--muted)}
+body.radar-v34 .property-play-contact strong{color:#fff}

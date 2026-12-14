@@ -57,7 +57,7 @@
     }
     list.append(box);
    }
-   const hasOtherContact=host.parentElement?.querySelector('.executive-contact-actions a:is([href^="tel:"],[href^="mailto:"])');
+   const hasOtherContact=host.parentElement?.querySelector('.executive-contact-actions a:is([href^="tel:"],[href^="mailto:"]), .executive-contact-actions .executive-vault-contact');
    state.textContent=problem||(seen.size||hasOtherContact?'':result?'No contact found yet':'');
    const leads=[...(result?.leads||[]),...facilityLeads(record)];
    for(const lead of leads){
