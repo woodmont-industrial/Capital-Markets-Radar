@@ -1,6 +1,6 @@
 # Capital Radar
 
-A map-first property research workspace using public GIS in New Jersey, selected Florida counties, and prepared Lehigh/Northampton PA county adapters. PA live service verification remains pending because the execution environment blocks those county hosts. Open the [GitHub Pages app](https://prcasley.github.io/capital-radar/). Public services can be incomplete or unavailable; assessment records do not establish title, zoning approval or availability for sale.
+A map-first property research workspace built on public parcel records for New Jersey, selected South Florida counties and Northampton County, PA. The live app is this repository's GitHub Pages site (the address is on the repository home page). For what has been checked, who maintains it and where contact leads come from, see [current status, ownership and data terms](docs/STATUS_AND_DATA_TERMS.md). Public services can be incomplete or unavailable; assessment records do not establish title, zoning approval or availability for sale.
 
 ## Available now
 
@@ -11,6 +11,7 @@ A map-first property research workspace using public GIS in New Jersey, selected
 - Persistent assemblies of up to 30 parcels, reported-acreage sums, geometry connectivity/overlap checks, and CSV/GeoJSON exports preserving polygon holes. No inferred legal adjacency or unique land-area claim.
 - Read-only local CSV comp imports, nearby comparison (default three miles) and closed-sale price per building square foot when both price and building area exist. Asking prices and leases remain separate. No transaction dataset or live listing feed is bundled.
 - Ordered field trips, notes, photos, backups and printable HTML/PDF field packs with parcel imagery. Dated organization observations and manual screening notes can accompany the selected property.
+- Deal pipeline bridge: export results as a CSV in your pipeline's own column layout, leave out deals already in the pipeline, and lay a listings export over the map. See the [pipeline bridge guide](docs/PIPELINE_BRIDGE.md).
 - Optional hosted summaries through an authenticated server. Executives see a property-research workflow; API keys remain on the server and no model is downloaded. Static Pages searches work without that backend.
 
 See the [October 28 CEO acceptance review](docs/CEO_REVIEW_2026-10-28.md), [executive acquisition tests](docs/EXECUTIVE_ACQUISITION_QA.md), [free sources, restored features and paid-data gaps](docs/FREE_SOURCES_AND_FEATURES.md), [coverage](docs/PUBLIC_DATA_COVERAGE.md), [chat examples](docs/CHAT_GUIDE.md), and [field packs](docs/FIELD_PACKS.md).
