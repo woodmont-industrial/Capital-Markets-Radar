@@ -102,7 +102,7 @@
     const links=make('p',null,'v34-downloads');for(const [href,label] of [['assets/data/nj-tract-coverage.csv','NJ 130-tract coverage report (CSV)'],['assets/data/nj-parcel-research.csv','NJ parcel research (CSV)'],['assets/data/oz2-designations.json','Treasury OZ 2.0 designations, NJ & FL (JSON)']]){const a=make('a',label);a.href=href;a.download='';if(href.endsWith('/nj-tract-coverage.csv'))a.id='v34PublishedTractCoverage';links.append(a);}extra.append(links);}
   }
   const lock=$('lockRadar');if(lock){lock.classList.add('v34-vault-pill');top.append(lock);}
-  const lockLabel=()=>{if(lock)lock.textContent=window.RadarExecutiveVault?.isVaultUnlocked?.()?'🔓 Contacts open · Lock':'Lock screen';};document.addEventListener('radar:vault-state',lockLabel);lockLabel();
+  const lockLabel=()=>{if(lock)lock.textContent=window.RadarExecutiveVault?.isVaultUnlocked?.()?'🔓 Lock Radar':'Lock Radar';};document.addEventListener('radar:vault-state',lockLabel);lockLabel();if(lock)lock.title='Locks the whole site. You will need the entry code to get back in.';
   const agent=document.querySelector('.radar-agent');agent.classList.add('v34-ask');
   const chips=document.querySelector('.agent-suggestions');chips.replaceChildren();
   // Quick chips search the area chosen in the filter drawer; each sends a plain-language request the search already understands.
