@@ -29,8 +29,8 @@ CASES = [
     ('coordinates on a road', [('26.6797, -80.1733', ['did not pick one'], ['Tell me a town'])], None),
     ('Google Maps link', [('https://www.google.com/maps/place/7777+Southern+Blvd,+West+Palm+Beach,+FL+33411', ['7777 Southern Blvd'], ['Tell me a town'])], None),
     ('pasted broker email', [('I hope all is well, I know this property owner VERY well, I have transacted with him in the past. He has 6.05 AC at 7777 Southern Blvd West Palm Beach, he would sell for ~$14M. Zoning has been changed from Agriculture to Industrial. What do you think?', ['pulled the property address', 'cannot be confirmed from public records'], ['Tell me a town'])], None),
-    ('statewide request', [('cold storage over 100000 sf in New Jersey', ['Statewide searches are not available'], ['Tell me a town'])], None),
-    ('other state named', [('Edison NY industrial', ['not connected'], [])], None),
+    ('statewide request', [('cold storage over 100000 sf in New Jersey', ['is a whole state', 'starting in Perth Amboy'], ['Tell me a town', 'Location lookup unavailable'])], None),
+    ('other state named', [('Edison NY industrial', ["can't search NY", 'not connected'], [])], None),
     ('follow-ups after a search', [
         ('Industrial over 5 acres in Edison NJ', ['Searching'], []),
         ('what about bigger ones', ['largest'], [CATCH_ALL]),
@@ -43,9 +43,9 @@ CASES = [
         ('start over', ['Cleared'], [CATCH_ALL])], None),
     ('OZ phrasings after a search', [
         ('Industrial over 5 acres in Camden NJ', ['Searching'], []),
-        ('QOZ?', ['nominat', 'opportunity'], [CATCH_ALL]),
-        ('is this in one of those new tax break zones', ['nominat', 'opportunity'], [CATCH_ALL]),
-        ('which ones get the tax benefit', ['nominat', 'opportunity'], [CATCH_ALL]),
+        ('QOZ?', ['nominat', 'opportunity', 'designated', 'OZ 2.0'], [CATCH_ALL]),
+        ('is this in one of those new tax break zones', ['nominat', 'opportunity', 'designated', 'OZ 2.0'], [CATCH_ALL]),
+        ('which ones get the tax benefit', ['nominat', 'opportunity', 'designated', 'OZ 2.0'], [CATCH_ALL]),
         ('explain that in plain english', ['eligib', 'nominat', 'designat', 'OZ'], [CATCH_ALL])], None),
     ('typed follow-up is not spliced', [('Industrial over 5 acres in Newark NJ', ['Searching'], []), ('TYPED:who owns the largest one', ['Checking published assessment names', 'Published assessment', 'No owner name'], ['acwho'])], None),
 ]
@@ -60,10 +60,10 @@ def run(url, only=None):
             if only and only.lower() not in name.lower():
                 continue
             ctx = browser.new_context(viewport={'width': 1440, 'height': 950})
-            ctx.add_init_script("sessionStorage.setItem('capital-radar-entry-v1','entered')")
             page = ctx.new_page(); errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(url, wait_until='networkidle', timeout=90000); page.wait_for_timeout(1500)
+            enter(page)
             status, detail = 'PASS', []
             for message, must_any, must_not in turns:
                 idle(page)
@@ -92,6 +92,16 @@ def run(url, only=None):
     return results
 
 
+def enter(page):
+    """Pass the entry screen through its real form, the way a visitor does."""
+    gate = page.locator('#accessGate')
+    if gate.count() and gate.is_visible():
+        page.fill('#accessPassword', os.environ.get('RADAR_ENTRY_CODE', 'WP123'))
+        page.click('#accessForm button')
+        page.wait_for_function("() => !document.documentElement.hasAttribute('data-radar-locked')", timeout=30000)
+    page.wait_for_selector('#agentPrompt', state='visible', timeout=30000)
+
+
 def idle(page, timeout=150):
     end = time.time() + timeout
     while time.time() < end and page.evaluate("()=>document.querySelector('#agentForm button[type=submit]').disabled"):
@@ -100,7 +110,7 @@ def idle(page, timeout=150):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--url', default='https://prcasley.github.io/capital-radar/')
+    parser.add_argument('--url', default=os.environ.get('RADAR_LIVE_URL', 'https://woodmont-industrial.github.io/Capital-Markets-Radar/'))
     parser.add_argument('--only')
     args = parser.parse_args()
     results = run(args.url, args.only)
