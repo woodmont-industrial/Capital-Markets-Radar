@@ -242,7 +242,7 @@
      sentence:rows.length+" returned source parcels from "+(meta.source||"a public GIS service")+
        ". "+y+" have a published construction year; "+absent+" have no usable acreage."+(rows.some(r=>r.acreageQuality==='computed-polygon')?" Broward acreage is computed from GIS polygons, not a published lot-size field or survey.":"")+
        (meta.quarantinedCount?" "+meta.quarantinedCount+" records excluded for source/geometry acreage conflicts; check the data-quality notice.":"")+
-       (acres.length?" Largest by available acreage: "+(acres[0].address||acres[0].id)+" ("+acres[0].acres.toFixed(2)+" ac).":""),
+       (acres.length?" Largest recorded lot: "+(acres[0].address||acres[0].id)+" ("+acres[0].acres.toFixed(2)+" ac). Lot size is not buildable land; large lots are often public land, wetlands or landfill.":""),
      meta
    };
  }

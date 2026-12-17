@@ -18,12 +18,22 @@
     // the first as the current one. The earlier list stays in the log, marked, so it is not mistaken for the answer.
     if(!meta.subjectParcel&&!meta.selectedParcel)for(const earlier of host.querySelectorAll('.chat-properties:not(.previous-search):not(.superseded):not(.subject-list)'))if(earlier.dataset.scan===section.dataset.scan){earlier.classList.add('superseded');const h=earlier.querySelector(':scope > strong');if(h)h.textContent='Earlier list — '+h.textContent;}
     if(meta.subjectParcel||meta.selectedParcel)section.classList.add('subject-list');
+    // List tools: an executive wants the biggest site first, and an acquisitions lead wants the list in a spreadsheet.
+    let list=rows;
+    if(rows.length>1&&!meta.subjectParcel&&!meta.selectedParcel){
+      const tools=document.createElement('div');tools.className='chat-list-tools';const note=document.createElement('span');note.className='chat-list-note';note.setAttribute('role','status');
+      const sort=button('Sort: largest first',()=>{const big=sort.dataset.order!=='size';sort.dataset.order=big?'size':'near';list=big?rows.slice().sort((x,y)=>(y.acres??-1)-(x.acres??-1)):rows;sort.textContent=big?'Sort: back to original order':'Sort: largest first';note.textContent=big?'Largest parcel first. Acreage is the recorded lot size, not buildable land.':'';grid.replaceChildren();shown=0;page();});
+      sort.classList.add('chat-list-sort');tools.append(sort);
+      const exporter=document.getElementById('pipelineExport');
+      if(exporter){const out=button('Export these '+rows.length+' to a spreadsheet',()=>{exporter.click();note.textContent='Downloading a CSV of the current results. Column layout and deal-tracker matching are under Data & Export.';});out.classList.add('chat-list-export');tools.append(out);}
+      tools.append(note);section.append(tools);
+    }
     const grid=document.createElement('div');grid.className='chat-property-grid';section.append(grid);
     let shown=0;
     const more=button('Show more properties',()=>page());
     function page(){
-      /* Simple view shows compact rows, so a page holds twice as many parcels. */const end=Math.min(rows.length,shown+(document.body.dataset.radarMode==='simple'?12:6));
-      for(const record of rows.slice(shown,end)){
+      /* Simple view shows compact rows, so a page holds twice as many parcels. */const end=Math.min(list.length,shown+(document.body.dataset.radarMode==='simple'?12:6));
+      for(const record of list.slice(shown,end)){
         let item;try{item=P.snapshot(record,meta);}catch{continue;}
         const article=document.createElement('article');article.className='chat-property-card';article.dataset.parcelKey=item.key;
         const title=document.createElement('h3');title.textContent=item.address||'Parcel '+item.id;
