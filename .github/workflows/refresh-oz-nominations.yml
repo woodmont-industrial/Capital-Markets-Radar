@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # npm test builds a throwaway contact vault, which needs this module.
+      - run: pip install cryptography
       - name: Test refresh integrity and failure handling
         run: python -m unittest discover -s tests -p 'test_oz_nomination_refresh.py'
       - name: Retrieve and validate NJ state nominations

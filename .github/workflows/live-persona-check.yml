@@ -10,7 +10,7 @@ permissions:
 jobs:
   persona:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,10 +22,15 @@ jobs:
         run: python scripts/live-persona-check.py
         env:
           RADAR_USE_MANAGED_CHROMIUM: '1'
+      - name: Try to break the published site (bad input, dropped connection, odd screen sizes)
+        if: always()
+        run: python scripts/live-break-check.py
+        env:
+          RADAR_USE_MANAGED_CHROMIUM: '1'
       - name: Save results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: live-persona-results
-          path: test-results/live-persona.json
+          path: test-results/live-*.json
           if-no-files-found: warn
