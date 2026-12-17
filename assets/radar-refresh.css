@@ -224,6 +224,11 @@ body.radar-v34 .pipeline-badge{display:inline-block;margin:0 0 6px;padding:2px 1
 body.radar-v34 .listing-popup,body.radar-v34 .listing-popup :is(strong,dl,dt,dd){color:#111!important}
 .listing-popup dt{font-weight:700}.listing-popup dd{margin:0;overflow-wrap:anywhere}
 
+/* Results list tools: sort and export sit above the cards. */
+body.radar-v34 .chat-list-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
+body.radar-v34 .chat-list-tools button{min-height:36px}
+body.radar-v34 .chat-list-note{flex:1 1 220px;font-size:13px;color:var(--rr-text-2,#d4d4d8)}
+@media(max-width:690px){body.radar-v34 .chat-list-tools button{flex:1 1 100%;min-height:44px}}
 /* Map right-click menu: dark card, white text (was white text on a pale button) */
 body.radar-v34 .radar-map-menu-popup .leaflet-popup-content-wrapper,body.radar-v34 .radar-map-menu-popup .leaflet-popup-tip{background:var(--panel)!important;color:#fff!important;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.6)}
 body.radar-v34 .radar-map-menu-popup .leaflet-popup-content{margin:12px}

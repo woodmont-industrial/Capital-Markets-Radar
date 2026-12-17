@@ -519,7 +519,7 @@
       if(!cand&&address&&fallback){usedQuery=fallback;usedFallback=true;cand=(await candidates(fallback)).find(c=>c.location&&Number.isFinite(c.location.x)&&Number.isFinite(c.location.y)&&Number(c.score)>=75&&(!expectedState||c.attributes?.RegionAbbr===expectedState));}
       if(!cand)throw Error("No confident US "+(address?'street address':'location')+" returned. Click directly on the map instead.");
       const state=String(cand.attributes?.RegionAbbr||"").toUpperCase();
-      if(!["FL","NJ","PA"].includes(state))throw Error("Address located in "+(state||"an unsupported state")+". Connected sources: FL, NJ and selected PA counties (Lehigh/Northampton).");
+      if(!["FL","NJ","PA"].includes(state))throw Error("The closest US match is in "+(state||"an unsupported state")+", outside coverage. Radar does not cover places outside the United States. Connected sources: FL, NJ and selected PA counties (Lehigh/Northampton).");
       const {x,y}=cand.location;
       if(!stateInBounds(y,x,state))throw Error("Address located outside verified layer extent.");
       clearResults();$("stateSelect").value=state; searchAnchor={lat:y,lon:x};traceMap('geocode-center',{targetZoom:13});map.setView([y,x],13,{animate:false});
@@ -528,7 +528,7 @@
       document.dispatchEvent(new CustomEvent("radar:location",{detail:{state,county:lastGeocodeCounty}}));
       status("Located "+cand.address+" in "+state+". Scan when ready; an address match is NOT a parcel verification.","success");
       return true;
-    }catch(e){status("Location lookup unavailable: "+errText(e),"warning");return false;}
+    }catch(e){const offline=navigator.onLine===false||/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e));status(offline?"Location lookup unavailable: the location service could not be reached. You may be offline. Check the connection and try again.":"Location lookup unavailable: "+errText(e),"warning");return false;}
   }
   function locateGPS(){
     return new Promise(resolve=>{

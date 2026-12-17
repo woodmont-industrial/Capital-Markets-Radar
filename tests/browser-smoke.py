@@ -380,7 +380,7 @@ try:
         assert 'Previous search' in pa.locator('.chat-properties').first.inner_text()
         pa.fill('#agentPrompt','Find industrial near Albany NY')
         pa.locator('#agentPrompt').press('Enter')
-        pa.wait_for_function('document.getElementById("agentLog").textContent.includes("Address located in NY")')
+        pa.wait_for_function('document.getElementById("agentLog").textContent.includes("The closest US match is in NY")')
         assert "Couldn't verify the requested location" not in pa.locator('#agentLog').inner_text()
         mode['paFail']=True
         pa.fill('#agentPrompt','Find industrial over 5 acres in Northampton County PA')
