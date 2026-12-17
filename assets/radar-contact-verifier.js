@@ -38,7 +38,9 @@ function addressMatch(address,candidate,range){
 }
 const phone=s=>String(s||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
 const safe=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};
-function parcel(r){return {id:r.id||r.parcelId,address:r.original?.PROP_LOC||r.facts?.PROP_LOC||r.address,city:r.original?.MUN_NAME||r.facts?.MUN_NAME||r.municipality,state:r.state||'NJ'};}
+// Records from county sources outside New Jersey may carry no municipality field; the town is then read from "street, town, ST".
+const townFromAddress=a=>{const parts=String(a||'').split(',').map(x=>x.trim()).filter(Boolean);return parts.length>=3?parts[parts.length-2]:'';};
+function parcel(r){const address=r.original?.PROP_LOC||r.facts?.PROP_LOC||r.address;return {id:r.id||r.parcelId,address,city:r.original?.MUN_NAME||r.facts?.MUN_NAME||r.municipality||townFromAddress(r.address),state:r.state||'NJ'};}
 // Age of the carrier's own filing (MCS-150), separate from when we downloaded it.
 function filingAge(value,now=Date.now()){const raw=String(value||'').trim();const iso=/^\d{8}$/.test(raw)?raw.slice(0,4)+'-'+raw.slice(4,6)+'-'+raw.slice(6,8):raw.slice(0,10);const t=Date.parse(iso);if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)||!Number.isFinite(t)||t>now)return {date:null,days:null,status:'unknown'};const days=Math.floor((now-t)/86400000);return {date:iso,days,status:days>730?'old':'current'};}
 function verify(p,c,now=Date.now()){

@@ -24,6 +24,31 @@
   return !!window.RadarOwnerAuto?.getResearch(record.key)?.protectedName||
    [record.publishedOwner,record.ownership].some(owner=>owner?.protectedName||/protected|confidential/i.test(owner?.message||''));
  }
+ const validPhone=v=>/^\+?\d{10,15}$/.test(String(v).replace(/[^\d+]/g,'')),validEmail=v=>/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(String(v||''));
+ const protectedRecord=record=>restrictedRecord(record);
+ /* A saved contact counts as sourced when it has a well-formed phone or email and at least one source link. */
+ function hasSourcedContact(record){
+  if(protectedRecord(record))return false;
+  const vault=window.RadarExecutiveVault?.getExecutiveRecordForParcel?.(record.id);
+  if(vault){const fs=vault.fieldSources||{},has=v=>!!window.RadarExecutiveCardCore.https(fs[v]||Object.entries(fs).find(([k])=>k.toLowerCase()===String(v).toLowerCase())?.[1]);if([...(vault.phones||[]).filter(validPhone),...(vault.emails||[]).filter(validEmail)].some(has))return true;}
+  return (window.RadarOwnership?.reviewedContacts?.(record)?.length||0)>0;
+ }
+ /* Every exact-match contact for the parcel, with the role that says where the name came from and a link to its source. */
+ function contactList(record,vault,live){
+  const wrap=node('section');wrap.className='property-play-contacts';wrap.append(node('h5','Contacts for this parcel'));let count=0;
+  const add=(company,role,fields,sources,note)=>{const box=node('div');box.className='property-play-contact';box.append(node('strong',company||'Contact record'),node('p',role));if(note){const n=node('p',note);n.className='property-play-contact-note';box.append(n);}
+   for(const [type,value,needsReview] of fields){
+    // Same rule as the parcel card: a saved value with no source on file is shown for review, without a one-tap button.
+    if(needsReview){const t=node('span');t.className='executive-needs-review';t.append(node('strong',value),document.createTextNode(' · needs review'));box.append(t);continue;}
+    const digits=String(value).replace(/[^\d+]/g,''),a=node('a',type==='phone'?'Call '+value:'Email '+value);a.className='executive-call';a.href=type==='phone'?'tel:'+digits:'mailto:'+value;box.append(a);}
+   for(const [label,url] of sources){const a=link(url,label);if(a)box.append(a);}wrap.append(box);count++;};
+  if(vault){const fs=vault.fieldSources||{},srcOf=v=>window.RadarExecutiveCardCore.https(fs[v]||Object.entries(fs).find(([k])=>k.toLowerCase()===String(v).toLowerCase())?.[1]);
+   const fields=[...(vault.phones||[]).filter(validPhone).slice(0,3).map(v=>['phone',v,!srcOf(v)]),...(vault.emails||[]).filter(validEmail).slice(0,2).map(v=>['email',v,!srcOf(v)])];
+   if(fields.length||vault.company)add(vault.company||vault.assessmentOwner?.name,(String(vault.evidenceRole||'Saved research lead').slice(0,90))+' · not a verified deed owner',fields,(vault.sourceUrls||[]).slice(0,2).map((u,i)=>['Contact source'+(i?' '+(i+1):''),u]),vault.officers?.length?vault.officers.slice(0,3).join(' · '):'');}
+  for(const c of live?.contacts||[]){const v=window.RadarContactVerifier.verify(record,c);if(!v.fields.length)continue;add(c.company,c.role,v.fields.map(f=>[f.type,f.value]),[...new Set(v.fields.map(f=>f.sourceUrl))].slice(0,1).map(u=>['Federal carrier filing',u]),v.filing.status==='old'?'Old federal filing ('+v.filing.date+') · confirm before calling':'');}
+  for(const c of window.RadarOwnership?.reviewedContacts?.(record)||[]){add(c.name,(c.role||'Reviewed contact')+' · reviewed by user',[c.phone&&validPhone(c.phone)?['phone',c.phone]:null,validEmail(c.email)?['email',c.email]:null].filter(Boolean),[['Reviewed contact source',c.sourceURL]]);}
+  return count?wrap:null;
+ }
  function leaseRecords(data){
   if(!Array.isArray(data?.leases)||data.leases.length>5000)throw Error('Use a lease file with up to 5,000 records.');
   const records=new Map();
@@ -47,10 +72,16 @@
   const title=node('h3','Property search');title.id='propertyPlayTitle';
   const areaLabel=node('label','Market'),market=node('select');market.id='propertyPlayMarket';areaLabel.htmlFor=market.id;
   for(const [id,label] of markets)market.add(new Option(label,id));
+  // Play starts in the market the app is already showing (Perth Amboy / Central New Jersey on a first visit), not the first one in the list.
+  let marketChosen=false;const followApp=()=>{if(marketChosen||run)return;const current=$('market')?.value;market.value=markets.some(([id])=>id===current)?current:'njcentral';};
+  followApp();$('market')?.addEventListener('change',followApp);
   const controls=node('div');controls.className='property-play-controls';
   const live=node('p','Searches for industrial parcels of at least 2 acres within 3 miles.');live.setAttribute('role','status');
   const play=button('▶ Play this market',start),stop=button('Stop',()=>run?.abort());stop.disabled=true;
   const previous=button('Previous parcel',()=>open(pick-1)),next=button('Next parcel',()=>open(pick+1));
+  const contactCoverage=node('p');contactCoverage.className='property-play-coverage';contactCoverage.setAttribute('role','status');
+  const onlyLabel=node('label'),only=node('input');only.type='checkbox';only.id='propertyPlayOnlyContacts';onlyLabel.className='property-play-only';onlyLabel.hidden=true;onlyLabel.append(only,document.createTextNode(' Only show parcels with a sourced contact'));
+  only.addEventListener('change',()=>{if(run||scanId===null||B().getMeta().scanId!==scanId)return;const meta=B().getMeta(),all=B().getResults(),pool=only.checked?all.filter(hasSourcedContact):all,ranked=window.RadarAcquisitionCore.build(pool,meta,{minAcres:minimum,limit});if(!ranked.rows.length)return;const known=new Map(rows.map(row=>[row.record.key,row]));rows=ranked.rows.map(row=>known.get(row.record.key)||row);Promise.all(rows.filter(row=>row.owner===undefined).map(row=>enrich(row,new AbortController().signal))).then(()=>{if(B().getMeta().scanId===scanId)open(0);});open(0);});
   const pager=node('div');pager.className='property-play-controls';pager.hidden=true;pager.append(previous,next);
   const result=node('article');result.className='property-play-result';result.hidden=true;
   const leasePanel=node('details'),leaseSummary=node('summary','Lease evidence');
@@ -70,7 +101,7 @@
    finally{if(id===leaseImport)file.value='';}
   });
   controls.append(areaLabel,market,play,stop);
-  panel.append(title,controls,live,result,pager,leasePanel);anchor.before(panel);
+  panel.append(title,controls,live,contactCoverage,onlyLabel,result,pager,leasePanel);anchor.before(panel);
   const shortcuts=node('div');shortcuts.className='property-play-shortcuts';
   const quickPlay=button('▶ Play',start),chooseMarket=button('Market',()=>{
    showPanel();
@@ -112,8 +143,9 @@
    fact('Recorded sale date',r.recordedSaleDate||'Not published');
    fact('Assessment owner',restricted?'Protected record':official?(checked.publishedName||checked.entityName||'Name not published'):checked?.message||'Source unavailable');
    fact('Lease expiration',lease?lease.expiration+' · imported evidence':'No lease evidence connected for this parcel');
-   fact('Contacts',restricted?'Protected record':vaultFields||reviewed||contactCount||carrier?.status==='ACTIVE'&&(carrier.businessPhone||carrier.email)?'Contact leads on the parcel card':row.contacts?.status||'No reviewed contact found in the connected sources');
+   fact('Contacts',restricted?'Protected record':vaultFields||reviewed||contactCount?'Shown below with role and source':carrier?.status==='ACTIVE'&&(carrier.businessPhone||carrier.email)?'On-site carrier lead on the parcel card':row.contacts?.status||'No saved or live contact for this parcel');
    result.replaceChildren(title,facts);
+   if(!restricted){const list=contactList(r,vault,row.contacts);if(list)result.append(list);}
    for(const source of [parcelSource,restricted?null:official,lease&&link(lease.sourceURL,'Imported lease source')])if(source)result.append(source);
    result.hidden=false;pager.hidden=false;previous.disabled=pick===0;next.disabled=pick===rows.length-1;
   }
@@ -123,7 +155,7 @@
    render();live.textContent='Recommendation '+(pick+1)+' of '+rows.length+' · '+market.selectedOptions[0].textContent+(B().getMeta().complete?'':' · partial source coverage');
   }
   function clear(){
-   rows=[];scanId=null;result.replaceChildren();result.hidden=true;pager.hidden=true;
+   rows=[];scanId=null;result.replaceChildren();result.hidden=true;pager.hidden=true;contactCoverage.textContent='';onlyLabel.hidden=true;
   }
   async function enrich(row,signal){
    const r=row.record;
@@ -142,12 +174,17 @@
    play.disabled=true;quickPlay.disabled=true;stop.disabled=false;market.disabled=true;
    try{
     const target=$('market');target.value=market.value;target.dispatchEvent(new Event('change'));
+    if(market.value==='njcentral')B().setCenter(40.5068,-74.2654,13);/* Central New Jersey searches from the Perth Amboy area, the app's default. */
     $('typeSelect').value='industrial';B().setRadius(radius);B().setAcreageFilter(minimum,'>=');
     live.textContent='Searching public parcel records in '+market.selectedOptions[0].textContent+'…';
     const search=B().scan({signal});scanId=B().getMeta().scanId;
     await search;
     if(signal.aborted||!unlocked()||B().getMeta().scanId!==scanId)return;
-    const meta=B().getMeta(),ranked=window.RadarAcquisitionCore.build(B().getResults(),meta,{minAcres:minimum,limit});
+    const meta=B().getMeta(),all=B().getResults(),withContact=all.filter(hasSourcedContact);
+    // Said up front: how many of every parcel returned (not only the top picks) have a saved contact with a source.
+    contactCoverage.textContent=all.length?(withContact.length?withContact.length+' of '+all.length+' parcels returned have a saved contact with a source.':'None of the '+all.length+' parcels returned here has a saved contact. Saved contacts cover other parcels; each card still offers public routes to a contact.')+(meta.complete?'':' Source coverage was partial, so this is not a market-wide count.'):'';
+    onlyLabel.hidden=!withContact.length;if(!withContact.length)only.checked=false;
+    const pool=only.checked?withContact:all,ranked=window.RadarAcquisitionCore.build(pool,meta,{minAcres:minimum,limit});
     if(!ranked.rows.length){
      live.textContent=meta.complete?'No qualifying parcels found in this search area.':'Search coverage was incomplete and no qualifying parcels were retrieved.';
      return;
@@ -167,7 +204,7 @@
    if(scanId===null||event.detail.scanId===scanId)return;
    run?.abort();clear();live.textContent='Map search changed. Press Play for new recommendations.';
   });
-  market.addEventListener('change',()=>{clear();live.textContent='Press Play to search '+market.selectedOptions[0].textContent+'.';});
+  market.addEventListener('change',()=>{marketChosen=true;clear();live.textContent='Press Play to search '+market.selectedOptions[0].textContent+'.';});
   function syncGate(){
    const open=unlocked();
    quickPlay.hidden=!open;chooseMarket.hidden=!open;

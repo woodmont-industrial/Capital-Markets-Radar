@@ -13,6 +13,15 @@
   return !!research?.protectedName||[record.publishedOwner,record.ownership].some(ownership=>
    !!ownership?.protectedName||/protected|confidential/i.test(ownership?.message||''));
  }
+ // Organization-style names only. A name that reads like a person or a family trust gets no contact-search routes.
+ const ORG=/\b(?:LLC|L\.?L\.?C\.?|INC\.?|CORP(?:ORATION)?\.?|LTD\.?|LLP|L\.?P\.?|CO\.?|COMPANY|PROPERTIES|PROPERTY|HOLDINGS?|REALTY|REAL ESTATE|ASSOCIATES|ASSOCIATION|PARTNERS(?:HIP)?|GROUP|ENTERPRISES?|INDUSTRIES|INDUSTRIAL|LOGISTICS|DEVELOPMENT|DEVELOPERS?|INVESTMENTS?|INVESTORS|MANAGEMENT|CAPITAL|VENTURES?|EQUITIES|FUND|REIT|BANK|TRANSPORT(?:ATION)?|TRUCKING|FREIGHT|WAREHOUS(?:E|ING)|STORAGE|SERVICES|SUPPLY|MFG|MANUFACTURING|TERMINALS?|AUTHORITY|COUNTY|TOWNSHIP|BOROUGH|CITY OF|STATE OF|CHURCH|SCHOOL|UNIVERSITY|HOSPITAL)\b/i;
+ const organizationName=name=>{const n=String(name||'').trim();return n.length>2&&ORG.test(n)&&!/\b(?:FAMILY|REVOCABLE|LIVING|PERSONAL|IRREVOCABLE)\s+TRUST\b/i.test(n)&&!/\b(?:ESTATE OF|ET\s?UX|ET\s?AL|H\/W|JTWROS)\b/i.test(n);};
+ const REGISTRY={NJ:['NJ business records (official)',()=>'https://www.njportal.com/DOR/BusinessNameSearch/'],PA:['PA business records (official)',()=>'https://file.dos.pa.gov/search/business'],FL:['Florida business records (official)',n=>'https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchNameOrder='+encodeURIComponent(n.toUpperCase().replace(/[^A-Z0-9]/g,''))+'&searchTerm='+encodeURIComponent(n)]};
+ function contactRoutes(name,record){const n=String(name||'').trim(),st=String(record?.state||'').toUpperCase(),place=[record?.municipality||record?.original?.MUN_NAME||'',st].filter(Boolean).join(' '),out=[];if(!n)return out;
+  const reg=REGISTRY[st];if(reg)out.push({label:reg[0],url:reg[1](n)});
+  if(/^[A-Z]{2}$/.test(st))out.push({label:'Officers and registered agent',url:'https://opencorporates.com/companies/us_'+st.toLowerCase()+'?q='+encodeURIComponent(n)});
+  out.push({label:'Search the web for a phone number',url:'https://www.google.com/search?q='+encodeURIComponent('"'+n+'" '+place+' phone')});return out;}
+
  function getPrimaryDisplayOwner(record,{historical=[],research=null,regulatory=null,sharedCount=0,usdot=null,epa=[]}={}){
   const o=record.publishedOwner||record.ownership;
   const isProtected=isProtectedRecord(record,research);
@@ -56,5 +65,5 @@
  return 'OZ reference only · not a Treasury designation check';
  }
  function ozBadges(r){const D=(typeof window!=='undefined'?window:globalThis).RadarOZ2Designations;if(!D?.isLoaded?.())return [];const o=r.ozObservations?.[r.state==='NJ'?'ozNJ':r.state==='FL'?'ozFL':'oz2']||r.ozObservation;if(!o||!['reference-intersection','reference-point-intersection'].includes(o.status))return [];if(r.state==='NJ'&&!(o.coverageBasis==='parcel-area'&&o.overlapPercent>=95))return [];const seen=new Set(),out=[];for(const t of o.tractDetails||[])for(const b of D.badges(t.geoid))if(!seen.has(b.text)){seen.add(b.text);out.push(b);}return out;}
- return {https,isProtectedRecord,getPrimaryDisplayOwner,numbers,oz,ozBadges,mailingText,ROLES};
+ return {https,isProtectedRecord,getPrimaryDisplayOwner,organizationName,contactRoutes,numbers,oz,ozBadges,mailingText,ROLES};
 });

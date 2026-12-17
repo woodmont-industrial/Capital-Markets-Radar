@@ -229,3 +229,28 @@ body.radar-v34 .chat-list-tools{display:flex;flex-wrap:wrap;align-items:center;g
 body.radar-v34 .chat-list-tools button{min-height:36px}
 body.radar-v34 .chat-list-note{flex:1 1 220px;font-size:13px;color:var(--rr-text-2,#d4d4d8)}
 @media(max-width:690px){body.radar-v34 .chat-list-tools button{flex:1 1 100%;min-height:44px}}
+/* Map right-click menu: dark card, white text (was white text on a pale button) */
+body.radar-v34 .radar-map-menu-popup .leaflet-popup-content-wrapper,body.radar-v34 .radar-map-menu-popup .leaflet-popup-tip{background:var(--panel)!important;color:#fff!important;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+body.radar-v34 .radar-map-menu-popup .leaflet-popup-content{margin:12px}
+body.radar-v34 .radar-map-menu-popup a.leaflet-popup-close-button{color:#fff!important}
+body.radar-v34 .radar-map-menu-item{background:var(--panel2)!important;color:#fff!important;border:1px solid var(--line)!important;font-size:16px!important;white-space:nowrap}
+body.radar-v34 .radar-map-menu-item:is(:hover,:focus-visible){background:var(--raise)!important;border-color:var(--accent)!important;outline:none}
+
+/* One-tap public routes to an owner contact */
+body.radar-v34 .executive-owner-routes{display:grid;gap:8px;margin:10px 0 4px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
+body.radar-v34 .executive-owner-routes .executive-label{color:#fff;font-weight:700}
+body.radar-v34 a.executive-route{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:#fff!important;text-decoration:none!important;font-weight:650}
+body.radar-v34 a.executive-route::after{content:"↗";color:var(--accent)}
+body.radar-v34 a.executive-route:is(:hover,:focus-visible){border-color:var(--accent);background:var(--raise)}
+body.radar-v34 .executive-route-note{margin:0;color:var(--muted);font-size:.86em}
+
+/* Play: contacts shown in the recommendation, coverage line and sourced-contact filter */
+body.radar-v34 .property-play-coverage{margin:6px 0;color:#fff;font-weight:650}
+body.radar-v34 .property-play-coverage:empty{display:none}
+body.radar-v34 .property-play-only{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;cursor:pointer}
+body.radar-v34 .property-play-only input{width:20px;height:20px;accent-color:var(--accent)}
+body.radar-v34 .property-play-contacts{display:grid;gap:8px;margin:10px 0}
+body.radar-v34 .property-play-contacts h5{margin:0;font-size:1em;color:#fff}
+body.radar-v34 .property-play-contact{display:grid;gap:6px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
+body.radar-v34 .property-play-contact p{margin:0;color:var(--muted)}
+body.radar-v34 .property-play-contact strong{color:#fff}
