@@ -116,7 +116,9 @@
       const pipeButton=make('button','Load pipeline CSV','secondary');pipeButton.type='button';pipeButton.id='pipelineLoad';pipeButton.onclick=()=>pipeInput.click();
       const forget=make('button','Forget loaded pipeline','secondary');forget.type='button';forget.id='pipelineForget';
       const pipeStatus=make('p',null,'pipeline-status');pipeStatus.id='pipelineStatus';pipeStatus.setAttribute('aria-live','polite');
-      const row1=make('div',null,'pipeline-actions');row1.append(pipeButton,forget,pipeInput);s1.append(row1,pipeStatus);
+      const sample=make('button','Download a sample CSV','secondary');sample.type='button';sample.id='pipelineSample';sample.onclick=()=>{const row={'Deal Name':'Example Industrial Site','Address':'100 Example Ave','City':'Edison','State':'NJ','Zip Code':'08817','Parcel ID':'1205_1_1'};const a=make('a');a.href=win.URL.createObjectURL(new win.Blob([toCsv(DEFAULT_COLUMNS,[row])],{type:'text/csv;charset=utf-8'}));a.download='capital-radar-pipeline-sample.csv';doc.body.append(a);a.click();a.remove();setTimeout(()=>win.URL.revokeObjectURL(a.href),4000);};
+      const needs=make('p','What the file needs: a header row, and either an Address column (a City column helps) or a Parcel ID column. A Deal Name that is the street address also works. Every other column is kept as it is. CSV only: save an Excel sheet as CSV first.','pipeline-note');needs.id='pipelineNeeds';
+      const row1=make('div',null,'pipeline-actions');row1.append(pipeButton,sample,forget,pipeInput);s1.append(needs,row1,pipeStatus);
       /* Export */
       const s2=make('section',null,'pipeline-step');s2.append(make('h3','2 · Export for the pipeline'));
       const skipLabel=make('label',null,'pipeline-check'),skip=make('input');skip.type='checkbox';skip.checked=true;skip.id='pipelineSkipExisting';skipLabel.append(skip,doc.createTextNode(' Leave out properties already in the pipeline'));

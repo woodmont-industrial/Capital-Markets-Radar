@@ -42,7 +42,7 @@ try:
             mode['fixtureCenter']=(-80.057,26.715)
             market.select_option(area)
             panel.get_by_role('button',name='Play this market').click()
-            page.wait_for_function("!document.querySelector('.property-play-start').disabled",timeout=45000)
+            page.wait_for_function("document.querySelector('.property-play-start').getAttribute('aria-pressed')==='false'",timeout=45000)
             assert panel.locator('p[role=status]').first.inner_text().startswith('Recommendation 1 of'), (area,panel.locator('p[role=status]').first.inner_text(),page.evaluate('PublicRadarBridge.getStatus()'))
             assert page.evaluate('PublicRadarBridge.getSearch().state')==state
             assert page.evaluate('PublicRadarBridge.getMap().getZoom()>13')
