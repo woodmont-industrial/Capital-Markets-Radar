@@ -103,7 +103,7 @@
   controls.append(areaLabel,market,play,stop);
   panel.append(title,controls,live,contactCoverage,onlyLabel,result,pager,leasePanel);anchor.before(panel);
   const shortcuts=node('div');shortcuts.className='property-play-shortcuts';
-  const quickPlay=button('▶ Play',start),chooseMarket=button('Market',()=>{
+  const quickPlay=button('▶ Play',()=>run?run.abort():start()),chooseMarket=button('Market',()=>{
    showPanel();
    market.focus();
   });
@@ -171,7 +171,7 @@
    showPanel();
    if(B().isScanning()||$('agentForm').querySelector('[type=submit]').disabled){live.textContent='A search is already running.';return;}
    clear();const controller=new AbortController();run=controller;const signal=controller.signal;
-   play.disabled=true;quickPlay.disabled=true;stop.disabled=false;market.disabled=true;
+   play.disabled=true;quickPlay.textContent='■ Stop';quickPlay.setAttribute('aria-pressed','true');stop.disabled=false;market.disabled=true;
    try{
     const target=$('market');target.value=market.value;target.dispatchEvent(new Event('change'));
     if(market.value==='njcentral')B().setCenter(40.5068,-74.2654,13);/* Central New Jersey searches from the Perth Amboy area, the app's default. */
@@ -196,7 +196,7 @@
    }catch{
     if(!signal.aborted&&unlocked())live.textContent='Property search did not finish. Try the market again.';
    }finally{
-    run=null;play.disabled=false;quickPlay.disabled=false;stop.disabled=true;market.disabled=false;
+    run=null;play.disabled=false;quickPlay.textContent='▶ Play';quickPlay.setAttribute('aria-pressed','false');stop.disabled=true;market.disabled=false;
     if(signal.aborted&&unlocked())live.textContent='Property search stopped.';
    }
   }
