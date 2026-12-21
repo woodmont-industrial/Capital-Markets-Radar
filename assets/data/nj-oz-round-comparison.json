@@ -1,7 +1,7 @@
 {
   "format": "RadarNJOZRoundComparison",
   "version": 1,
-  "checkedAt": "2026-12-17T15:05:30.220Z",
+  "checkedAt": "2026-12-21T20:14:25.590Z",
   "validUntil": "2027-01-30T20:56:15.000Z",
   "legacySourceURL": "https://geo.dot.gov/server/rest/services/Hosted/OZ_Opportunity_Zones/FeatureServer/0",
   "legacySourceCount": 169,
