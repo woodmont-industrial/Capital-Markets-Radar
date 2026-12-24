@@ -79,13 +79,14 @@
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='capital-radar-research.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       message('Exported saved research, notes, provenance and screening observations.');
     });
+    window.RadarResearchScreenings=key=>results.get(key)||[];
     $('screenParcel').addEventListener('click',async()=>{
       const record=bridge().getRecord(selected);if(!record)return;
       controller?.abort();controller=new AbortController();const signal=controller.signal,scanId=bridge().getMeta().scanId;
       $('screenParcel').disabled=true;$('screenResults').textContent='Checking public flood and wetlands layers…';
       const checks=await Promise.all(['flood','wetlands'].map(kind=>window.RadarScreening.screen(record,kind,{signal})));
       if(signal.aborted||scanId!==bridge().getMeta().scanId)return;
-      results.set(record.key,checks);
+      results.set(record.key,checks);document.dispatchEvent(new CustomEvent('radar:screening-updated',{detail:{key:record.key}}));
       const savedRecord=saved.parcels.find(r=>r.key===record.key);if(savedRecord){savedRecord.screenings=checks;persist();}
       if(selected===record.key){
         const host=$('screenResults');host.textContent='';

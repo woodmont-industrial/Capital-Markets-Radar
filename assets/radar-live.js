@@ -227,7 +227,7 @@
     const radius=Number($("radiusSelect").value);
     let acreFilter;try{acreFilter=readAcreageFilter();}catch(e){status(e.message,"warning");return;}
     const min=acreFilter.value;
-    const matchesMode=item=>mode==="all"||({industrial:"Industrial",multifamily:"Multifamily",vacant:"Vacant"}[mode]===item.type)||(mode==="industrial"&&item.type==="Vacant"&&/INDUSTR/i.test(String(item.use||"")));// vacant industrial land is an industrial target
+    const matchesMode=item=>mode==="all"||({industrial:"Industrial",multifamily:"Multifamily",vacant:"Vacant"}[mode]===item.type)||(mode==="industrial"&&!request.strictClass&&item.type==="Vacant"&&/INDUSTR/i.test(String(item.use||"")));// vacant industrial land is an industrial target
     const mode=$("typeSelect").value;
     
     if(!stateInBounds(center.lat,center.lon,state)){
@@ -602,6 +602,8 @@
   }
   window.PublicRadarBridge={scan,isScanning:()=>scannerBusy,
     mergeNearby:(rows,reports,primary)=>{sourceReports=reports;records=[...new Map(rows.map(r=>[r.key,r])).values()].sort((a,b)=>a.distance-b.distance);sourceState=primary.state;sourceCenter=primary.center;searchSnapshot=primary;sourceTime=new Date();countResult=records.length;scanComplete=reports.every(r=>r.complete);scanState=scanComplete?'complete':'partial';activeSource={name:reports.map(r=>r.name).join(' + '),url:reports[0]?.url||SOURCES[primary.state].url,date:'Combined live retrieval; see each parcel for source vintage',attribution:'Public county GIS / NJ Office of GIS; source provenance retained on every parcel'};selectedId=null;renderResults();renderMap();renderOwners();renderSource();status(reports.map(r=>r.name+': '+(r.complete?'complete':'PARTIAL / unavailable')+' ('+r.count+' accepted)'+(r.complete?'':': '+r.message)).join(' · '),scanComplete?'success':'warning');document.dispatchEvent(new CustomEvent('radar:scan-complete',{detail:{count:records.length,state:sourceState,complete:scanComplete}}));},normalizeRecord:(feature,state,center,provider)=>normalize(feature,state,center,provider),
+    /* Narrow the current results to exact keys (strict designated-tract requests). The scan identity and its source report are unchanged. */
+    retainResults:keys=>{const keep=new Set(keys);records=records.filter(r=>keep.has(r.key));if(selectedId&&!keep.has(selectedId)){selectedId=null;$("details").hidden=true;}renderResults();renderMap();renderOwners();renderSource();return records.length;},
     restoreOwnerObservations:observations=>{for(const r of records){const o=observations[r.key];if(['FL','NJ','PA'].includes(r.state)&&o&&o.property.provider===r.provider&&window.RadarPublicData.entity(o.entityName)){r.owner=o.entityName;r.ownership={...o,classification:'organization-style'};}}renderResults();renderOwners();},
     setOwnerObservation:(key,observation)=>{const record=(inspected?.key===key?inspected:null)||records.find(r=>r.key===key);if(record){record.owner=observation.entityName||null;record.ownership=observation.entityName?observation:null;renderResults();renderOwners();}},
     getStatus:()=>({message:$("statusText").textContent,kind:$("statusText").dataset.kind}),

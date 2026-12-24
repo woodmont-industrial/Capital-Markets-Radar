@@ -35,7 +35,7 @@ try:
   page.locator('#radarModeToggleBtn').click();check('switching back restores the standard view',page.evaluate('document.body.dataset.radarMode')=='simple' and page.evaluate("document.getElementById('v34Fold-ozInventory').getClientRects().length===0") and page.evaluate("!document.querySelector('header.top #radarModeToggleBtn')"))
   check('pre-script markup states the Treasury designation',all(x not in page.content() for x in ['federal certification not verified','no federal certification or publication deadline','federal certification are not established']) and 'SB0682' in page.get_attribute('#ozNJToggle','aria-label'))
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(400)
-  box=page.locator('#agentPrompt').bounding_box();check('phone: search box is on screen with a two-row header',box and box['y']+box['height']<844 and page.locator('header.top').bounding_box()['height']<=110 and page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+  box=page.locator('#agentPrompt').bounding_box();check('phone: search box is on screen under a two-row header plus the three main actions',box and box['y']+box['height']<844 and page.locator('header.top').bounding_box()['height']<=165 and page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
   check('phone: quick chips are shown',page.locator('.agent-suggestions button').first.is_visible())
   page.set_viewport_size({'width':320,'height':568})
   page.wait_for_timeout(400)

@@ -65,7 +65,7 @@
       shown=end;more.hidden=shown>=rows.length;more.textContent=`Show more properties (${shown} of ${rows.length} shown)`;
     }
     section.append(more,radiusNote);if(criteriaNote)section.append(criteriaNote);host.append(section);page();
-    while(host.children.length>16)host.firstChild.remove();
+    {const keep=[...host.querySelectorAll('.criteria-check')].pop();while(host.children.length>16)[...host.children].find(x=>x!==keep).remove();}
     host.scrollTop=section.offsetTop-host.offsetTop;
   }
   document.addEventListener('radar:scan-state',()=>{
