@@ -267,7 +267,10 @@ body.radar-v34 :is(.exec-bar,.opportunities,.readiness,.exec-full-exit) :is(butt
 @media (min-width:1101px){body.radar-v34 .exec-panels{display:flex}}
 @media (min-width:901px){body.radar-v34 .v34-panel-handle{width:44px;height:88px;margin-top:-44px;font-size:28px}}
 @media (max-width:700px){
- body.radar-v34 header.top .exec-bar{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:6px}
+ body.radar-v34 header.top .exec-bar{display:grid;grid-template-columns:1fr 2fr .8fr;gap:6px}
+ /* One header row whatever the device font: the name gives way before the buttons wrap. */
+ body.radar-v34 header.top .v34-brand{flex:1 1 0!important;min-width:0!important;width:auto!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ body.radar-v34 header.top :is(.text-size-controls,#lockRadar){flex:none!important}
  body.radar-v34 .exec-bar button{padding:4px 6px!important;font-size:16px!important;line-height:1.15;min-height:48px!important}
 }
 /* Full Map: nothing but the map, its toolbar and one way back */
