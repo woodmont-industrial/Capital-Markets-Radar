@@ -11,6 +11,7 @@ Status: **for review. Not merged, not deployed.** The readiness weights are a dr
 - **What we know and don't know** lists every fact, with unknowns left visible.
 - **What you asked for** appears under every search. Each condition is marked Applied, Unverified or Unsupported.
 - **Field pack** takes two clicks from any property.
+- **Inter is bundled** (open licence), so text sizes match on every computer.
 
 ## Defects from the brief
 
