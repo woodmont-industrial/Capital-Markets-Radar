@@ -254,3 +254,89 @@ body.radar-v34 .property-play-contacts h5{margin:0;font-size:1em;color:#fff}
 body.radar-v34 .property-play-contact{display:grid;gap:6px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px}
 body.radar-v34 .property-play-contact p{margin:0;color:var(--muted)}
 body.radar-v34 .property-play-contact strong{color:#fff}
+
+/* Executive bar: three plain actions, always in the same place */
+body.radar-v34 header.top .exec-bar{order:50;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:2px}
+body.radar-v34 .exec-bar button,body.radar-v34 .exec-full-exit,body.radar-v34 .opportunities button{min-height:48px!important;font-size:18px!important;font-weight:650;padding:8px 18px!important;border-radius:10px!important}
+body.radar-v34 .exec-bar .exec-action{background:var(--panel2)!important;color:#fff!important;border:1px solid #55565e!important}
+body.radar-v34 .exec-bar .exec-action:hover{border-color:var(--accent)!important}
+body.radar-v34 .exec-bar #execBest{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}
+body.radar-v34 .exec-panels{display:none;gap:8px;margin-left:auto}
+body.radar-v34 .exec-bar .exec-panel{background:transparent!important;color:#fff!important;border:1px solid var(--line)!important;font-weight:500}
+body.radar-v34 :is(.exec-bar,.opportunities,.readiness,.exec-full-exit) :is(button,a,summary,input):focus-visible,body.radar-v34 .exec-full-exit:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+@media (min-width:1101px){body.radar-v34 .exec-panels{display:flex}}
+@media (min-width:901px){body.radar-v34 .v34-panel-handle{width:44px;height:88px;margin-top:-44px;font-size:28px}}
+@media (max-width:700px){
+ body.radar-v34 header.top .exec-bar{display:grid;grid-template-columns:1fr 2fr .8fr;gap:6px}
+ /* One header row whatever the device font: the name gives way before the buttons wrap. */
+ body.radar-v34 header.top .v34-brand{flex:1 1 0!important;min-width:0!important;width:auto!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ body.radar-v34 header.top :is(.text-size-controls,#lockRadar){flex:none!important}
+ body.radar-v34 .exec-bar button{padding:4px 6px!important;font-size:16px!important;line-height:1.15;min-height:48px!important}
+}
+/* Full Map: nothing but the map, its toolbar and one way back */
+body.radar-v34 .exec-full-exit{position:absolute;right:16px;bottom:34px;z-index:1300;background:var(--accent)!important;color:var(--accent-ink)!important;border:0!important;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+body.radar-v34 .exec-full-exit[hidden]{display:none!important}
+body.radar-v34.radar-fullmap .v34-detail-col,body.radar-v34.radar-fullmap #expandMap{display:none!important}
+/* Best Opportunities */
+body.radar-v34 .opportunities{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:0 0 14px;display:grid;gap:12px;font-size:18px;line-height:1.45;color:#fff}
+body.radar-v34 .opportunities[hidden]{display:none}
+body.radar-v34 .opportunities :is(h2,h3,h4,p,ul,ol){margin:0}
+body.radar-v34 .opp-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.radar-v34 .opp-head h2{font-size:23px}
+body.radar-v34 .opp-controls{display:flex;flex-wrap:wrap;gap:8px}
+body.radar-v34 .opportunities button{background:var(--panel2)!important;color:#fff!important;border:1px solid #55565e!important}
+body.radar-v34 .opportunities .opp-main{background:var(--accent)!important;color:var(--accent-ink)!important}
+body.radar-v34 .opportunities button:disabled{opacity:.45}
+body.radar-v34 .opportunities button[hidden],body.radar-v34 .opportunities [hidden]{display:none!important}
+body.radar-v34 .opp-only{display:flex;align-items:center;gap:10px;min-height:44px}
+body.radar-v34 .opp-only input{width:26px;height:26px;flex:none}
+body.radar-v34 .opp-card{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+body.radar-v34 .opp-card h3{font-size:24px;line-height:1.2}
+body.radar-v34 .opp-lead{font-weight:650}
+body.radar-v34 .opp-count,body.radar-v34 .opp-stamp{color:var(--muted)}
+body.radar-v34 .opp-card ul,body.radar-v34 .readiness ul{padding-left:1.2em}
+body.radar-v34 .opp-list{list-style:none;padding:0;display:grid;gap:8px}
+body.radar-v34 .opp-list button{width:100%;text-align:left;display:grid;gap:2px}
+body.radar-v34 .opp-list span{font-weight:400;color:var(--muted);font-size:16px}
+body.radar-v34 .opp-sources summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+/* While the opportunities panel is open in the simple view, it is the only thing in the column */
+body.radar-v34.opp-open #scanner>:not(.opportunities){display:none!important}
+/* Readiness and known / unknown list on the property */
+body.radar-v34 .readiness{display:grid;gap:10px;font-size:18px;line-height:1.45;margin:12px 0;color:#fff}
+body.radar-v34 .readiness-score{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+body.radar-v34 .readiness-top{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body.radar-v34 .readiness-top strong{display:block;font-size:28px;line-height:1.1}
+body.radar-v34 .readiness-top span{font-size:16px;color:var(--muted)}
+body.radar-v34 :is(.readiness,.opp-card) h4{font-size:18px;margin:4px 0 0}
+body.radar-v34 :is(.readiness,.opp-card) ul{margin:0}
+body.radar-v34 :is(.readiness,.opp-card) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+body.radar-v34 :is(.readiness-known,.readiness-why) dl{margin:0;display:grid;gap:2px}
+body.radar-v34 :is(.readiness-known,.readiness-why) dt{font-weight:650;margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+body.radar-v34 .readiness-why dt span{font-weight:400;color:var(--muted);white-space:nowrap}
+body.radar-v34 :is(.readiness-known,.readiness-why) dd{margin:0}
+body.radar-v34 .readiness-known dd.unknown{color:var(--muted)}
+body.radar-v34 .readiness-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+body.radar-v34 .readiness-actions a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:10px;border:1px solid #55565e;color:#fff;text-decoration:none}
+/* What you asked for */
+body.radar-v34 .criteria-check dl{margin:8px 0 0;display:grid;gap:2px}
+body.radar-v34 .criteria-check dt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:650;margin-top:8px}
+body.radar-v34 .criteria-check dd{margin:0;color:var(--muted)}
+body.radar-v34 .criteria-tag{font-size:.85em;padding:1px 9px;border-radius:7px;border:1px solid #6b6c75;color:#fff}
+body.radar-v34 .criteria-tag.applied{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+body.radar-v34 .criteria-tag.unsupported{border-style:dashed}
+body.radar-v34 .source-unavailable{color:#fff}
+body.radar-v34 .property-play-follow:empty{display:none}
+/* The bar above already names this panel, so its title is kept for screen readers only. */
+@media (min-width:901px){body.radar-v34[data-radar-mode="simple"][data-v34-view="scan"] #workspace-mode-scan .v34-section-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important;padding:0!important}}
+body.radar-v34 .field-pack-button{min-height:48px!important;font-size:18px!important;font-weight:650;padding:8px 18px!important;border-radius:10px!important;background:var(--panel2)!important;color:#fff!important;border:1px solid #55565e!important;justify-self:start}
+@media (max-width:700px) and (max-height:640px){
+ body.radar-v34 header.top .exec-bar{gap:4px;padding-top:0;grid-template-columns:1fr 1.9fr .8fr}
+ body.radar-v34[data-radar-mode="simple"][data-v34-view="scan"] .radar-split[data-sheet="50"]{--sheet-size:66%!important}
+ body.radar-v34 #workspace-mode-scan .v34-section-title{display:none}
+ /* The smallest phones: the half map keeps its photo. Full Map and the Map tab still show every tool. */
+ body.radar-v34:not(.map-expanded) .radar-split[data-sheet="50"] :is(#expandMap,#identifyParcel,#setSearchCenter){display:none!important}
+}
+@media (max-width:360px){body.radar-v34 .exec-bar button{font-size:15px!important;padding:4px!important}body.radar-v34 #workspace-mode-scan .property-play-shortcuts{gap:6px!important}body.radar-v34 #workspace-mode-scan .property-play-shortcuts button{padding-inline:7px!important;margin-inline:0!important}}
+body.radar-v34 :is(.readiness,.opportunities) summary::before{content:'▸';margin-right:10px}
+body.radar-v34 :is(.readiness,.opportunities) details[open]>summary::before{content:'▾'}
+body.radar-v34.v34-property-waiting.v34-right-collapsed .exec-bar .exec-panel[data-side="right"]{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}

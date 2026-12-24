@@ -5,7 +5,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const vendor=root+'assets/vendor/';
 await mkdir(vendor,{recursive:true});
 await mkdir(root+'assets/fonts',{recursive:true});
-for(const family of ['dm-sans','manrope']){
+for(const family of ['dm-sans','manrope','inter']){
  await copyFile(root+'node_modules/@fontsource-variable/'+family+'/files/'+family+'-latin-wght-normal.woff2',root+'assets/fonts/'+family+'-latin-wght-normal.woff2');
  await copyFile(root+'node_modules/@fontsource-variable/'+family+'/LICENSE',root+'assets/fonts/'+family+'-LICENSE.txt');
 }
