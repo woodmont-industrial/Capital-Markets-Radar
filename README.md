@@ -16,6 +16,10 @@ A map-first property research workspace built on public parcel records for New J
 
 See the [October 28 CEO acceptance review](docs/CEO_REVIEW_2026-10-28.md), [executive acquisition tests](docs/EXECUTIVE_ACQUISITION_QA.md), [free sources, restored features and paid-data gaps](docs/FREE_SOURCES_AND_FEATURES.md), [coverage](docs/PUBLIC_DATA_COVERAGE.md), [chat examples](docs/CHAT_GUIDE.md), and [field packs](docs/FIELD_PACKS.md).
 
+## For AI assistants
+
+The site draws its map with JavaScript, so an assistant that opens it sees no properties. Point it at [`llms.txt`](llms.txt) instead: it lists plain Markdown and CSV files under [`ai/`](ai/) with every New Jersey parcel, town and tract, and the rules for reading them. No contacts or rankings are included. The site build regenerates them; run `node scripts/build-ai-feed.mjs` after changing the source data and commit the result.
+
 ## Run locally
 
 Use Node 22.13 or newer:
