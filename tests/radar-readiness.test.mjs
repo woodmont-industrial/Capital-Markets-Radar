@@ -33,4 +33,6 @@ test('an owner-side contact outranks a bigger site with a tenant contact',()=>{
  const one={record:parcel({key:'a',acres:5}),result:R.assess(parcel({acres:5}),ctx('owner-side'))},two={record:parcel({key:'b',acres:90}),result:R.assess(parcel({acres:90}),ctx('site-business'))};
  assert.equal(two.result.credible,false);assert.deepEqual(R.rank([two,one]).map(x=>x.record.key),['a','b']);});
 test('tenant, carrier and operator roles are never owner-side',()=>{for(const r of ['Registered USDOT carrier at this address (occupant, not owner)','Tenant','On-site operator','USDOT carrier registered at the tax-bill mailing address (lead, not owner)','Reported terminal operator / tax-bill mailing cluster (verify deed owner)','Business at site address (registry match — verify deed owner)'])assert.equal(R.contactRole(r),'site-business',r);
+ for(const r of ['Operating facility at site address (verify deed owner)','Operating hotel at site address (verify deed owner)','Licensed manufacturer at site address (verify deed owner)'])assert.equal(R.contactRole(r),'site-business',r);
+ for(const r of ['NJDEP permit billing & corporate mailing match (verify deed owner)','Reported landlord (trade press) — not a deed search'])assert.equal(R.contactRole(r),'owner-side',r);
  assert.equal(R.contactRole('Corporate tax-bill mailing address match (verify deed owner)'),'owner-side');});

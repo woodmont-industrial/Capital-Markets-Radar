@@ -24,7 +24,7 @@
   return {level:0,known:!!r.type&&r.type!=='Other',text:(r.type||'Unclassified')+' in the county record'};}
  /* contact: 'owner-side' (sourced phone or email whose role ties it to the tax bill or owner), 'site-business' (tenant, operator or carrier), 'company-name' (owner company, no phone) or 'none'. */
  /* A carrier, tenant or operator is never the seller, even when its address matches the tax bill. */
- function contactRole(role){const s=String(role||'');if(/not (?:the |an? )?owner|carrier|occupant|tenant|operator|on-?site|business at (?:the )?site|registry match/i.test(s))return 'site-business';if(/tax-?bill|mailing|assess(?:ment|ed) owner|deed owner|owner['’]?s? (?:office|contact)|property manager|landlord|leasing/i.test(s))return 'owner-side';return 'site-business';}
+ function contactRole(role){/* “(verify deed owner)” is a reminder, not evidence, so it is removed before reading the role. */const s=String(role||'').replace(/\([^)]*verify[^)]*\)/gi,'');if(/not (?:the |an? )?owner|carrier|occupant|tenant|operator|on-?site|business at (?:the )?site|registry match/i.test(s))return 'site-business';if(/tax-?bill|mailing|assess(?:ment|ed) owner|deed owner|owner['’]?s? (?:office|contact)|property manager|landlord|leasing/i.test(s))return 'owner-side';return 'site-business';}
  function assess(r,{contact='none',offer=null,designations=null,screenings=[],policy=POLICY,ownerName=null}={}){
   const checks=[],add=(id,level,known,text,blocker)=>checks.push({id,label:LABELS[id],weight:policy.weights[id],level,known,points:policy.weights[id]*level,text,blocker});
   add('contact',{'owner-side':1,'site-business':.4,'company-name':.3}[contact]||0,contact!=='none',
