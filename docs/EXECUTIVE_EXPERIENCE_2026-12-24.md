@@ -48,6 +48,14 @@ Status: **for review. Not merged, not deployed.** The readiness weights are a dr
 | Understand missing evidence | 2: open "What we know and don't know" |
 | Export a field pack | 3: Best Opportunities, Add to field pack, Download field pack |
 
+## Second check against the brief, December 29
+
+- **Exact December 24 searches rerun.** Perth Amboy at 7+ acres within 2 miles returns the same 26 parcels, and all six conditions have a status. West Palm Beach at 5 to 10 acres returns the same 42.
+- **Zoning** was shown as unknown even where a county tax list prints a code (381 Ocean County parcels). The code now appears, marked for confirmation.
+- **Share in designated tracts** now shows under Best Opportunities, not only after an Opportunity Zone search.
+- **Zoom** is now tested in all four panel combinations.
+- **Still needs a person:** approval of the score weights and market criteria, and the five tasks tried by someone new to the tool.
+
 ## Not solved, and shown as unknown
 
 - No sale listing, leasing, zoning or utility-capacity source is connected. No property is described as available.

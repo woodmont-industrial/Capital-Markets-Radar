@@ -28,6 +28,13 @@ try:
         left=page.locator('.exec-panel[data-side=left]');right=page.locator('.exec-panel[data-side=right]')
         both=settled(page)['w'];left.click();noleft=settled(page)['w'];assert noleft>both+200 and left.inner_text()=='Show search panel'
         right.click();none=settled(page)['w'];assert none>noleft+200;left.click();noright=settled(page)['w'];assert both<noright<none
+        # Zooming works in every layout and never changes the panels.
+        for l in (True,False):
+            for r in (True,False):
+                page.evaluate("([l,r])=>{RadarPanels.set('left',l);RadarPanels.set('right',r);}",[l,r]);settled(page);z=page.evaluate("PublicRadarBridge.getMap().getZoom()")
+                page.locator('.leaflet-control-zoom-out').click();page.wait_for_function("z=>PublicRadarBridge.getMap().getZoom()<z",arg=z);page.wait_for_timeout(500);page.locator('.leaflet-control-zoom-in').click();page.wait_for_function("z=>Math.abs(PublicRadarBridge.getMap().getZoom()-z)<1",arg=z);page.wait_for_timeout(400)
+                assert page.evaluate("[RadarPanels.isCollapsed('left'),RadarPanels.isCollapsed('right')]")==[l,r]
+        page.evaluate("()=>{RadarPanels.set('left',false);RadarPanels.set('right',true);}");settled(page)
         # The layout choice survives a reload.
         page.reload();page.wait_for_timeout(500);unlock(page);page.wait_for_timeout(700)
         assert page.evaluate("RadarPanels.isCollapsed('right')&&!RadarPanels.isCollapsed('left')")
@@ -45,6 +52,7 @@ try:
         best(page);rows=page.evaluate("RadarOpportunities.getRows().map(x=>({key:x.record.key,credible:x.result.credible,score:x.result.score}))")
         assert rows,page.locator('.opp-live').inner_text()
         assert rows==sorted(rows,key=lambda r:(not r['credible'],-r['score'])) and len({r['key'] for r in rows})==len(rows)
+        assert 'OZ 2.0 tracts' in page.locator('.opp-stamp').inner_text() or 'could not be checked' in page.locator('.opp-stamp').inner_text()
         assert 'Sources checked' in page.locator('.opp-sources').inner_text() and 'Last refreshed' in page.locator('.opp-stamp').inner_text()
         text=page.locator('#opportunities').inner_text();assert 'availability unknown' in text and 'Draft weights' in text
         assert ('No credible lead' in text)==(not any(r['credible'] for r in rows))

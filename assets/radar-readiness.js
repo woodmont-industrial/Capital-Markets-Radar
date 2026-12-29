@@ -33,7 +33,8 @@
   row('For sale',offer?.answer==='yes'&&offer.offerType!=='lease'?'Yes, per '+offer.agencyName:'Unknown. No listing source connected.',offer?.answer==='yes'?'':unk);
   row('For lease',offer?.answer==='yes'&&offer.offerType==='lease'?'Yes, per '+offer.agencyName:'Unknown. No leasing source connected.',unk);
   row('Last recorded sale',r.recordedSaleDate?r.recordedSaleDate+(r.recordedSalePrice?' · $'+Math.round(r.recordedSalePrice).toLocaleString('en-US'):' · price not published'):'Unknown. Not published.',r.recordedSaleDate?'':unk);
-  row('Zoning','Unknown. Ask the municipal zoning office.',unk);
+  /* A code printed on the county tax list is a lead, not a zoning confirmation. */
+  const zone=r.state==='NJ'&&window.RadarCountyTaxFacts?.zone?.(r.id);row('Zoning',zone?zone+', per the county tax list. Confirm with the municipal zoning office.':'Unknown. Ask the municipal zoning office.',zone?'':unk);
   const c=contactOf(r);row('Owner on tax record',a.ownerName||(r.publishedOwner?.status==='unavailable'?'Source unavailable right now. No owner was inferred.':'Not loaded or not published'),a.ownerName?'':unk);
   /* The mailing address comes from its own county request. When that fails, say so and offer a retry; never guess one. */
   const m=window.RadarOwnerAuto?.getResearch(r.key);
@@ -57,6 +58,6 @@
  /* One button that first adds the property, then downloads the pack. */
  const packed=new Set();
  function packButton(r,after){const b=node('button',packed.has(r.key)?'Download field pack':'Add to field pack','field-pack-button');b.type='button';b.addEventListener('click',()=>{if(packed.has(r.key)){document.getElementById('generateFieldPack')?.click();b.textContent='Preparing field pack…';setTimeout(()=>{b.textContent='Download field pack';},6000);return;}window.RadarFieldPack?.add(r);packed.add(r.key);after?.();for(const x of document.querySelectorAll('.field-pack-button'))if(x===b)x.textContent='Download field pack';paint();});return b;}
- for(const e of ['radar:parcel-selected','radar:ownership-updated','radar:oz-updated','radar:vault-state','radar:screening-updated','radar:oz2-designations-ready','radar:owner-research'])document.addEventListener(e,paint);
+ for(const e of ['radar:parcel-selected','radar:ownership-updated','radar:oz-updated','radar:vault-state','radar:screening-updated','radar:oz2-designations-ready','radar:owner-research','radar:county-facts'])document.addEventListener(e,paint);
  window.RadarReadiness={contactOf,sourced,assessRecord,scoreBox,offerOf,packButton,refresh:paint};
 })();

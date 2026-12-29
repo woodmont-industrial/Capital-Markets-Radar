@@ -73,9 +73,12 @@
    await Promise.race([Promise.allSettled([fl.length?window.RadarFLOZ?.check(fl):null,nj.length?window.RadarOZObservations?.check(nj):null]),new Promise(z=>setTimeout(z,25000))]);
    if(B().getMeta().scanId!==scanId){live.textContent='Another search replaced this one.';all=[];return;}
    for(const x of pool)x.result=R().assessRecord(x.record);all=C().rank(top);select();
+   /* Share of checked sites only. Pennsylvania has no designation list connected, so it is counted as not checked. */
+   const zones=top.map(x=>C().ozState(x.record,window.RadarOZ2Designations)),known=zones.filter(z=>!['not-checked','unavailable','not-connected'].includes(z)).length,inside=zones.filter(z=>z==='designated').length;
+   const share=known?inside+' of the '+known+' leading sites checked ('+Math.round(100*inside/known)+'%) are in designated OZ 2.0 tracts.'+(zones.length>known?' '+(zones.length-known)+' could not be checked.':'')+' ':'Opportunity Zone status could not be checked. ';
    const strong=pool.filter(x=>x.result.credible).length,contact=pool.filter(x=>R().sourced(x.record)).length,partial=reports.some(x=>x.state!=='done');
    live.textContent=(stopped?'Stopped early. ':'')+pool.length+' sites found, ranked by contact and evidence. '+(strong?strong+' have a sourced owner-side contact.':'No credible lead was found: none has a sourced owner-side contact or a confirmed offer. These are starting points for research only.')+(contact>strong?' '+(contact-strong)+' more have a site business contact only.':'')+(partial?' Some sources were incomplete, so more sites may exist.':'');
-   finished=new Date();stamp.textContent='Last refreshed '+window.RadarTime.plain(finished.toISOString())+'. '+C().POLICY.label+'. None of these is a purchase recommendation.';sources.open=false;
+   finished=new Date();stamp.textContent=share+'Last refreshed '+window.RadarTime.plain(finished.toISOString())+'. '+C().POLICY.label+'. None of these is a purchase recommendation.';sources.open=false;
   }catch{if(!locked())live.textContent='The search did not finish. Press “Search again”.';}
   finally{run=null;paint();if(rows.length&&!locked()){playing=true;show(0);}paintControls();}}
  function gate(){if(locked()){run?.abort();rows=[];all=[];finished=null;scanId=null;if(body.classList.contains('radar-fullmap'))full(false);close();card.replaceChildren();list.replaceChildren();sources.replaceChildren();stamp.textContent='';paintControls();}}
