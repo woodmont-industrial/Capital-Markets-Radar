@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id),B=()=>window.PublicRadarBridge,C=window.RadarAcquisitionCore;
- let bundle={sources:{},records:[],notice:'Government offers, zoning permissions and infrastructure capacity feeds are not connected.'},checking=false,controller=null,run=0,results=null;
+ let bundle={sources:{},records:[],notice:'Government offers, zoning permissions and infrastructure capacity feeds are not connected.'},checking=false,controller=null,run=0,results=null;window.RadarAcquisitionEvidence=()=>bundle;
  const publicFacts=new Map();let inheritedScan=null;
  const deeds=record=>record.state==='NJ'&&/Middlesex|34023/.test(record.jurisdiction||'')?{name:'Middlesex County Clerk land records',url:'https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-county-clerk/recording-services'}:record.state==='PA'&&/Northampton|42095/.test(record.jurisdiction||'')?{name:'Northampton County Recorder of Deeds',url:'https://www.norcopa.gov/recorder-of-deeds'}:null;
  function inheritSearch(){const meta=B().getMeta(),q=B().getSearch();if(inheritedScan===meta.scanId||!q)return;for(const profile of ['warehouse','ios']){$(profile+'AcquisitionMin').value=q.acreage.value;$(profile+'AcquisitionMax').value=q.acreage.op==='between'?q.acreage.max:q.acreage.op==='<'||q.acreage.op==='<='||q.acreage.op==='='?q.acreage.value:'';if(q.acreage.op==='<'||q.acreage.op==='<=')$(profile+'AcquisitionMin').value=0;}inheritedScan=meta.scanId;}

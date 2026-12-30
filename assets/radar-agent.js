@@ -160,8 +160,8 @@
 
    if(intent.budget)missing.push('purchase budget matching');
    if(intent.questionDeadline)missing.push('acquisition deadline feasibility');
-   if(intent.questionOZ)missing.push('OZ 2 designation and tax eligibility');
-   if(intent.questionLease)missing.push('lease renewal dates');
+   if(intent.questionOZ&&!intent.designatedOnly)missing.push('OZ 2 designation and tax eligibility');
+   if(intent.questionLease){const lease=window.RadarCriteria?.read(intent.q||'')||{};missing.push(lease.leaseAvailable&&!lease.leaseExpiry?'lease availability':'lease renewal dates');}
    if(intent.forSale)missing.push('current sale availability');
    if(intent.pricePsf||intent.comps)missing.push(intent.comps?'closed-sale comparables':'asking price per building square foot');
    if(intent.questionOwnership)missing.push('verified owner names');
@@ -173,6 +173,8 @@
    return `${{'>=':'at least','>':'more than','under':'under','<=':'at most','=':'exactly'}[intent.comparison]||'at least'} ${intent.acres} acres`;
  }
  window.PublicRadarAgent={parseIntent,getCounty:()=>activeCounty,ask:(...args)=>ask(...args),getHistory:()=>history.map(x=>x.search)};
+ /* Old messages scroll away, but the latest “What you asked for” list always stays. */
+ function trimLog(host){const keep=[...host.querySelectorAll('.criteria-check')].pop();while(host.children.length>16){const old=[...host.children].find(x=>x!==keep);old.remove();}}
  function putMessage(message,role="bot",sourceURL){
    const host=$("agentLog");if(!host)return;
    const box=document.createElement("div");box.className="agent-message "+role;box.textContent=message;if(role==="bot")lastReply=String(message);
@@ -180,7 +182,7 @@
      const details=document.createElement("details"),label=document.createElement("summary"),a=document.createElement("a");label.textContent="Data source";a.href=sourceURL;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official data layer (technical source)";details.append(label,a);box.append(details);
    }
    host.dataset.scrollAnchor='';host.append(box);host.scrollTop=host.scrollHeight;
-   while(host.children.length>16)host.firstChild.remove();
+   trimLog(host);
    return box;
  }
  function chooseNearestCounty(state,coords){
@@ -262,26 +264,35 @@
    if(intent.type==null&&intent.acres==null&&!intent.sort)return 'I did not recognize a supported property filter. Your retrieved results are unchanged; no match count was inferred. Ask “OZ2”, “Who owns the largest one?”, or “only over 20 acres”.';
    let matches=rows.filter(r=>intent.type==null||r.type===({multifamily:"Multifamily",industrial:"Industrial",vacant:"Vacant"}[intent.type]));
    if(intent.acres!=null)matches=matches.filter(r=>r.acres!=null&&(window.RadarDomain.matchesAcres(r.acres,{value:intent.acres,op:intent.comparison==="under"?"<":intent.comparison||">=",max:intent.maxAcres})));
-   if(intent.sort==="largest")matches.sort((a,b)=>(b.acres??-1)-(a.acres??-1));
+   if(intent.sort==="largest")matches.sort(window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1)));
    if(intent.sort==="nearest")matches.sort((a,b)=>a.distance-b.distance);
    const list=matches.slice(0,5).map(r=>"• "+(r.address||r.id)+" · "+(r.acres==null?"acreage unavailable":r.acres.toFixed(2)+" acres")+" · parcel "+r.id).join("\n");
    return matches.length+" of "+rows.length+" records in the retrieved source results match this question.\n"+list+
      (matches.length>5?"\nShowing five; use the results panel for more.":"")+"\nSource: "+meta.source+". Status: "+meta.status+(!meta.complete?" — partial retrieval; more properties may exist.":" — public research only.");
  }
  async function ownerAnswer(intent){
-   const all=bridge().getResults(),ordered=intent.sort==='largest'?[...all].sort((a,b)=>(b.acres??-1)-(a.acres??-1)):all;
+   const all=bridge().getResults(),ordered=intent.sort==='largest'?[...all].sort(window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1))):all;
    const targets=intent.sort||/\b(?:largest|nearest|selected|this one)\b/i.test(intent.q)?ordered.slice(0,1):ordered.slice(0,25);
-   let singleResult=null;const scan=bridge().getMeta().scanId;putMessage('Checking published assessment names for '+targets.length+' of '+all.length+' retrieved parcels. Names do not establish legal title or beneficial ownership.');
+   let singleResult=null,noSource=0;const scan=bridge().getMeta().scanId;putMessage('Checking published assessment names for '+targets.length+' of '+all.length+' retrieved parcels. Names do not establish legal title or beneficial ownership.');
    for(const row of targets){
      if(scan!==bridge().getMeta().scanId)return;
      try{const result=await window.RadarOwnership.lookup(row);singleResult=result;if(scan!==bridge().getMeta().scanId)return;
+       if(result.status==='unsupported'&&targets.length>1){noSource++;continue;}
        putMessage((row.address||row.id)+' · parcel '+row.id+': '+(result.entityName?'Published assessment entity: '+result.entityName+'. Retrieved '+window.RadarTime.plain(result.retrievedAt)+'.':result.status==='published'?(targets.length===1?'Published assessment name: '+result.publishedName+'. Organization status unverified; this name is not indexed into the company directory. Retrieved '+window.RadarTime.plain(result.retrievedAt)+'.':'The source returned an individual or unclassified assessment name; it is not indexed into the company directory. Open the selected property to review the official observation.'):result.message||'The source did not publish an owner name.')+' Assessment names are not independently verified title or control.');
      }catch{putMessage((row.address||row.id)+': the public owner lookup was unavailable. No owner was inferred.');}
    }
+   if(noSource)putMessage('Owner names are not published for '+(noSource===targets.length?'these':noSource+' of these')+' parcels by the connected source. Open a property for its official record link.');
    if(targets.length===1){bridge().choose(targets[0].key);if(singleResult)window.RadarOwnership.present(targets[0],singleResult);}
-   window.RadarChatProperties?.render(targets,bridge().getMeta());
+   if(noSource!==targets.length)window.RadarChatProperties?.render(targets,bridge().getMeta());
  }
- async function ozAnswerFL(rows,meta){
+ /* “Designated only” means only parcels whose every matched tract is designated. Partial overlaps are named separately and never mixed in. */
+ function showDesignatedOnly(rows,meta){
+   const R=window.RadarReadinessCore,state=r=>R.ozState(r,window.RadarOZ2Designations),yes=rows.filter(r=>state(r)==='designated'),partial=rows.filter(r=>state(r)==='partial');
+   bridge().retainResults(yes.map(r=>r.key));
+   if(partial.length)putMessage('Boundary review: '+partial.length+(partial.length===1?' parcel touches':' parcels touch')+' a designated tract but '+(partial.length===1?'is':'are')+' not fully confirmed inside one, so '+(partial.length===1?'it is':'they are')+' not in the list. '+partial.slice(0,8).map(r=>r.address||r.id).join('; ')+(partial.length>8?'; and '+(partial.length-8)+' more.':'.'));
+   if(yes.length)window.RadarChatProperties?.render(yes,meta);else putMessage('None of the '+rows.length+' parcels is confirmed inside a designated OZ 2.0 tract, so no list is shown. Ask for “opportunity zone” without “designated” to see eligible tracts too.');
+ }
+ async function ozAnswerFL(rows,meta,intent={}){
    const targets=rows.filter(r=>r.state==='FL');
    putMessage('Checking '+targets.length+' retrieved Florida parcels against FloridaCommerce\'s OZ 2.0 eligibility layers and the 2018 OZ 1.0 map. Eligibility, nomination and federal certification are different stages.');
    for(const r of targets){r.ozObservation={kind:'ozFL',status:'checking',tracts:[]};r.ozObservations={...(r.ozObservations||{}),ozFL:r.ozObservation};}
@@ -291,25 +302,26 @@
      const hit=o=>['reference-intersection','reference-point-intersection'].includes(o?.status),meets=targets.filter(r=>r.ozObservations.ozFL.eligibilityStatus==='met').length,notMet=targets.filter(r=>r.ozObservations.ozFL.eligibilityStatus==='not-met').length,mixed=targets.filter(r=>r.ozObservations.ozFL.eligibilityStatus==='mixed').length,none=targets.length-meets-notMet-mixed,oz1=targets.filter(r=>hit(r.ozObservations.oz1)).length,legacy=targets.every(r=>r.ozObservations.oz1?.status!=='unavailable'),met={checkedAt:targets[0].ozObservations.ozFL.checkedAt};
      const D=window.RadarOZ2Designations,designated=D?.isLoaded?.()?targets.filter(r=>(r.ozObservations.ozFL.tractDetails||[]).some(t=>D.get(t.geoid)?.state==='FL')).length:null;
      putMessage((designated===null?'':designated+' of '+targets.length+' parcels are in Designated OZ 2.0 tracts (U.S. Treasury SB0682, effective Jan 1, 2027). ')+'FloridaCommerce OZ 2.0 eligibility: '+meets+' of '+targets.length+' parcels are in tracts that meet the criteria, '+notMet+' are in tracts that do not meet them'+(mixed?', '+mixed+(mixed===1?' touches':' touch')+' both':'')+(none?', and '+none+' had no FloridaCommerce tract returned (not an eligibility finding)':'')+'. '+(legacy?oz1+' of '+targets.length+' intersect 2018 OZ 1.0 tracts. ':'2018 OZ 1.0 check unavailable. ')+'No official state nomination list connected for FL; no new-round federal certification is verified by this check. '+(!meta.complete?'The parcel search is partial; more parcels may exist. ':'')+'Checked '+met.checkedAt+'. Boundary intersections do not establish whole-parcel inclusion or tax qualification.');
+     if(intent.designatedOnly){if(designated===null){bridge().retainResults([]);putMessage('The Treasury designation list did not load, so no parcel can be confirmed as designated. Try again shortly.');}else showDesignatedOnly(targets,meta);return;}
      const shown=targets.filter(r=>r.ozObservations.ozFL.eligibilityStatus==='met');window.RadarChatProperties?.render(shown.length?shown:targets.slice(0,6),meta);
    }catch(error){
      if(meta.scanId!==bridge().getMeta().scanId)return;
      for(const r of targets){r.ozObservation={kind:'ozFL',status:'unavailable',tracts:[],checkedAt:new Date().toISOString()};r.ozObservations={...(r.ozObservations||{}),ozFL:r.ozObservation};}
      putMessage('FloridaCommerce eligibility check unavailable: '+error.message+'. No properties were labeled qualified or ineligible; your shortlist was retained. No official state nomination list connected for FL.');
-     window.RadarChatProperties?.render(targets.slice(0,6),meta);
+     if(!intent.designatedOnly)window.RadarChatProperties?.render(targets.slice(0,6),meta);
    }
  }
  function ozTargets(intent,rows){
    const ordinal=intent.q?.match(/\b(first|1st|second|2nd|third|3rd)\b/i),shown=window.RadarChatProperties?.getRows()||[],candidates=shown.length?shown:rows;
    if(ordinal){const index={first:0,'1st':0,second:1,'2nd':1,third:2,'3rd':2}[ordinal[1].toLowerCase()];return candidates[index]?[candidates[index]]:[];}
-   if(/\b(largest|biggest|big one)\b/i.test(intent.q))return [...rows].sort((a,b)=>(b.acres??-1)-(a.acres??-1)).slice(0,1);
+   if(/\b(largest|biggest|big one)\b/i.test(intent.q))return [...rows].sort(window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1))).slice(0,1);
    if(/\b(selected|this one|this parcel)\b/i.test(intent.q)){const r=bridge().getRecord(bridge().getSelected?.());return r?[r]:[];}
    return rows;
  }
  async function ozAnswer(intent={}){
    const rows=bridge().getResults(),meta=bridge().getMeta(),requested=ozTargets(intent,rows);
    if(!requested.length){putMessage('That parcel is not available in the current results. Select a property or search a town first.');return;}
-   if(!/\bOZ\s*1\b/i.test(intent.q||'')&&!requested.some(r=>r.state==='NJ')&&requested.some(r=>r.state==='FL'))return ozAnswerFL(requested,meta);
+   if(!/\bOZ\s*1\b/i.test(intent.q||'')&&!requested.some(r=>r.state==='NJ')&&requested.some(r=>r.state==='FL'))return ozAnswerFL(requested,meta,intent);
    const kind=/\bOZ\s*1\b/i.test(intent.q||'')?'oz1':requested.some(r=>r.state==='NJ')?'ozNJ':'oz2',targets=kind==='ozNJ'?requested.filter(r=>r.state==='NJ'):requested;
    if(targets.length===1)putMessage('Checking the requested property: '+(targets[0].address||targets[0].id)+'.');
    putMessage('Checking '+targets.length+' retrieved parcels against '+(kind==='ozNJ'?'the 130 designated New Jersey OZ 2.0 tracts':'the '+kind.toUpperCase()+' reference polygons')+'.');
@@ -321,7 +333,8 @@
      putMessage(answer+' '+(!meta.complete?'The parcel search is partial; more parcels may exist. ':'')+'Checked '+result.checkedAt+'. Boundary intersections do not establish whole-parcel inclusion or tax qualification. Your full search remains in the sidebar.');
      if(kind==='ozNJ')for(const row of hits.slice(0,8)){const o=byKey.get(row.key);putMessage((row.address||row.id)+' · '+o.tractDetails.map(t=>t.municipality+' · tract '+t.geoid).join('; ')+'. Designated by U.S. Treasury on Nov 5, 2026 (SB0682), effective Jan 1, 2027.');}
      if(targets.length<rows.length)putMessage('Other-state parcels remain in your full results. No official state nomination list connected for '+[...new Set(rows.filter(r=>r.state!=='NJ').map(r=>r.state))].join('/')+'.');
-     window.RadarChatProperties?.render(hits.length?hits:targets.slice(0,6),meta);
+     if(intent.designatedOnly){if(kind==='ozNJ')showDesignatedOnly(targets,meta);else putMessage('No designation list is connected for '+[...new Set(targets.map(r=>r.state))].join('/')+', so no parcel is shown as designated.');}
+     else window.RadarChatProperties?.render(hits.length?hits:targets.slice(0,6),meta);
    }catch(error){putMessage('Parcel OZ reference check unavailable: '+error.message+'. No properties were labeled qualified or ineligible; your shortlist was retained.');}
  }
  const history=[];let lastReply='',voiceTimer=null;
@@ -344,9 +357,9 @@
  }
  function boardSummary(){
    const rows=bridge().getResults(),meta=bridge().getMeta();if(!rows.length){chips('Search a town first, then I can prepare a board summary from its public records.',examples.map(x=>[x,x]));return;}
-   const sized=rows.filter(r=>r.acres!=null).sort((a,b)=>b.acres-a.acres),largest=sized[0];
+   const sized=rows.filter(r=>r.acres!=null).sort((a,b)=>b.acres-a.acres),largest=[...sized].sort(window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1)))[0];
    const shares=(rows.some(r=>r.state==='NJ')?['oz1','ozNJ']:rows.some(r=>r.state==='FL')?['oz1','ozFL']:['oz1','oz2']).map(kind=>{const observation=r=>r.ozObservations?.[kind]||(r.ozObservation?.kind===kind?r.ozObservation:null),checked=rows.filter(r=>observation(r)&&!['checking','unavailable','expired'].includes(observation(r).status)),hits=checked.filter(r=>['reference-intersection','reference-point-intersection'].includes(observation(r).status)&&(kind!=='ozNJ'||observation(r).nominationVerified));if(kind==='ozFL'){const met=checked.filter(r=>observation(r).eligibilityStatus==='met').length,notMet=checked.filter(r=>observation(r).eligibilityStatus==='not-met').length,mixed=checked.filter(r=>observation(r).eligibilityStatus==='mixed').length;return 'FloridaCommerce eligibility (not nomination): '+(checked.length?met+' meet / '+notMet+' do not meet / '+mixed+' mixed of '+checked.length+' checked':'not checked')+'; no official FL nomination list connected';}return (kind==='ozNJ'?'NJ designated OZ 2.0 tracts':kind==='oz2'?'Third-party OZ2 eligibility (not nomination)':kind.toUpperCase())+': '+(checked.length?hits.length+'/'+checked.length+' checked reference intersections':'not checked');}).join(' · ');
-   const card=putMessage(rows.length+' accepted parcels'+(meta.complete?'':' (partial search)')+' · Acreage range: '+(sized.length?sized.at(-1).acres.toFixed(2)+'–'+largest.acres.toFixed(2)+' ac':'not published')+'.\nLargest site: '+(largest?(largest.address||largest.id)+' · '+largest.acres.toFixed(2)+' ac':'acreage not published')+'.\n'+shares+'.\nSource: '+meta.source+' · Retrieved '+window.RadarTime.plain(meta.time)+'.\nCaveat: '+(!meta.complete?'More parcels may exist; ':'')+'assessment class is not zoning, reference intersections are not OZ qualification; availability and title are unverified.');card.classList.add('board-summary');const host=$('agentLog');host.dataset.scrollAnchor='board';host.scrollTop=card.offsetTop-host.offsetTop;
+   const card=putMessage(rows.length+' accepted parcels'+(meta.complete?'':' (partial search)')+' · Acreage range: '+(sized.length?sized.at(-1).acres.toFixed(2)+'–'+sized[0].acres.toFixed(2)+' ac':'not published')+'.\nLargest site: '+(largest?(largest.address||largest.id)+' · '+largest.acres.toFixed(2)+' ac':'acreage not published')+'.\n'+shares+'.\nSource: '+meta.source+' · Retrieved '+window.RadarTime.plain(meta.time)+'.\nCaveat: '+(!meta.complete?'More parcels may exist; ':'')+'assessment class is not zoning, reference intersections are not OZ qualification; availability and title are unverified.');card.classList.add('board-summary');const host=$('agentLog');host.dataset.scrollAnchor='board';host.scrollTop=card.offsetTop-host.offsetTop;
  }
  function unknownYears(meta){const unknown=bridge().getYearUnknown?.()||[];if(!unknown.length)return;putMessage("I couldn't apply: year-built filter to "+unknown.length+' parcels (year not published).');const row=putMessage(unknown.length+' parcels: year not published — excluded from year-filter matches; listed separately below.');row.classList.add('year-not-published');window.RadarChatProperties?.render(unknown,{...meta,yearUnknown:true});}
 
@@ -386,7 +399,22 @@
    paint();const timer=setInterval(paint,500);
    return {stop(){clearInterval(timer);row.remove();if(btn){btn.textContent=btn.dataset.idleLabel||label;btn.removeAttribute('aria-busy');delete btn.dataset.idleLabel;}}};
  }
+ /* The checklist under every search. It reads the person's own words, so a condition the parser does not know is still answered. */
+ let askedText='',lastAsked='';
+ function ozCounts(rows){
+   const R=window.RadarReadinessCore;if(!R||!rows.length)return null;const states=rows.map(r=>R.ozState(r,window.RadarOZ2Designations));
+   if(states.every(s=>s==='not-connected'))return {unsupported:true};if(states.some(s=>s==='not-checked'))return null;
+   const n=s=>states.filter(x=>x===s).length;if(!states.some(s=>!['unavailable','not-connected'].includes(s)))return null;
+   return {checked:states.length-n('unavailable')-n('not-connected'),designated:n('designated'),partial:n('partial'),eligible:n('eligible')};
+ }
+ function showCriteria(text,rows,{requestedType=null,classUnavailable=false,sourceName='',before=null,counts=null}={}){
+   const K=window.RadarCriteria;if(!K)return null;const meta=bridge().getMeta(),search=bridge().getSearch();if(!search)return null;
+   const wants=K.read(text),sourced=wants.contacts&&window.RadarReadiness?rows.filter(r=>window.RadarReadiness.sourced(r)).length:null;
+   const table=K.table({text,search,rows,requestedType,classUnavailable,sourceName,sourced,ozCounts:counts||ozCounts(rows),complete:!!meta.complete});
+   const box=K.render($('agentLog'),table);if(before?.isConnected)before.replaceWith(box);return box;
+ }
  async function ask(raw,options={}){
+   const said=askedText||clean(raw);askedText='';
    let intent=options.intent?{...options.intent}:parseIntent(raw);if(!intent.q)return;
    // A request that names only a state ("a property in New Jersey") has no town to look up. Start in that state's
    // default area and say so, instead of sending the state name plus filler words to the address lookup.
@@ -408,7 +436,7 @@
    if(intent.suggestion){const candidate=parseIntent(intent.suggestion),label=(candidate.type||'industrial')+' in '+(candidate.recognizedPlace?candidate.recognizedPlace+', '+candidate.state:candidate.location);chips('Did you mean '+label+'?', [['Yes — '+label,intent.suggestion]]);return;}
    if(intent.recommendation&&!intent.search){if(!bridge().getResults().length){chips('Choose a town and acreage first; I can then prepare separate warehouse/distribution and outdoor-storage research lists.',examples.map(x=>[x,x+' and suggest acquisition candidates']));return;}window.RadarAcquisition.build({officialOffersOnly:intent.governmentOffersOnly});putMessage('Prepared separate warehouse/distribution and outdoor-storage research shortlists below the map. Each shows the evidence, unknowns and next checks. No seller willingness, government availability or industrial approval was inferred.');return;}
    if(intent.compare){chips("I couldn't apply: a simultaneous comparison of two markets. Choose a town to run a separate, source-dated search; cross-market ranking would require comparable coverage.",intent.places.map(p=>[p.name,'industrial in '+p.name+', '+p.state]));return;}
-   if(/\b(?:the big one|biggest|largest)\b/i.test(intent.q)&&!intent.location&&!intent.state&&!intent.acres&&!intent.type&&!intent.questionOwnership&&!intent.questionOZ){const rows=bridge().getResults().filter(r=>r.acres!=null).sort((a,b)=>b.acres-a.acres);if(!rows.length){putMessage('Search a town first so I can open the largest accepted parcel.');return;}bridge().sortResults('largest');bridge().choose(rows[0].key);putMessage('Largest accepted parcel: '+(rows[0].address||rows[0].id)+' · '+rows[0].acres+' acres. This ranks retrieved records only.'+(bridge().getMeta().complete?'':' Partial retrieval: more parcels may exist; this is not a market-wide ranking.'));window.RadarChatProperties?.render([rows[0]],bridge().getMeta());return;}
+   if(/\b(?:the big one|biggest|largest)\b/i.test(intent.q)&&!intent.location&&!intent.state&&!intent.acres&&!intent.type&&!intent.questionOwnership&&!intent.questionOZ){const rows=bridge().getResults().filter(r=>r.acres!=null).sort(window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1)));if(!rows.length){putMessage('Search a town first so I can open the largest accepted parcel.');return;}bridge().sortResults('largest');bridge().choose(rows[0].key);putMessage('Largest accepted parcel: '+(rows[0].address||rows[0].id)+' · '+rows[0].acres+' acres. This ranks retrieved records only.'+(bridge().getMeta().complete?'':' Partial retrieval: more parcels may exist; this is not a market-wide ranking.'));window.RadarChatProperties?.render([rows[0]],bridge().getMeta());return;}
    if(pendingSearch&&intent.recognizedPlace&&!intent.type&&intent.acres==null&&intent.radius==null&&!intent.year&&!intent.questionOwnership&&!intent.questionOZ){intent={...pendingSearch,location:intent.location,state:intent.state,recognizedPlace:intent.recognizedPlace};pendingSearch=null;}
    let preserved=options.restore||null;
    const previousSearch=bridge()?.getSearch();
@@ -460,6 +488,9 @@
      else putMessage(explainFollowUp(intent),"bot",bridge()?.getMeta()?.sourceURL);
      return;
    }
+   const wholeAsk=(preserved||options.restore)&&lastAsked?lastAsked+'; '+said:said;lastAsked=wholeAsk;
+   const wanted=window.RadarCriteria?.read(wholeAsk)||{};if(wanted.designatedOnly&&!/\bOZ\s*1\b/i.test(wholeAsk)){intent.designatedOnly=true;intent.questionOZ=true;}
+   const requestedType=intent.type||'industrial';let classUnavailable=false,classSource='';
    pendingSearch=null;
    const defaultType=!intent.type;
    if(defaultType){intent.type='industrial';putMessage("Showing industrial — say 'all types' to widen.");}
@@ -540,7 +571,7 @@
        if(intent.secondAddress)chips('This address lists two street numbers. Check the other one too:',[[intent.secondAddress,intent.secondAddress]]);return;
      }
      const paSource=state==="PA"?window.RadarPA?.sources?.[window.PublicRadarCounty]:null;
-     if(paSource?.noUseClass&&intent.type&&intent.type!=="all"){putMessage("I couldn't apply: the "+intent.type+" filter ("+paSource.name+" publishes parcel size and address but no land-use class). Showing all property types that match the size instead; land use is not inferred.");intent.type="all";}
+     if(paSource?.noUseClass&&intent.type&&intent.type!=="all"){putMessage("I couldn't apply: the "+intent.type+" filter ("+paSource.name+" publishes parcel size and address but no land-use class). Showing all property types that match the size instead; land use is not inferred.");intent.type="all";classUnavailable=true;classSource=paSource.name;}
      $("typeSelect").value=intent.type||"industrial";
      bridge().setAcreageFilter(intent.acres??0,intent.comparison==="under"?"<":intent.comparison||">=",intent.maxAcres);
      bridge().setRadius(intent.radius??preserved?.radius??5);
@@ -548,7 +579,7 @@
      const priceExplanation=intent.pricePsf?` I read $${intent.pricePsf.amount}/SF as ${intent.pricePsf.basis==='closed-sale'?'closed-sale price':intent.pricePsf.basis==='asking-sale'?'asking sale price':intent.pricePsf.basis==='asking-rent'?'asking rent':'an unspecified price or rent'} per building square foot. Asking prices and closed-sale comps are different; neither is verified by this scan.`:'';
      putMessage((countywide?`Searching ${intent.type||'all property types'} with ${acreageDescription(intent)} countywide in ${intent.countyLabel} County, ${state}. No radius limit. ${intent.sort==='largest'?'Largest first within retrieved results.':'Sorted within retrieved results.'}`:`Searching ${intent.type||'all property types'} with ${acreageDescription(intent)}, touching the ${$("radiusSelect").value}-mile search area around ${geocodeMatch?.fallback?geocodeMatch.query:intent.streetAddress||intent.location||intent.countyLabel||'the selected map location'}${intent.streetAddress&&!geocodeMatch?.fallback?' (address match score '+geocodeMatch.score+')':''}. ${intent.sort==='largest'?'Largest first.':'Nearest first.'}`)+
        (missing.length?' '+missing.join(', ')+' cannot be verified here. Results are candidates for further research, not confirmed matches to those conditions.':'')+priceExplanation);
-     await window.RadarAreaSearch.scan({scope:countywide?'county':'radius',countyLabel:intent.countyLabel,addressMatch:geocodeMatch,unverified:missing,year:intent.year,wholeSitesOnly:options.wholeSitesOnly??preserved?.wholeSitesOnly??false});
+     await window.RadarAreaSearch.scan({scope:countywide?'county':'radius',countyLabel:intent.countyLabel,addressMatch:geocodeMatch,unverified:missing,year:intent.year,wholeSitesOnly:options.wholeSitesOnly??preserved?.wholeSitesOnly??false,strictClass:requestedType==='industrial'&&!!wanted.strictIndustrial});
      if(intent.sort)bridge().sortResults(intent.sort);
      const meta=bridge().getMeta(),rows=bridge().getResults();
      if(intent.streetAddress&&!geocodeMatch?.fallback){
@@ -563,18 +594,19 @@
        const failure=putMessage(warning+(rows.length?" These are partial results; more properties may exist.":" Try a smaller radius or retry the search. No zero-property conclusion was made."));
        if(failure){const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.textContent='Retry this search';retry.addEventListener('click',()=>ask(intent.q));failure.append(document.createElement('br'),retry);}
        if(countywide)chips('The countywide retrieval is incomplete. Narrow by town or acreage; no county-centroid circle was substituted.',countyTownOptions(intent,state));
-       if(rows.length)window.RadarChatProperties?.render(intent.top?rows.slice(0,intent.top):rows,meta);unknownYears(meta);if(intent.recommendation&&rows.length)window.RadarAcquisition?.build({officialOffersOnly:intent.governmentOffersOnly});
+       if(rows.length){const part=showCriteria(wholeAsk,rows,{requestedType,classUnavailable,sourceName:classSource});if(!intent.designatedOnly)window.RadarChatProperties?.render(intent.top?rows.slice(0,intent.top):rows,meta);else{await ozAnswer(intent);if(bridge().getMeta().scanId===meta.scanId)showCriteria(wholeAsk,rows,{requestedType,classUnavailable,sourceName:classSource,before:part,counts:ozCounts(rows)});}}unknownYears(meta);if(intent.recommendation&&rows.length)window.RadarAcquisition?.build({officialOffersOnly:intent.governmentOffersOnly});
        return;
      }
      putMessage(sourceSummary(rows).sentence+"\nRetrieved: "+window.RadarTime.plain(meta.time)+
        ".","bot",bridge().getSources()[meta.state]);
      if(!rows.length&&intent.comparison==='=')putMessage(`No accepted records matched exactly ${intent.acres} acres. Try “about ${intent.acres} acres” for a clearly labeled ±10% size range.`);
-     if(intent.questionOwnership)putMessage("For a Florida candidate, open its parcel card and choose Look up published assessment name. New Jersey's connected statewide layer does not supply owner names; its official property-record link is available on the parcel card. Assessment names do not establish legal or beneficial ownership.");
-     window.RadarChatProperties?.render(intent.top?rows.slice(0,intent.top):rows,meta);unknownYears(meta);
+     if(intent.questionOwnership&&['FL','NJ'].includes(state))putMessage("For a Florida candidate, open its parcel card and choose Look up published assessment name. New Jersey's connected statewide layer does not supply owner names; its official property-record link is available on the parcel card. Assessment names do not establish legal or beneficial ownership.");
+     const checklist=showCriteria(wholeAsk,rows,{requestedType,classUnavailable,sourceName:classSource});
+     if(!intent.designatedOnly)window.RadarChatProperties?.render(intent.top?rows.slice(0,intent.top):rows,meta);unknownYears(meta);
      putMessage("Research only: these records do not establish availability, title ownership, zoning approval, surveyed boundaries or an investment recommendation."+(missing.length?" Requested conditions remain unverified: "+missing.join(", ")+".":""));
      if(intent.top)putMessage("Showing the first "+Math.min(intent.top,rows.length)+" accepted records; "+rows.length+" retrieved in this search. "+(intent.sort?"Ranked by acreage within retrieved records only.":"Nearest first."));
      if(intent.questionOwnership)await ownerAnswer(intent);
-     if(intent.questionOZ)await ozAnswer(intent);
+     if(intent.questionOZ){const before=rows.slice();await ozAnswer(intent);if(before.length&&bridge().getMeta().scanId===meta.scanId)showCriteria(wholeAsk,before,{requestedType,classUnavailable,sourceName:classSource,before:checklist,counts:ozCounts(before)});}
      if(intent.recommendation)window.RadarAcquisition?.build({officialOffersOnly:intent.governmentOffersOnly});
      if(!intent.questionOwnership&&!intent.questionOZ){const host=$('agentLog'),cards=[...host.querySelectorAll('.chat-properties')].find(n=>n.dataset.scan===String(meta.scanId));if(cards)host.scrollTop=cards.offsetTop-host.offsetTop;}
 
@@ -664,7 +696,7 @@
      const box=$("agentPrompt");
      // The grey example in an empty box reads as filled in, so pressing the button runs that example instead of doing nothing.
      if(!clean(raw||'')){if(busy)return;raw=box.placeholder||'Industrial 5+ acres in Perth Amboy, NJ';putMessage('The search box was empty, so I ran the example: “'+raw+'”. Type your own town, size or property type any time.');}
-     box.value='';box.focus();
+     box.value='';box.focus();askedText=clean(raw);
      // Outcome rule: every message ends in an action that says how it was read, a question with choices,
      // or an honest "can't do that". The safety net below guarantees the chat is never silent.
      const log=$("agentLog"),marker=log?.lastElementChild||null;
@@ -673,7 +705,7 @@
      const replied=()=>{if(!log)return true;if(marker&&!marker.isConnected)return true;let e=marker?marker.nextElementSibling:log.firstElementChild;while(e){if(!e.classList.contains('user'))return true;e=e.nextElementSibling;}return false;};
      const finish=async(task,resolved)=>{
        try{await task;}catch{}
-       if(resolved?.then&&!busy&&bridge().getResults().length&&bridge().getMeta().complete!==undefined){try{await ask(resolved.then,{quietUser:false});}catch{}}
+       if(resolved?.then&&!window.RadarCriteria?.read(raw).designatedOnly&&!busy&&bridge().getResults().length&&bridge().getMeta().complete!==undefined){try{await ask(resolved.then,{quietUser:false});}catch{}}
        if(clean(raw)&&!replied())putMessage("I didn't catch that. Try a town, county, ZIP code or street address with a property type, for example \"industrial over 5 acres in Edison NJ\", or ask about a property in your results. Type help for more examples.");
      };
      if(!P||busy)return finish(ask(raw));

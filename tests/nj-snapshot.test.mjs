@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+const S=createRequire(import.meta.url)('../assets/radar-nj-snapshot.js'),dir=new URL('../assets/data/nj-industrial/',import.meta.url),read=f=>JSON.parse(readFileSync(new URL(f,dir),'utf8')),index=read('index.json');
+test('every county file is complete, unique and industrial',()=>{let n=0;const ids=new Set();for(const c of Object.values(index.counties)){const rows=read(c.file).rows;assert.equal(rows.length,c.count);n+=rows.length;for(const r of rows){ids.add(r[0]);assert.equal(r[index.fields.indexOf('PROP_CLASS')],'4B');}}assert.equal(n,index.count);assert.equal(ids.size,n);});
+test('no owner name or mailing field is saved',()=>{assert.ok(!index.fields.some(f=>/OWNER|ST_ADDRESS|CITY_STATE|ZIP/.test(f)));});
+test('geometry decodes to closed New Jersey outlines',()=>{for(const r of read('hudson.json').rows.slice(0,200)){const f=S.decode(r,index.fields,index.scale),ring=(f.geometry.type==='Polygon'?f.geometry.coordinates:f.geometry.coordinates[0])[0];assert.deepEqual(ring[0],ring.at(-1));assert.ok(ring.every(([x,y])=>x>-75.7&&x<-73.8&&y>38.8&&y<41.4));}});
+test('landfill and mostly-wet sites sort last and say why',()=>{const a={acres:600,original:{WETLAND_PCT:79}},b={acres:90,original:{WETLAND_PCT:10}},c={acres:200,original:{LANDFILL_NAME:'ILR'}},d={acres:20,original:{}};assert.deepEqual([a,b,c,d].sort(S.bySize),[b,d,a,c]);assert.match(S.constraint(a),/79% wetlands or water/);assert.match(S.constraint(c),/landfill: ILR/);assert.equal(S.constraint(b),'');});
+test('the label never claims the copy is current without checking',()=>{const s={edited:1787045558134,savedAt:'2026-12-30'};assert.match(S.note(s,'current'),/nothing newer/);assert.match(S.note(s,'unknown'),/newer records could exist/);assert.match(S.note(s,'older'),/published newer/);});

@@ -12,6 +12,6 @@ for(const match of [...html.matchAll(/<link\b[^>]*href="(assets\/[^"?]+)(?:\?[^\
 for(const match of [...html.matchAll(/<script\b[^>]*src="(assets\/[^"?]+)(?:\?[^\"]*)?"[^>]*><\/script>/g)]){const code=safeScript(await readFile(path.join(dist,match[1]),'utf8'));html=html.replace(match[0],()=>'<script>'+code+'</script>');}
 const json=JSON.stringify(data).replaceAll('<','\\u003c');html=html.replace('</head>',()=>'<script>window.__RADAR_STANDALONE_REFERENCE__='+json+';</script></head>');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let licenses='';for(const name of ['assets/vendor/LEAFLET-LICENSE.txt','assets/vendor/TURF-LICENSE.txt','assets/OSMTOGEOJSON-LICENSE.txt','assets/fonts/dm-sans-LICENSE.txt','assets/fonts/manrope-LICENSE.txt'])licenses+='\n'+name+'\n'+await readFile(path.join(dist,name),'utf8');
+let licenses='';for(const name of ['assets/vendor/LEAFLET-LICENSE.txt','assets/vendor/TURF-LICENSE.txt','assets/OSMTOGEOJSON-LICENSE.txt','assets/fonts/dm-sans-LICENSE.txt','assets/fonts/manrope-LICENSE.txt','assets/fonts/inter-LICENSE.txt'])licenses+='\n'+name+'\n'+await readFile(path.join(dist,name),'utf8');
 html=html.replace('</body>',()=>'<template id="local-library-licenses">'+escape(licenses)+'</template></body>');
 const output=process.argv[2]||path.join(root,'.radar/Capital_Radar_Local_Reference_Preview.html');await writeFile(output,html);console.log('Local-only self-contained reference preview written: '+output);

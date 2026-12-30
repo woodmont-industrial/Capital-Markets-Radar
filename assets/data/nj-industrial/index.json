@@ -1,0 +1,257 @@
+{
+ "format": "RadarNJIndustrialSnapshot",
+ "version": 1,
+ "source": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/ArcGIS/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+ "where": "PROP_CLASS = '4B'",
+ "savedAt": "2026-12-30",
+ "stateDataEdited": 1787045558134,
+ "landfillSource": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Utilities/MapServer/29",
+ "landfillRule": "at least half of the parcel lies inside a state-mapped landfill",
+ "count": 16433,
+ "withoutGeometry": 0,
+ "landfillParcels": 33,
+ "fields": [
+  "OBJECTID",
+  "PAMS_PIN",
+  "PROP_LOC",
+  "MUN_NAME",
+  "PROP_CLASS",
+  "CALC_ACRE",
+  "PCLLASTUPD",
+  "YR_CONSTR",
+  "BLDG_DESC",
+  "COUNTY",
+  "DWELL",
+  "LAND_VAL",
+  "IMPRVT_VAL",
+  "DEED_BOOK",
+  "DEED_PAGE",
+  "SALE_PRICE",
+  "DEED_DATE",
+  "NET_VALUE",
+  "PCLBLOCK",
+  "PCLLOT",
+  "PCL_MUN",
+  "PCLQCODE",
+  "LANDFILL_NAME",
+  "WETLAND_PCT",
+  "rings"
+ ],
+ "wetlandSource": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Land_lu/MapServer/13",
+ "wetlandRule": "percent of the parcel mapped as wetland or water in the 2015 state land-use map; parcels of 10+ acres only",
+ "wetlandChecked": 1927,
+ "mostlyWet": 132,
+ "scale": 100000,
+ "counties": {
+  "Atlantic": {
+   "file": "atlantic.json",
+   "count": 217,
+   "bounds": [
+    -74.97118,
+    39.3116,
+    -74.43385,
+    39.67549
+   ]
+  },
+  "Bergen": {
+   "file": "bergen.json",
+   "count": 2394,
+   "bounds": [
+    -74.26883,
+    40.7714,
+    -73.93403,
+    41.11144
+   ]
+  },
+  "Burlington": {
+   "file": "burlington.json",
+   "count": 657,
+   "bounds": [
+    -75.03673,
+    39.59368,
+    -74.46005,
+    40.17193
+   ]
+  },
+  "Camden": {
+   "file": "camden.json",
+   "count": 820,
+   "bounds": [
+    -75.13334,
+    39.62087,
+    -74.83871,
+    39.99509
+   ]
+  },
+  "Cape May": {
+   "file": "cape-may.json",
+   "count": 16,
+   "bounds": [
+    -74.87564,
+    38.9896,
+    -74.62585,
+    39.29273
+   ]
+  },
+  "Cumberland": {
+   "file": "cumberland.json",
+   "count": 306,
+   "bounds": [
+    -75.23797,
+    39.22134,
+    -74.8886,
+    39.545
+   ]
+  },
+  "Essex": {
+   "file": "essex.json",
+   "count": 1918,
+   "bounds": [
+    -74.37242,
+    40.68679,
+    -74.11834,
+    40.89003
+   ]
+  },
+  "Gloucester": {
+   "file": "gloucester.json",
+   "count": 409,
+   "bounds": [
+    -75.40312,
+    39.53802,
+    -74.9411,
+    39.88143
+   ]
+  },
+  "Hudson": {
+   "file": "hudson.json",
+   "count": 1299,
+   "bounds": [
+    -74.1651,
+    40.6453,
+    -74.00296,
+    40.82303
+   ]
+  },
+  "Hunterdon": {
+   "file": "hunterdon.json",
+   "count": 144,
+   "bounds": [
+    -75.19391,
+    40.35647,
+    -74.71652,
+    40.74606
+   ]
+  },
+  "Mercer": {
+   "file": "mercer.json",
+   "count": 270,
+   "bounds": [
+    -74.93025,
+    40.16626,
+    -74.49331,
+    40.39336
+   ]
+  },
+  "Middlesex": {
+   "file": "middlesex.json",
+   "count": 2022,
+   "bounds": [
+    -74.59004,
+    40.26563,
+    -74.2065,
+    40.60352
+   ]
+  },
+  "Monmouth": {
+   "file": "monmouth.json",
+   "count": 513,
+   "bounds": [
+    -74.54152,
+    40.0943,
+    -73.98191,
+    40.45272
+   ]
+  },
+  "Morris": {
+   "file": "morris.json",
+   "count": 966,
+   "bounds": [
+    -74.84159,
+    40.66319,
+    -74.28113,
+    41.04744
+   ]
+  },
+  "Ocean": {
+   "file": "ocean.json",
+   "count": 376,
+   "bounds": [
+    -74.53843,
+    39.64618,
+    -74.08129,
+    40.16532
+   ]
+  },
+  "Passaic": {
+   "file": "passaic.json",
+   "count": 1449,
+   "bounds": [
+    -74.47962,
+    40.82073,
+    -74.10761,
+    41.18803
+   ]
+  },
+  "Salem": {
+   "file": "salem.json",
+   "count": 60,
+   "bounds": [
+    -75.543,
+    39.46265,
+    -75.11746,
+    39.77064
+   ]
+  },
+  "Somerset": {
+   "file": "somerset.json",
+   "count": 624,
+   "bounds": [
+    -74.7474,
+    40.39787,
+    -74.40309,
+    40.72599
+   ]
+  },
+  "Sussex": {
+   "file": "sussex.json",
+   "count": 185,
+   "bounds": [
+    -74.81423,
+    40.8995,
+    -74.38732,
+    41.3143
+   ]
+  },
+  "Union": {
+   "file": "union.json",
+   "count": 1618,
+   "bounds": [
+    -74.45515,
+    40.59198,
+    -74.1605,
+    40.73429
+   ]
+  },
+  "Warren": {
+   "file": "warren.json",
+   "count": 170,
+   "bounds": [
+    -75.20272,
+    40.63056,
+    -74.80959,
+    41.01128
+   ]
+  }
+ }
+}

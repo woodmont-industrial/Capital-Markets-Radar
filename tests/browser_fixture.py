@@ -51,7 +51,12 @@ def focused_parcel_fits(page, timeout_ms=8000):
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Most suites mock the live state service. The saved New Jersey copy is served only when a suite turns it on.
+SAVED_COPY={'on':False}
 class QuietHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if '/nj-industrial/' in self.path and not SAVED_COPY['on']:return self.send_error(404)
+        super().do_GET()
     def log_message(self, *args):
         pass
 
@@ -110,6 +115,8 @@ def respond(route, payload, status=200):
     route.fulfill(status=status, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(payload))
 
 def network(route):
+    if '/nj-industrial/' in route.request.url and not SAVED_COPY['on']:
+        route.fulfill(status=404,body='');return
     parsed = urlparse(route.request.url)
     if parsed.hostname=='127.0.0.1' and parsed.path.endswith('/assets/data/recovered-reference.json'):
         respond(route,{'format':'RadarRecoveredReference','version':1,'sourceFile':'synthetic-empty.html','fileGeneratedAt':'2026-09-28','groups':[],'records':[],'municipalOverlays':[],'ozReference':[]});return

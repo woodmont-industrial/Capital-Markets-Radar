@@ -36,7 +36,7 @@
     }
     const scan=()=>{for(const card of doc.querySelectorAll('.executive-parcel'))decorate(card);};
     root.fetch('assets/data/nj-county-tax-list-facts.json',{credentials:'omit',cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
-      if(!d||d.format!=='RadarCountyTaxListFacts'||!d.records)return;data=d;scan();
+      if(!d||d.format!=='RadarCountyTaxListFacts'||!d.records)return;data=d;root.RadarCountyTaxFacts.zone=id=>clean(d.records?.[id]?.zone);scan();doc.dispatchEvent(new CustomEvent('radar:county-facts'));
       new MutationObserver(scan).observe(doc.body,{subtree:true,childList:true});
     }).catch(()=>{});
   }

@@ -47,8 +47,10 @@ try:
   page=browser.new_page(viewport={'width':1366,'height':900});page.add_init_script(SIMPLE);page.route('**/*',network);page.goto(base);unlock(page);page.wait_for_function('document.body.classList.contains("radar-v34")');search(page)
   page.evaluate("RadarChatProperties.render(PublicRadarBridge.getResults().slice(0,1),PublicRadarBridge.getMeta())");page.wait_for_timeout(300)
   check('a single result is counted as "1 property"',page.locator('#agentLog .chat-properties:not(.superseded) > strong').last.text_content().startswith('1 property · '))
-  page.evaluate("document.getElementById('workspaceDrawer').scrollTop=0");gap=page.evaluate("document.querySelector('.radar-agent').getBoundingClientRect().top-document.querySelector('.v34-section-title h2').getBoundingClientRect().bottom")
-  check('the search panel has clear space below the section title',gap>=8)
+  page.evaluate("document.getElementById('workspaceDrawer').scrollTop=0");gap=page.evaluate("document.querySelector('.radar-agent').getBoundingClientRect().top-document.querySelector('header.top').getBoundingClientRect().bottom")
+  # The main action bar names this panel now; its title stays for screen readers only.
+  check('the search panel has clear space below the main action bar',gap>=8)
+  check('the panel title is still announced',page.locator('.v34-section-title h2').text_content()=='Acquisition Radar')
   page.close()
   # All tools keeps the full cards.
   page=browser.new_page(viewport={'width':1366,'height':900});page.route('**/*',network);page.goto(base);unlock(page);page.wait_for_function('document.body.classList.contains("radar-v34")');search(page)
