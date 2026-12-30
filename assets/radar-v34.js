@@ -19,7 +19,7 @@
   const simple=()=>document.body.dataset.radarMode!=='advanced',modeBox=make('section',null,'v34-mode-box');modeBox.id='v34ModeBox';
   function openData(id){show('data');const el=$(id);if(!el)return;if(el.tagName==='DETAILS')el.open=true;for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;requestAnimationFrame(()=>(el.closest('.v34-data-item')||el).scrollIntoView({block:'start'}));}
   const top=document.querySelector('header.top'),brand=top.firstElementChild;
-  brand.className='v34-brand';brand.replaceChildren(make('strong','Capital Radar'),make('small','Parcel research · V3.4'));
+  brand.className='v34-brand';brand.replaceChildren(make('strong','Capital Radar'),make('small','Parcel research'));
   const nav=document.querySelector('.workspace-mode-tabs');nav.classList.add('v34-nav');nav.setAttribute('aria-label','Radar navigation');top.insertBefore(nav,brand.nextSibling);
   const extra=make('section',null,'v34-list-view');extra.id='v34ListView';extra.hidden=true;$('workspaceDrawer').prepend(extra);
   const normal=[...$('workspaceDrawer').children].filter(e=>e!==extra);let view='scan';

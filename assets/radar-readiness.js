@@ -17,7 +17,7 @@
  }
  const sourced=r=>{const c=contactOf(r);return !!(c.phone||c.email);};
  const offerOf=r=>{const b=window.RadarAcquisitionEvidence?.();return b?.records?.length?window.RadarAcquisitionCore.observation(r,'public-offer','warehouse',{evidence:b.records,sources:b.sources}):null;};
- const assessRecord=r=>C().assess(r,{contact:contactOf(r).kind,offer:offerOf(r),designations:window.RadarOZ2Designations,screenings:window.RadarResearchScreenings?.(r.key)||[]});
+ const assessRecord=r=>C().assess(r,{contact:contactOf(r).kind,offer:offerOf(r),designations:window.RadarOZ2Designations,screenings:window.RadarResearchScreenings?.(r.key)||[],limit:window.RadarNJSnapshot?.constraint(r)||''});
  function scoreBox(a,{compact=false}={}){
   const box=node('div',null,'readiness-score'),top=node('div',null,'readiness-top');
   const s=node('div');s.append(node('strong',a.score+' / 100'),node('span','Acquisition readiness'));const e=node('div');e.append(node('strong',a.completeness+'%'),node('span','Evidence found ('+a.known+' of '+a.of+' checks)'));top.append(s,e);box.append(top);

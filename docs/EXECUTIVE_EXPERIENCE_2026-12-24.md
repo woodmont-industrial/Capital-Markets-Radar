@@ -34,9 +34,9 @@ Status: **for review. Not merged, not deployed.** The readiness weights are a dr
 | 351 Roosevelt Ave, Carteret | Pass. Exact parcel. The contact is shown as an on-site carrier, not an owner |
 | Opportunity Zone boundary cases | Pass. Designated, partial, eligible, not designated, not checked and unavailable stay separate |
 | Ranking | Pass. Carriers, tenants and operators never count as owner-side |
-| Unit tests | 469 of 469 pass |
+| Unit tests | 474 of 474 pass |
 | Python tests | 119 of 119 pass |
-| Browser suites | 40 of 40 pass |
+| Browser suites | 41 of 41 pass |
 
 ## Walkthrough (scripted, not yet done by a person)
 
@@ -55,6 +55,19 @@ Status: **for review. Not merged, not deployed.** The readiness weights are a dr
 - **Share in designated tracts** now shows under Best Opportunities, not only after an Opportunity Zone search.
 - **Zoom** is now tested in all four panel combinations.
 - **Still needs a person:** approval of the score weights and market criteria, and the five tasks tried by someone new to the tool.
+
+## Outside test of the live site, December 30
+
+| Finding | Cause | Now |
+|---|---|---|
+| Perth Amboy, Secaucus and Edison timed out | The state parcel server was slow | Industrial searches in New Jersey read a saved copy of the state's own file: 16,433 parcels. The three searches finish in about 1 second, with the same counts the live service gives (328 for Perth Amboy, 888 for Edison), and work with the state server down |
+| Is the saved copy current? | | Each session compares it with the state's "last edited" stamp and says current, older or could not check. The state last edited this file on August 18, 2026 |
+| Expand map left the right 41% gray | Pictures for the uncovered area started loading only after the click | They load ahead of time. Coverage right after opening went from 42-69% to 100% |
+| 100 Olympic Dr tops the size ranking | It is 79% wetlands or water on the state's 2015 map. State maps do not place it on a landfill | Sites at least half landfill or half wetlands sort last, with the reason shown |
+| Map toolbar wraps, center button cut off | Long labels | One row at 1280, 1440 and 1920 pixels |
+| Radius of 5 miles | Suggested smaller for speed | Kept at 5. Speed no longer depends on it. 3 miles is now an option |
+
+To refresh the saved copy: `python3 scripts/build-nj-snapshot.py`.
 
 ## Not solved, and shown as unknown
 

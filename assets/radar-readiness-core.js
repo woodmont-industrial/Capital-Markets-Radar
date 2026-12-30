@@ -25,7 +25,7 @@
  /* contact: 'owner-side' (sourced phone or email whose role ties it to the tax bill or owner), 'site-business' (tenant, operator or carrier), 'company-name' (owner company, no phone) or 'none'. */
  /* A carrier, tenant or operator is never the seller, even when its address matches the tax bill. */
  function contactRole(role){/* “(verify deed owner)” is a reminder, not evidence, so it is removed before reading the role. */const s=String(role||'').replace(/\([^)]*verify[^)]*\)/gi,'');if(/not (?:the |an? )?owner|carrier|occupant|tenant|operator|on-?site|business at (?:the )?site|registry match/i.test(s))return 'site-business';if(/tax-?bill|mailing|assess(?:ment|ed) owner|deed owner|owner['’]?s? (?:office|contact)|property manager|landlord|leasing/i.test(s))return 'owner-side';return 'site-business';}
- function assess(r,{contact='none',offer=null,designations=null,screenings=[],policy=POLICY,ownerName=null}={}){
+ function assess(r,{contact='none',offer=null,designations=null,screenings=[],policy=POLICY,ownerName=null,limit=''}={}){
   const checks=[],add=(id,level,known,text,blocker)=>checks.push({id,label:LABELS[id],weight:policy.weights[id],level,known,points:policy.weights[id]*level,text,blocker});
   add('contact',{'owner-side':1,'site-business':.4,'company-name':.3}[contact]||0,contact!=='none',
    {'owner-side':'Phone or email on file with a source, tied to the tax bill. Not a confirmed deed owner.','site-business':'Phone or email for a business at the site. A tenant or operator is not the seller.','company-name':'Owner company named in the tax record. No phone or email yet.'}[contact]||'No sourced contact',contact==='owner-side'?null:contact==='none'?'No contact route':contact==='site-business'?'Only a site business is on file, not an owner':'No phone or email for the owner');
@@ -38,9 +38,9 @@
   add('sale',r.recordedSaleDate?1:0,!!r.recordedSaleDate,r.recordedSaleDate?'Last recorded sale '+r.recordedSaleDate:'No usable sale date published',null);
   const name=ownerName||r.publishedOwner?.publishedName||r.publishedOwner?.entityName||r.ownership?.entityName||null,pub=!!name&&PUBLIC.test(name);add('ownership',name?1:0,!!name,name?'Tax record names '+name+'. Title not verified.':'Owner name not loaded or not published',pub?'Publicly owned: needs a public disposition process':null);
   const total=Object.values(policy.weights).reduce((x,y)=>x+y,0);
-  return {score:Math.round(100*checks.reduce((n,c)=>n+c.points,0)/total),completeness:Math.round(100*checks.filter(c=>c.known).length/checks.length),known:checks.filter(c=>c.known).length,of:checks.length,checks,blockers:checks.map(c=>c.blocker).filter(Boolean),oz:z,ozText:OZ[z],publicOwner:name?pub:null,ownerName:name,credible:contact==='owner-side'||open,policy};
+  return {score:Math.round(100*checks.reduce((n,c)=>n+c.points,0)/total),completeness:Math.round(100*checks.filter(c=>c.known).length/checks.length),known:checks.filter(c=>c.known).length,of:checks.length,checks,limited:!!limit,blockers:[limit,...checks.map(c=>c.blocker)].filter(Boolean),oz:z,ozText:OZ[z],publicOwner:name?pub:null,ownerName:name,credible:contact==='owner-side'||open,policy};
  }
- /* Sourced owner-side contacts and verified offers come first, then the score. Every candidate is ranked, not only the first page. */
- function rank(items){return items.slice().sort((a,b)=>Number(b.result.credible)-Number(a.result.credible)||b.result.score-a.result.score||(b.record.acres??0)-(a.record.acres??0)||String(a.record.key).localeCompare(String(b.record.key)));}
+ /* Sites that are mostly landfill or wetland go last. Then sourced owner-side contacts and verified offers, then the score. Every candidate is ranked, not only the first page. */
+ function rank(items){return items.slice().sort((a,b)=>Number(!!a.result.limited)-Number(!!b.result.limited)||Number(b.result.credible)-Number(a.result.credible)||b.result.score-a.result.score||(b.record.acres??0)-(a.record.acres??0)||String(a.record.key).localeCompare(String(b.record.key)));}
  return {POLICY,LABELS,OZ,ozState,useState,contactRole,assess,rank,isPublicName:n=>PUBLIC.test(String(n||''))};
 });

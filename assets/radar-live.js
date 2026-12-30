@@ -43,7 +43,7 @@
       date: "2026 statewide update; parcel vintages vary",
       geometry: "polygon", bounds: [-75.6, 38.8, -73.8, 41.4],
       fields: "PAMS_PIN,PROP_LOC,MUN_NAME,PROP_CLASS,CALC_ACRE,PCLLASTUPD,YR_CONSTR,BLDG_DESC,COUNTY,DWELL,LAND_VAL,IMPRVT_VAL,DEED_BOOK,DEED_PAGE,SALE_PRICE,DEED_DATE,NET_VALUE,PCLBLOCK,PCLLOT,PCL_MUN,PCLQCODE",
-      id: "PAMS_PIN",orderField:"OBJECTID",attempts:2
+      id: "PAMS_PIN",orderField:"OBJECTID",attempts:2,timeoutMs:25000
     }
   };
   const domain=window.RadarDomain;
@@ -251,7 +251,7 @@
     const base={geometry:JSON.stringify(env),geometryType:"esriGeometryEnvelope",
       spatialRel:"esriSpatialRelIntersects",inSR:"4326",where:serverWhere(state,mode,min,source,wholeSitesOnly,countywide)};
     if(countywide){for(const field of ['geometry','geometryType','spatialRel','inSR'])delete base[field];}
-    status("Querying the public "+state+" parcel service. No saved internal database is being read.","info");
+    status("Searching public "+state+" parcel records…","info");
     try {
       if(countywide&&(!window.PublicRadarCounty||state==='FL'&&source===SOURCES.FL&&!['Martin','StLucie'].includes(window.PublicRadarCounty)))throw Error('Whole-county source is not configured; no centroid-circle search was substituted');
       if(source===SOURCES.FL&&window.RadarFLPolygons){const polygons=await window.RadarFLPolygons.resolve(SOURCES.FL,{signal:controller.signal});checkCurrent();if(polygons.source){source=polygons.source;activeSource=source;base.where=serverWhere(state,mode,min,source,wholeSitesOnly);}status(polygons.message,polygons.source?'info':'warning');}
@@ -317,23 +317,25 @@
       // 12 s and restarting discards the server's work; give it one long wait plus one retry instead.
       // NJ pages are ordered by a stable key, so a page is fully described by its offset and size. Start page 1 while
       // the (slow) count runs and keep up to three pages in flight; every page is still checked in order below.
-      const pageAhead=new Map(),njBatch=75,njCap=MAX_FEATURES;
-      const pageRequest=(offset,size)=>arcgisQuery(source,base,{f:"geojson",outFields:[...new Set([...source.fields.split(","),source.orderField])].join(","),
+      /* Industrial parcels come from the saved copy of the state's own file. Anything else, or a missing copy, asks the state. */
+      const saved=state==='NJ'&&mode==='industrial'&&window.RadarNJSnapshot?await window.RadarNJSnapshot.find(countywide?{county:window.PublicRadarCounty,signal:controller.signal}:{envelope:env,signal:controller.signal}):null;checkCurrent();
+      const pageAhead=new Map(),njBatch=saved?Math.max(1,saved.features.length):75,njCap=saved?njBatch:MAX_FEATURES;
+      const pageRequest=(offset,size)=>saved?Promise.resolve({features:saved.features.slice(offset,offset+size)}):arcgisQuery(source,base,{f:"geojson",outFields:[...new Set([...source.fields.split(","),source.orderField])].join(","),
           returnGeometry:"true",outSR:"4326",geometryPrecision:"5",maxAllowableOffset:"0.00002",resultOffset:String(offset),resultRecordCount:String(size),orderByFields:source.orderField+" ASC"},controller.signal);
       const startPage=(offset,size)=>{const key=offset+":"+size;if(!pageAhead.has(key)){const request=pageRequest(offset,size);request.catch(()=>{});pageAhead.set(key,request);}return pageAhead.get(key);};
       if(state==='NJ')startPage(0,Math.min(njBatch,njCap));
       const slowCount=state==='NJ'?setTimeout(()=>{if(scanState==='loading'&&currentScan===scanId)status(source.name+" is slow to count matching parcels. Still waiting (up to 30 seconds) before retrying once…","info");},8000):null;
-      let count;try{count=await arcgisQuery(source,base,{returnCountOnly:"true",returnGeometry:"false"},controller.signal,state==='NJ'?{timeoutMs:30000,attempts:2}:{});}finally{clearTimeout(slowCount);}
+      let count;try{count=saved?{count:saved.features.length}:await arcgisQuery(source,base,{returnCountOnly:"true",returnGeometry:"false"},controller.signal,state==='NJ'?{timeoutMs:30000,attempts:2}:{});}finally{clearTimeout(slowCount);}
       checkCurrent();
-      if(state==='NJ'&&count.count===0){status('NJGIN returned an empty count. Verifying once before accepting an empty search…','info');count=await arcgisQuery(source,base,{where:'('+base.where+') AND 1=1',returnCountOnly:'true',returnGeometry:'false',_radarVerify:Date.now()},controller.signal,{timeoutMs:30000,attempts:2});checkCurrent();}
+      if(state==='NJ'&&!saved&&count.count===0){status('NJGIN returned an empty count. Verifying once before accepting an empty search…','info');count=await arcgisQuery(source,base,{where:'('+base.where+') AND 1=1',returnCountOnly:'true',returnGeometry:'false',_radarVerify:Date.now()},controller.signal,{timeoutMs:30000,attempts:2});checkCurrent();}
       const total=count.count;
       if(!Number.isInteger(total)||total<0) throw Error("The public source did not return a reliable record count. Search was not accepted as complete.");
       countResult=total;expectedSourceCount=total;
       // Verify each ordered page against the source count. Never treat a short or
       // repeated page as proof that a capped service exhausted its results.
-      const featureLimit=countywide&&[SOURCES.PBC,SOURCES.BRO,SOURCES.MDC].includes(source)?900:MAX_FEATURES;
+      const featureLimit=countywide&&[SOURCES.PBC,SOURCES.BRO,SOURCES.MDC].includes(source)?900:saved?njCap:MAX_FEATURES;
       const multipart=state==="PA"&&source.provider==="northampton",collector=multipart?window.RadarPA.createCollector(source,window.turf):null,pagesSeen=new Set();
-      const batchSize=state==="PA"?50:state==="NJ"?75:150,objectIds=new Set();let received=0,finished=total===0;
+      const batchSize=state==="PA"?50:state==="NJ"?njBatch:150,objectIds=new Set();let received=0,finished=total===0;
       // Seek by the published parcel key instead of relying on returned OIDs
       // or server-specific handling of objectIds and offsets.
       let lastParcelId=null;
@@ -380,6 +382,7 @@
       const msg=countywide?records.length+" accepted parcels countywide in "+searchSnapshot.countyLabel+" County; "+received+" of "+total+" source records retrieved. No radius limit.":records.length ? (fmt(records.length)+" parcel geometries intersect the "+radius+"-mile search. Distances use a map reference point and may exceed the radius for edge parcels.") :
         "The source responded successfully but no accepted parcel geometries intersect the selected radius.";
       status(msg+(multipart?" Combined "+received+" county boundary rows into "+collector.features().length+" source parcel records; reported acreage is counted once per parcel.":""),"success");$("lastUpdated").textContent=sourceTime.toLocaleString();document.dispatchEvent(new CustomEvent("radar:scan-complete",{detail:{count:records.length,state:sourceState,source:source.name}}));
+      if(saved){searchSnapshot.savedCopy={savedAt:saved.savedAt,edited:saved.edited};window.RadarNJSnapshot.freshness().then(f=>{if(currentScan!==scanId||scanState!=="complete")return;const text=window.RadarNJSnapshot.note(saved,f);searchSnapshot.savedCopy.note=text;status($("statusText").textContent+" "+text,f==="older"?"warning":"success");document.dispatchEvent(new CustomEvent("radar:source-note",{detail:{text}}));});}
     } catch(e) {
       if(currentScan!==scanId)return;
       scanComplete=false;scanState=controller.signal.aborted?"cancelled":records.length?"partial":"failed";
@@ -616,10 +619,10 @@
     },
     getSearch:()=>searchSnapshot?JSON.parse(JSON.stringify(searchSnapshot)):null,
     setAcreageFilter:(value,op,upper)=>{const f=domain.acreageFilter(value,op,upper);$("minAcres").value=f.value;$("acreageComparison").value=f.op;$("maxAcres").value=f.max??"";$("maxAcresField").hidden=f.op!=="between";},
-    sortResults:sort=>{records.sort(sort==="largest"?(a,b)=>(b.acres??-1)-(a.acres??-1):(a,b)=>a.distance-b.distance);renderResults();},
+    sortResults:sort=>{records.sort(sort==="largest"?window.RadarNJSnapshot?.bySize||((a,b)=>(b.acres??-1)-(a.acres??-1)):(a,b)=>a.distance-b.distance);renderResults();},
     getSource:(state,lat,lon)=>state==="FL"&&activeSource?.polygonCandidate?activeSource:state==="PA"?(activeSource?.mappings?activeSource:preparedPA.get(window.PublicRadarCounty)||providerFor(state,lat,lon)):providerFor(state,lat,lon),
     getCenter:()=>map?{lat:map.getCenter().lat,lon:map.getCenter().lng}:null,
-    getSearchCenter:()=>({...searchAnchor}),cancelCenterSelection:()=>{centerMode=false;$("setSearchCenter").setAttribute("aria-pressed","false");$("setSearchCenter").textContent="Set search center";},setCenter:(lat,lon,zoom=13)=>{searchAnchor={lat,lon};traceMap('search-center',{targetZoom:zoom,caller:new Error().stack?.split('\n').slice(1,4).join(' | ')});if(map)map.setView([lat,lon],zoom,{animate:false});},getMap:()=>map,getMapTrace:()=>mapTrace.map(e=>({...e})),getLayers:()=>layers,
+    getSearchCenter:()=>({...searchAnchor}),cancelCenterSelection:()=>{centerMode=false;$("setSearchCenter").setAttribute("aria-pressed","false");$("setSearchCenter").textContent="Set center";},setCenter:(lat,lon,zoom=13)=>{searchAnchor={lat,lon};traceMap('search-center',{targetZoom:zoom,caller:new Error().stack?.split('\n').slice(1,4).join(' | ')});if(map)map.setView([lat,lon],zoom,{animate:false});},getMap:()=>map,getMapTrace:()=>mapTrace.map(e=>({...e})),getLayers:()=>layers,
     setStatus:status,getLastGeocode:()=>lastGeocode?{...lastGeocode}:null,getSubject:()=>subjectParcel,getLastGeocodeCounty:()=>lastGeocodeCounty,getSources:()=>({FL:providerFor("FL",map?.getCenter().lat,map?.getCenter().lng).url,NJ:SOURCES.NJ.url,PA:providerFor("PA")?.url})};
   function initMap(){
     if(!window.L||!window.turf||!domain){
@@ -645,7 +648,7 @@
     setBasemap();layers=L.layerGroup().addTo(map);
     map.on("dblclick",()=>clearTimeout(clickTimer));
     map.on("click",e=>{if(!centerMode||e.originalEvent?.detail>1)return;clearTimeout(clickTimer);clickTimer=setTimeout(()=>{if(!centerMode)return;searchAnchor={lat:e.latlng.lat,lon:e.latlng.lng};map.panTo(e.latlng);if(centerPin)centerPin.remove();centerPin=L.circleMarker(e.latlng,{radius:9,color:"#ffffff",weight:3,fillColor:"#f97316",fillOpacity:1,interactive:false}).addTo(map);centerPin.bindTooltip("Search center",{permanent:true,direction:"top",offset:[0,-10],className:"center-pin-label"});window.PublicRadarBridge.cancelCenterSelection();document.dispatchEvent(new CustomEvent("radar:center-selected"));status("Search center set explicitly. Existing results retain their original search area until you scan again.","info");},450);});
-    $("setSearchCenter").addEventListener('click',()=>{centerMode=!centerMode;if(centerMode&&$("identifyParcel").getAttribute('aria-pressed')==='true')$("identifyParcel").click();$("setSearchCenter").setAttribute('aria-pressed',String(centerMode));$("setSearchCenter").textContent=centerMode?'Tap the map…':'Set search center';});
+    $("setSearchCenter").addEventListener('click',()=>{centerMode=!centerMode;if(centerMode&&$("identifyParcel").getAttribute('aria-pressed')==='true')$("identifyParcel").click();$("setSearchCenter").setAttribute('aria-pressed',String(centerMode));$("setSearchCenter").textContent=centerMode?'Tap the map':'Set center';});
     $("basemap").addEventListener("change",setBasemap);
     $("fitResults").addEventListener("click",()=>{
       if(!records.length)return;
