@@ -348,3 +348,5 @@ body.radar-v34.v34-property-waiting.v34-right-collapsed .exec-bar .exec-panel[da
  body.radar-v34 .map-column .map-actions>*{white-space:nowrap;padding-inline:10px!important;min-width:0}
  body.radar-v34 .map-column .map-actions #basemap{flex:0 1 150px;width:auto}
 }
+html #accessGate .ai-data-link{margin:14px 0 0;font-size:15px}
+html #accessGate .ai-data-link a{color:#fff;display:inline-flex;align-items:center;min-height:44px}

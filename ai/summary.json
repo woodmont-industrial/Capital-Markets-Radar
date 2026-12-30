@@ -1,0 +1,33 @@
+{
+ "format": "RadarAIFeed",
+ "version": 1,
+ "parcelDataAssembled": "2026-11-17",
+ "designationRelease": "2026-11-05",
+ "newJersey": {
+  "parcels": 1749,
+  "acres": 18850,
+  "towns": 90,
+  "counties": 20,
+  "industrial": 634,
+  "vacant": 568,
+  "commercial": 547,
+  "designatedTracts": 130,
+  "withDeedDate": 1566,
+  "withZoningCode": 381
+ },
+ "florida": {
+  "parcels": 441,
+  "fileDate": "2026-09-28"
+ },
+ "pennsylvania": {
+  "parcels": 1051,
+  "fileDate": "2026-09-28"
+ },
+ "notConnected": [
+  "sale listings",
+  "lease listings",
+  "zoning approvals",
+  "utility capacity",
+  "verified deed ownership"
+ ]
+}
