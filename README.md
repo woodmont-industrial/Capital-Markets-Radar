@@ -18,7 +18,7 @@ See the [October 28 CEO acceptance review](docs/CEO_REVIEW_2026-10-28.md), [exec
 
 ## For AI assistants
 
-The site draws its map with JavaScript, so an assistant that opens it sees no properties. Point it at [`llms.txt`](llms.txt) instead: it lists plain Markdown and CSV files under [`ai/`](ai/) with every New Jersey parcel, town and tract, and the rules for reading them. No contacts or rankings are included. The site build regenerates them; run `node scripts/build-ai-feed.mjs` after changing the source data and commit the result.
+The site draws its map with JavaScript, so an assistant that opens it sees no properties. Point it at [`llms.txt`](llms.txt) instead: it lists plain Markdown and CSV files under [`ai/`](ai/) with every New Jersey industrial parcel, recent industrial sales and all Opportunity Zone tracts, and the rules for reading them. No contacts or rankings are included. The `Refresh data for AI assistants` workflow asks the state for newer parcels and sales every weekday, rebuilds these files, tests them and publishes. The site build also regenerates them; run `node scripts/build-ai-feed.mjs` after changing the source data and commit the result.
 
 ## Run locally
 

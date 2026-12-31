@@ -25,7 +25,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 706 Highway 35 | Neptune Twp | Commercial | 5.17 | $2,429,500 | 51% | 1997-07-31 | $830,000 | partial | 1335_802_36 |
 | 2070-2100 Route 66 | Neptune Twp | Commercial | 5.03 | $4,711,900 | 65% | 2018-04-25 |  | partial | 1335_802_2 |
 | 2303 W Bangs Ave | Neptune Twp | Commercial | 4.92 | $9,191,900 | 58% | 2003-09-18 | $550,000 | partial | 1335_816_13 |
-| 1001 Neptune Boulevard | Neptune Twp | Industrial | 4.56 | $9,012,000 | 81% | 2006-04-28 | $10,745,000 | partial | 1335_801_2 |
+| 1001 Neptune Boulevard | Neptune Twp | Industrial | 4.56 | $9,012,000 | 81% | 2024-07-17 |  | partial | 1335_801_2 |
 | 12 Pear Court | Howell Twp | Vacant land | 4.43 | $520,500 | 0% | 2022-03-09 | $2,188,008 | retained | 1321_4_2.13 |
 | 437 Highway 35 | Neptune Twp | Industrial | 4.34 | $2,272,700 | 63% |  |  | partial | 1335_904_6 |
 | 701 Highway 35 | Neptune Twp | Commercial | 4.21 | $1,544,200 | 44% | 2023-11-13 | $1,600,000 | partial | 1335_802_38 |

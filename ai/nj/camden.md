@@ -18,7 +18,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 8600 River Rd | Pennsauken Twp | Industrial | 19.38 | $13,762,000 | 71% | 2020-10-01 |  | retained | 0427_1903_1 |
 | 350 N Broadway East | Gloucester City | Commercial | 18 | $967,800 | 7% | 2003-03-26 | $950,000 | unknown | 0414_211_1 |
 | C & Arr | Pennsauken Twp | Vacant land | 17.9 | $620,000 | 0% |  |  | retained | 0427_1803_6 |
-| 500 University Court | Gloucester Twp | Industrial | 17.08 | $10,935,000 | 89% | 2014-03-04 | $8,100,000 | new | 0415_14002_2 |
+| 500 University Court | Gloucester Twp | Industrial | 17.08 | $10,935,000 | 89% | 2025-08-12 | $36,200,000 | new | 0415_14002_2 |
 | 75 Erie St | Camden City | Industrial | 17.04 | $966,300 | 38% | 2018-06-12 | $1,100,000 | retained | 0408_1_1 |
 | 201 Erie St | Camden City | Industrial | 17 | $2,156,300 | 67% | 2015-01-29 | $2,800,000 | retained | 0408_2_2 |
 | 7245 Westfield Ave | Pennsauken Twp | Commercial | 14.28 | $1,627,300 | 22% |  |  | retained | 0427_1104_44 |
@@ -54,7 +54,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1251 So Front St | Camden City | Industrial | 6.38 | $1,317,300 | 12% | 1993-06-25 | $700,000 | unknown; retained | 0408_217_10 |
 | 1591 Hylton Rd | Pennsauken Twp | Industrial | 6.37 | $9,189,000 | 81% | 2024-03-18 | $7,758,007 | retained | 0427_2107_6 |
 | 1500-1600 Suckle Hwy | Pennsauken Twp | Industrial | 6.28 | $8,167,000 | 70% | 2012-01-03 |  | retained | 0427_2103_5 |
-| 9625 River Rd | Pennsauken Twp | Industrial | 6.25 | $1,050,000 | 47% | 2013-12-30 | $595,000 | retained | 0427_1804_1 |
+| 9625 River Rd | Pennsauken Twp | Industrial | 6.25 | $1,050,000 | 47% | 2025-12-29 | $595,000 | retained | 0427_1804_1 |
 | 8300 National Hwy | Pennsauken Twp | Industrial | 6.18 | $2,278,500 | 43% | 2014-05-09 | $1,000,000 | retained | 0427_2107_3 |
 | 200 Premium Outlets Drive | Gloucester Twp | Vacant land | 6.09 | $3,145,000 | 0% | 2023-10-24 | $28,770,038 | new | 0415_13105_1 |
 | 1700-08 Suckle Hwy | Pennsauken Twp | Industrial | 5.96 | $9,498,800 | 81% | 2021-02-18 | $10,720,000 | retained | 0427_2106_7 |
@@ -75,7 +75,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 2300 Mt Ephraim Ave | Woodlynne Boro | Commercial | 4.45 | $142,800 | 10% | 1986-06-10 | $75,000 | partial | 0437_901_1 |
 | Derousse Ave | Pennsauken Twp | Vacant land | 4.43 | $398,700 | 0% | 2020-04-15 | $1,039,500 | retained | 0427_1104_43 |
 | 400 Premium Outlets Drive | Gloucester Twp | Vacant land | 4.42 | $642,000 | 0% | 2014-06-05 | $13,000,000 | new | 0415_13106_1 |
-| 8290 National Hwy | Pennsauken Twp | Industrial | 4.42 | $14,750,000 | 85% | 2024-07-09 | $14,750,000 | retained | 0427_2107_2 |
+| 8290 National Hwy | Pennsauken Twp | Industrial | 4.42 | $14,750,000 | 85% | 2025-07-31 | $18,947,520 | retained | 0427_2107_2 |
 | 2700 Sicklerville Road | Gloucester Twp | Commercial | 4.39 | $1,824,700 | 64% | 2006-03-13 |  | new | 0415_14008_2 |
 | Del River & Jefferson Ave | Camden City | Industrial | 4.27 | $600,000 | 18% | 2008-09-30 |  | unknown | 0408_454_9 |
 | Riverside Drive | Camden City | Commercial | 4.19 | $1,710,400 | 12% | 2018-05-24 | $350,000 | retained | 0408_81.05_1 |
@@ -90,7 +90,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 400 University Court | Gloucester Twp | Industrial | 3.93 | $1,649,100 | 71% | 1999-11-03 | $294,975 | new | 0415_14002_8 |
 | 1 Triangle Lane | Gloucester Twp | Industrial | 3.9 | $2,365,300 | 80% | 2017-09-26 | $2,300,000 | new | 0415_14006_4 |
 | Rear Of Lot 19 | Pennsauken Twp | Vacant land | 3.86 | $519,800 | 0% | 2021-06-17 | $300,000 | retained | 0427_2002_6 |
-| 100 Freeway Drive | Gloucester Twp | Industrial | 3.76 | $2,047,000 | 77% | 2018-05-25 | $2,500,000 | new | 0415_14006_1 |
+| 100 Freeway Drive | Gloucester Twp | Industrial | 3.76 | $2,047,000 | 77% | 2025-04-21 | $8,570,000 | new | 0415_14006_1 |
 | 275 Griffith Morgan Ln | Pennsauken Twp | Industrial | 3.73 | $5,845,000 | 87% | 1973-02-15 | nominal | retained | 0427_1701_6 |
 | 522 Chelton Ave | Camden City | Industrial | 3.72 | $2,659,400 | 88% | 1992-01-02 | $850,000 | unknown | 0408_506_1 |
 | 1045 Thom L Busch Mem Hwy | Pennsauken Twp | Industrial | 3.7 | $5,603,000 | 80% | 2023-06-23 | $16,501,545 | retained | 0427_1906_15 |
@@ -120,7 +120,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1505 Route 73 | Pennsauken Twp | Commercial | 3.02 | $4,386,800 | 59% | 2020-02-14 | $4,155,790 | retained | 0427_2002_25 |
 | 130 Ferry Ave | Woodlynne Boro | Commercial | 3.02 | $314,900 | 47% | 2005-09-20 | $695,000 | partial | 0437_604_18 |
 | 1419 Union Ave | Pennsauken Twp | Commercial | 2.94 | $1,151,000 | 22% | 1993-11-12 | $3,500,000 | retained | 0427_2101_9 |
-| 1665 John Tipton Blvd | Pennsauken Twp | Industrial | 2.91 | $6,000,000 | 85% | 2021-12-15 | $6,000,000 | retained | 0427_2106_2 |
+| 1665 John Tipton Blvd | Pennsauken Twp | Industrial | 2.91 | $6,000,000 | 85% | 2025-09-17 | $10,000,000 | retained | 0427_2106_2 |
 | 2296 Mt Ephraim Ave | Woodlynne Boro | Commercial | 2.89 | $703,000 | 66% |  |  | partial | 0437_201_18 |
 | 809 Hylton Rd | Pennsauken Twp | Industrial | 2.88 | $5,140,000 | 88% | 2023-06-23 | $16,501,545 | retained | 0427_1906_2 |
 | 1660 Suckle Hywy | Pennsauken Twp | Industrial | 2.83 | $3,762,000 | 77% | 2016-05-27 | $3,400,000 | retained | 0427_2106_2.01 |
@@ -142,7 +142,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 900 So 2nd St | Camden City | Industrial | 2.48 | $589,800 | 75% | 2021-07-08 |  | retained | 0408_232_26 |
 | 855 Hylton Rd | Pennsauken Twp | Industrial | 2.45 | $4,760,000 | 85% | 2007-11-15 | $2,412,000 | retained | 0427_1906_6 |
 | Engard Ave & Balfour Rd | Pennsauken Twp | Vacant land | 2.41 | $268,800 | 0% |  |  | retained | 0427_1306_1 |
-| 500 Davistown Road | Gloucester Twp | Industrial | 2.4 | $908,200 | 78% | 2024-05-03 | $4,250,000 | new | 0415_13103_4 |
+| 500 Davistown Road | Gloucester Twp | Industrial | 2.4 | $908,200 | 78% | 2025-06-11 | $4,250,000 | new | 0415_13103_4 |
 | 200 University Court | Gloucester Twp | Vacant land | 2.39 | $2,700 | 0% |  |  | new | 0415_14002_9 |
 | 8400 Remington Ave | Pennsauken Twp | Industrial | 2.39 | $3,858,000 | 81% | 2020-07-30 | $80,100,000 | retained | 0427_2002_1 |
 | 8500 Remington Ave | Pennsauken Twp | Industrial | 2.38 | $3,425,000 | 79% | 2023-09-18 | $8,596,311 | retained | 0427_2005_6 |

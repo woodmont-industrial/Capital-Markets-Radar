@@ -38,12 +38,12 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 125 Long Ave | Hillside Twp | Industrial | 4.5 | $1,007,600 | 20% |  |  | partial | 2007_1110_16 |
 | 231-263 Long Ave | Hillside Twp | Industrial | 4.16 | $2,990,300 | 75% | 2019-09-20 | $14,000,000 | partial | 2007_1110_17 |
 | 460 Hillside Ave | Hillside Twp | Industrial | 4 | $1,598,700 | 55% | 2004-02-27 |  | partial | 2007_604_5 |
-| 171 Central Ave | Hillside Twp | Industrial | 3.81 | $1,891,100 | 52% | 2013-10-15 | $3,900,000 | partial | 2007_1110_10 |
+| 171 Central Ave | Hillside Twp | Industrial | 3.81 | $1,891,100 | 52% | 2025-02-28 |  | partial | 2007_1110_10 |
 | 65-87 Atalanta Plaza | Elizabeth City | Commercial | 3.79 | $20,750,600 | 45% | 2024-07-04 | $17,625,000 | retained | 2004_825.01_34.02 |
-| 735-757 S Front St | Elizabeth City | Industrial | 3.75 | $21,619,600 | 48% | 2020-04-24 | $6,500,000 | new | 2004_759_1 |
+| 735-757 S Front St | Elizabeth City | Industrial | 3.75 | $21,619,600 | 48% | 2025-11-25 | $19,400,000 | new | 2004_759_1 |
 | 480 Mundet Pl | Hillside Twp | Industrial | 3.7 | $1,423,600 | 53% | 2015-07-15 | $3,500,000 | partial | 2007_605_11 |
 | 367 Route 22 | Hillside Twp | Commercial | 3.7 | $2,315,000 | 60% | 2021-11-01 | $9,750,000 | partial | 2007_605_18 |
-| 28-36 Slater Dr | Elizabeth City | Industrial | 3.63 | $12,079,900 | 10% | 2016-04-26 | $4,931,383 | retained | 2004_825_28.04 |
+| 28-36 Slater Dr | Elizabeth City | Industrial | 3.63 | $12,079,900 | 10% | 2025-07-10 | $10,000,000 | retained | 2004_825_28.04 |
 | 1209 Central Ave | Hillside Twp | Industrial | 3.41 | $2,103,600 | 74% | 1987-11-19 | $4,200,000 | partial | 2007_1209_2 |
 | 1301 Central Ave | Hillside Twp | Industrial | 3.4 | $894,200 | 32% | 2012-12-20 |  | partial | 2007_1209_9 |
 | 43-59 Slater Dr&61-63 Atl | Elizabeth City | Industrial | 3.39 | $13,084,700 | 22% | 2017-05-31 | $4,725,000 | retained | 2004_825.01_34.01 |
@@ -59,7 +59,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1269 Central Ave | Hillside Twp | Vacant land | 2.68 | $381,500 | 0% | 2018-05-11 | $900,000 | partial | 2007_1209_8 |
 | 100 Burnett St | Hillside Twp | Industrial | 2.54 | $598,400 | 24% | 1990-12-26 | $350,000 | partial | 2007_203_1 |
 | 529-539 & R S Front St | Elizabeth City | Industrial | 2.51 | $10,837,400 | 30% | 2008-07-02 | $2,500,000 | new | 2004_770_5 |
-| 713-743 Amboy Ave | Elizabeth City | Industrial | 2.45 | $7,449,900 | 1% |  |  | new | 2004_752_1 |
+| 713-743 Amboy Ave | Elizabeth City | Industrial | 2.45 | $7,449,900 | 1% | 2025-08-21 | $22,000,000 | new | 2004_752_1 |
 | 56 Route 22 | Hillside Twp | Commercial | 2.44 | $1,849,900 | 71% | 1989-02-03 | $1,800,000 | partial | 2007_1404_12 |
 | 1285 Central Ave | Hillside Twp | Industrial | 2.35 | $1,220,300 | 65% | 2003-10-28 | $1,950,000 | partial | 2007_1209_8.01 |
 | 1433 No Broad St | Hillside Twp | Commercial | 2.33 | $1,928,000 | 79% | 2015-03-30 | $5,300,000 | partial | 2007_1012_1 |

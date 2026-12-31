@@ -1,27 +1,59 @@
 # Capital Radar: data for AI assistants
 
-> Industrial, commercial and vacant parcels of 2+ acres inside New Jersey's 130 designated Opportunity Zone 2.0 tracts, plus older Florida and Lehigh Valley reference lists. The Radar website draws its map with JavaScript, so read these files instead of the page.
+> Every industrial parcel in New Jersey, the commercial, vacant and industrial parcels of 2+ acres in its 130 designated Opportunity Zone 2.0 tracts, and older Florida and Lehigh Valley lists. Checked every weekday. The Radar website draws its map with JavaScript, so read these files instead of the page.
 
-New Jersey: 1,749 parcels, 18,850 acres, 90 towns. 634 industrial, 568 vacant, 547 commercial. Parcel data assembled 2026-11-17.
+State source last checked: 2026-12-31. State data last updated: 2026-08-18. Newest sale: 2026-11-17.
+16,433 industrial parcels statewide. 1,749 parcels in Opportunity Zone tracts (634 industrial, 568 vacant, 547 commercial), assembled 2026-11-17.
 
 ## How to use this
-1. "Where" question: read nj-towns.md.
-2. "Which properties" question: read nj-lists.md, or the county file.
-3. Filtering, ranking or charts: load nj-parcels.csv with code.
-4. Always give the address, town, acres and parcel ID, so a person can check it in the Radar.
+1. Always read briefing.md first. For "what is new", read changes.md too.
+2. One place: read its county file. Industrial anywhere: "Industrial by county". Vacant or commercial in an Opportunity Zone: "Opportunity Zone parcels by county".
+3. Sales, comps and pricing: read nj-sales.md, or nj-sales.csv with code.
+4. Filtering, ranking or charts: load a CSV with code. Each industrial county file has a .csv with the same name.
+5. Give the address, town, acres and parcel ID every time, and say how old the data is.
+6. For news, listings, tenants or market rents, search the web and cite it. Those are not in these files.
 
 ## Files
-- [ai/nj-parcels.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-parcels.csv): All 1,749 New Jersey parcels, every column. Best for analysis with code. (305 KB)
-- [ai/nj-towns.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-towns.md): Every town with counts, acres and its largest industrial parcel. Start here for "where" questions. (7 KB)
+- [ai/briefing.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/briefing.md): One-page picture of the state: totals, best lists and counties. Start here. (10 KB)
+- [ai/changes.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/changes.md): New deeds and new industrial parcels since the last state update, plus the newest sales. Read for "what is new". (3 KB)
+- [ai/nj-sales.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-sales.md): Newest and largest industrial sales, with price per square foot and county medians. Read for comps and pricing. (13 KB)
 - [ai/nj-lists.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-lists.md): Largest industrial, mostly-land-value, long-held, vacant, and newly designated. Start here for "which" questions. (34 KB)
+- [ai/nj-towns.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-towns.md): Every town with counts, acres and its largest industrial parcel. Start here for "where" questions. (7 KB)
+- [ai/nj-parcels.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-parcels.csv): All 1,749 New Jersey parcels, every column. Best for analysis with code. (305 KB)
 - [ai/nj-tracts.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-tracts.md): All 130 designated tracts. (9 KB)
 - [ai/florida.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/florida.csv): Florida: 441 parcels, file dated 2026-09-28, not rechecked. (50 KB)
 - [ai/florida.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/florida.md): Florida: largest 150 as a table. (19 KB)
 - [ai/lehigh-valley.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/lehigh-valley.csv): Lehigh Valley, Pennsylvania: 1051 parcels, file dated 2026-09-28, not rechecked. (100 KB)
 - [ai/lehigh-valley.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/lehigh-valley.md): Lehigh Valley, Pennsylvania: largest 150 as a table. (18 KB)
+- [ai/nj-industrial.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-industrial.csv): Every industrial parcel in New Jersey (16,433), any size, in or out of Opportunity Zones, with map coordinates. Large file: use code. (2404 KB)
+- [ai/nj-sales.csv](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj-sales.csv): All 1,157 recorded industrial sales since 2024-07-01. Use with code for comps. (119 KB)
+- [ai/status.json](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/status.json): When the data was last checked and updated. (1 KB)
 - [ai/summary.json](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/summary.json): Counts and dates. (1 KB)
 
-## New Jersey by county
+## Industrial by county, whole state
+- [ai/industrial/atlantic.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/atlantic.md): Atlantic County, largest 131. (14 KB)
+- [ai/industrial/bergen.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/bergen.md): Bergen County, largest 250. (27 KB)
+- [ai/industrial/burlington.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/burlington.md): Burlington County, largest 250. (27 KB)
+- [ai/industrial/camden.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/camden.md): Camden County, largest 250. (27 KB)
+- [ai/industrial/cape-may.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/cape-may.md): Cape May County, largest 5. (1 KB)
+- [ai/industrial/cumberland.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/cumberland.md): Cumberland County, largest 243. (25 KB)
+- [ai/industrial/essex.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/essex.md): Essex County, largest 250. (27 KB)
+- [ai/industrial/gloucester.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/gloucester.md): Gloucester County, largest 250. (27 KB)
+- [ai/industrial/hudson.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/hudson.md): Hudson County, largest 250. (27 KB)
+- [ai/industrial/hunterdon.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/hunterdon.md): Hunterdon County, largest 109. (12 KB)
+- [ai/industrial/mercer.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/mercer.md): Mercer County, largest 139. (15 KB)
+- [ai/industrial/middlesex.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/middlesex.md): Middlesex County, largest 250. (28 KB)
+- [ai/industrial/monmouth.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/monmouth.md): Monmouth County, largest 250. (26 KB)
+- [ai/industrial/morris.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/morris.md): Morris County, largest 250. (26 KB)
+- [ai/industrial/ocean.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/ocean.md): Ocean County, largest 250. (27 KB)
+- [ai/industrial/passaic.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/passaic.md): Passaic County, largest 250. (26 KB)
+- [ai/industrial/salem.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/salem.md): Salem County, largest 53. (6 KB)
+- [ai/industrial/somerset.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/somerset.md): Somerset County, largest 250. (27 KB)
+- [ai/industrial/sussex.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/sussex.md): Sussex County, largest 125. (13 KB)
+- [ai/industrial/union.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/union.md): Union County, largest 250. (26 KB)
+- [ai/industrial/warren.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/industrial/warren.md): Warren County, largest 105. (11 KB)
+
+## Opportunity Zone parcels by county
 - [ai/nj/ocean.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj/ocean.md): Ocean County, 383 parcels. (46 KB)
 - [ai/nj/middlesex.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj/middlesex.md): Middlesex County, 225 parcels. (28 KB)
 - [ai/nj/atlantic.md](https://woodmont-industrial.github.io/Capital-Markets-Radar/ai/nj/atlantic.md): Atlantic County, 220 parcels. (26 KB)
@@ -53,13 +85,17 @@ If a link will not open, use the same path on GitHub, for example https://raw.gi
 - recorded_use is the tax assessor's class, not zoning. zoning_code is filled for 381 parcels only.
 - Large vacant tracts in South Jersey can be Pinelands or other protected land. Check before calling one developable.
 - Assessed value is not market value. A deed price can be nominal or cover several parcels.
-- acres_basis "measured from map" means the state's published acreage looked wrong and was replaced.
+- acres_basis "measured from map" means the state's published acreage did not match the parcel outline, so the outline was used.
+- wetland_or_water_pct comes from the state's 2015 land-use map and covers industrial parcels of 10+ acres. At 50 or more, say so before calling a site usable.
 - A blank means unknown. It never means zero or no.
-- Coverage is limited to parcels of 2+ acres in designated tracts. A New Jersey property missing here may be outside a tract or under 2 acres.
+- Industrial coverage is statewide. Vacant and commercial coverage is limited to 2+ acres inside designated tracts.
+- Newest sale is 2026-11-17. Counties take weeks to record a deed and the state republishes about monthly, so the latest weeks are always incomplete.
 - Phone numbers, emails and rankings are deliberately not published here.
 
 ## Sources
 - New Jersey parcels: NJGIN / NJOGIS MOD-IV composite, https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0
+- Industrial sales: New Jersey Division of Taxation SR1A files, https://www.nj.gov/treasury/taxation/lpt/statdata.shtml
+- Wetlands and landfills: New Jersey Department of Environmental Protection
 - Designations: U.S. Treasury — 2027 QOZ Designations, https://home.treasury.gov/news/press-releases/sb0682
 - Environmental site names: New Jersey Department of Environmental Protection
 - Zoning codes: Ocean County Board of Taxation tax list, https://tax.co.ocean.nj.us/frmTaxBoardTaxListSearch

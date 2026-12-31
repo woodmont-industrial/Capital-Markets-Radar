@@ -22,7 +22,7 @@ await copyFile(root+'index.html',root+'dist/index.html');
 await copyFile(root+'workspace.html',root+'dist/workspace.html');
 await cp(root+'assets',root+'dist/assets',{recursive:true});
 // Plain files for AI assistants, rebuilt from the same data so they never drift from the site.
-const feed=await (await import('./build-ai-feed.mjs')).build();await mkdir(root+'dist/ai/nj',{recursive:true});for(const [p,f] of feed.files)await (await import('node:fs/promises')).writeFile(root+'dist/'+p,f.body);
+const feed=await (await import('./build-ai-feed.mjs')).build();await mkdir(root+'dist/ai/nj',{recursive:true});await mkdir(root+'dist/ai/industrial',{recursive:true});for(const [p,f] of feed.files)await (await import('node:fs/promises')).writeFile(root+'dist/'+p,f.body);
 console.log('Static site built in dist/; local libraries prepared in assets/vendor/.');
 
 const {readFile,access}=await import('node:fs/promises');

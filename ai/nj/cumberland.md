@@ -56,7 +56,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1268 N Delsea Dr | Vineland City | Commercial | 10.09 | $605,300 | 67% | 1965-05-17 |  | new | 0614_1502_29 |
 | 1942 N Mill Rd | Vineland City | Commercial | 10 | $3,137,600 | 83% | 2008-09-03 |  | new | 0614_1005_8 |
 | Almond Rd | Vineland City | Vacant land | 9.8 | $303,800 | 0% | 2018-02-28 |  | new | 0614_2703_3 |
-| 775 N Orchard Rd | Vineland City | Industrial | 9.79 | $396,200 | 72% | 2012-03-24 |  | new | 0614_2104_122 |
+| 775 N Orchard Rd | Vineland City | Industrial | 9.79 | $396,200 | 72% | 2025-05-30 |  | new | 0614_2104_122 |
 | N Mill Rd | Vineland City | Vacant land | 9.77 | $342,000 | 0% | 1986-10-16 |  | new | 0614_1101_3 |
 | 2000 N Delsea Dr | Vineland City | Vacant land | 9.75 | $300,000 | 0% | 2021-01-07 | nominal | new | 0614_1101_44 |
 | 650 N Delsea Dr | Vineland City | Commercial | 9.75 | $1,756,900 | 72% | 2003-06-01 | $957,929 | new | 0614_2104_96 |
@@ -68,7 +68,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | N Mill Rd | Vineland City | Vacant land | 9.38 | $328,300 | 0% | 2001-07-13 |  | new | 0614_1101_2 |
 | 2640 Freddy Ln | Vineland City | Industrial | 9.31 | $4,354,000 | 86% | 2024-07-24 | $4,596,500 | new | 0614_604_3.11 |
 | 1301 Almond Rd | Vineland City | Industrial | 9.12 | $226,800 | 1% | 2019-11-04 | nominal | new | 0614_2704_13 |
-| 1910 Gallagher Dr | Vineland City | Industrial | 8.96 | $4,319,000 | 90% | 1988-12-14 |  | new | 0614_303_53 |
+| 1910 Gallagher Dr | Vineland City | Industrial | 8.96 | $4,319,000 | 90% | 2024-12-23 | $4,200,000 | new | 0614_303_53 |
 | 1432 N Delsea Dr | Vineland City | Vacant land | 8.95 | $433,100 | 0% | 2004-08-24 | $75,000 | new | 0614_1502_25 |
 | 2400 Industrial Way | Vineland City | Industrial | 8.94 | $2,862,600 | 81% | 2000-10-18 |  | new | 0614_1003_10 |
 | Clarks Pond Rd | Fairfield Twp | Vacant land | 8.83 | $150,100 | 0% | 2001-07-17 |  | retained | 0605_25_1 |
@@ -80,10 +80,10 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 110 N Mill Rd | Vineland City | Commercial | 8.27 | $998,100 | 62% | 2010-01-22 |  | new | 0614_2605_12 |
 | Sunset Ave | Vineland City | Vacant land | 8.17 | $60,400 | 0% | 1999-10-27 | $50,000 | new | 0614_2009_4 |
 | 1400 N Mill Rd | Vineland City | Industrial | 8.04 | $835,000 | 47% | 2015-09-11 | $675,000 | new | 0614_1003_15 |
-| 3119 Chammings Ct | Vineland City | Industrial | 8.01 | $760,000 | 65% | 2021-06-07 | $600,000 | new | 0614_603_18 |
+| 3119 Chammings Ct | Vineland City | Industrial | 8.01 | $760,000 | 65% | 2026-04-16 |  | new | 0614_603_18 |
 | 1462 N Delsea Dr | Vineland City | Commercial | 7.92 | $436,200 | 47% | 2021-07-30 | $260,000 | new | 0614_1502_24 |
 | 3209 N Mill Rd | Vineland City | Industrial | 7.88 | $1,105,200 | 76% | 1991-06-07 |  | new | 0614_603_2 |
-| 1299 W Forest Grove Rd | Vineland City | Industrial | 7.82 | $2,680,900 | 62% | 2015-04-01 | $3,600,000 | new | 0614_604_8 |
+| 1299 W Forest Grove Rd | Vineland City | Industrial | 7.82 | $2,680,900 | 62% | 2025-04-30 |  | new | 0614_604_8 |
 | 441 S East Ave | Bridgeton City | Industrial | 7.7 | $604,400 | 75% | 1962-06-15 |  | retained | 0601_190_47 |
 | 1038 W Wheat Rd | Vineland City | Vacant land | 7.65 | $55,500 | 0% | 2009-12-30 | $68,000 | new | 0614_1101_68 |
 | 3366 N Mill Rd | Vineland City | Industrial | 7.65 | $959,000 | 75% | 1998-01-29 | $450,000 | new | 0614_302_9 |
@@ -101,7 +101,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1324 W Garden Rd | Vineland City | Vacant land | 6.56 | $113,600 | 0% | 1989-05-30 | $41,000 | new | 0614_604_23 |
 | 612 N Delsea Dr | Vineland City | Commercial | 6.43 | $1,416,000 | 79% | 1994-08-18 |  | new | 0614_2104_97 |
 | 1759 Gallagher Dr | Vineland City | Industrial | 6.31 | $698,300 | 75% | 1998-11-25 |  | new | 0614_314_5 |
-| 6 N Industrial Blvd | Bridgeton City | Industrial | 6.18 | $3,133,400 | 96% | 1997-03-20 | $2,100,000 | retained | 0601_189.01_4 |
+| 6 N Industrial Blvd | Bridgeton City | Industrial | 6.18 | $3,133,400 | 96% | 2025-06-05 |  | retained | 0601_189.01_4 |
 | 1570 W Weymouth Rd | Vineland City | Vacant land | 6.18 | $53,500 | 0% | 1934-08-30 |  | new | 0614_131_5 |
 | 399 E Broad Street | Bridgeton City | Commercial | 6.01 | $1,000,000 | 91% | 2015-11-30 | $999,999 | retained | 0601_123_10 |
 | 1252 W Oak Rd | Vineland City | Vacant land | 5.89 | $57,200 | 0% | 2022-08-10 | $240,000 | new | 0614_1502_41 |

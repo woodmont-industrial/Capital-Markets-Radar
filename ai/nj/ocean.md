@@ -168,7 +168,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 200 Syracuse Court | Lakewood Twp | Industrial | 5.16 | $7,220,000 | 86% | 2020-02-07 | $8,500,000 | retained | 1515_1600_9 |
 | Lanes Mills Road | Lakewood Twp | Vacant land | 5.16 | $53,200 | 0% |  |  | retained | 1515_188_25 |
 | 180 Lehigh Avenue | Lakewood Twp | Industrial | 5.15 | $5,589,000 | 82% | 2018-06-15 | $6,300,000 | retained | 1515_1605_12 |
-| 1084 Brook Road | Lakewood Twp | Industrial | 5.11 | $2,023,500 | 12% |  |  | retained | 1515_175_7.14 |
+| 1084 Brook Road | Lakewood Twp | Industrial | 5.11 | $2,023,500 | 12% | 2025-10-03 | $5,000,000 | retained | 1515_175_7.14 |
 | 10 S New Prospect Road | Jackson Twp | Commercial | 5.08 | $12,065,400 | 62% | 1998-12-17 |  | new | 1512_6402_1 |
 | 411 Boulevard Of Americas | Lakewood Twp | Commercial | 5.01 | $2,000,000 | 0% | 2019-04-15 |  | retained | 1515_961_2.10 |
 | 11 History Lane | Jackson Twp | Commercial | 5 | $15,600,000 | 53% | 2018-12-05 |  | new | 1512_6501_42.07 |
@@ -197,7 +197,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1118 Ocean Avenue | Lakewood Twp | Commercial | 4.56 | $6,518,300 | 76% | 1997-07-23 | $2,300,000 | retained | 1515_569_110 |
 | 2 Komo Drive | Lakewood Twp | Industrial | 4.54 | $5,000,000 | 82% | 2022-05-16 |  | retained | 1515_1160.04_44 |
 | 100 Kenyon Drive | Lakewood Twp | Industrial | 4.54 | $1,020,600 | 38% | 1996-07-17 | $340,275 | retained | 1515_1603.05_2.04 |
-| 1930 Swarthmore Avenue | Lakewood Twp | Industrial | 4.52 | $1,832,500 | 52% | 1999-06-10 | $271,380 | retained | 1515_1606_10 |
+| 1930 Swarthmore Avenue | Lakewood Twp | Industrial | 4.52 | $1,832,500 | 52% | 2025-09-30 | $5,895,000 | retained | 1515_1606_10 |
 | 700 Vassar Avenue | Lakewood Twp | Industrial | 4.49 | $3,420,000 | 74% | 2012-10-26 | $3,350,000 | retained | 1515_1602_13 |
 | 200 Boulevard Of Americas | Lakewood Twp | Commercial | 4.47 | $1,788,000 | 0% | 2015-12-02 | $1,350,000 | retained | 1515_961.01_2.05 |
 | Cedarbridge Avenue | Lakewood Twp | Vacant land | 4.39 | $483,100 | 0% | 2021-02-04 | $4,150,000 | retained | 1515_1160.01_386 |
@@ -271,7 +271,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1000 Towbin Avenue | Lakewood Twp | Industrial | 3.44 | $4,250,000 | 84% | 2007-01-24 | $41,462 | retained | 1515_1160.02_3 |
 | 1941 Rutgers Univ Blvd | Lakewood Twp | Industrial | 3.44 | $2,670,100 | 75% | 2017-10-18 | $3,000,000 | retained | 1515_1609_19 |
 | 750 Vassar Avenue | Lakewood Twp | Industrial | 3.42 | $5,227,400 | 87% | 2017-10-30 | $3,800,000 | retained | 1515_1602_6 |
-| 150 Lehigh Avenue | Lakewood Twp | Industrial | 3.41 | $1,852,100 | 64% | 1986-10-17 | $25,290 | retained | 1515_1605_9 |
+| 150 Lehigh Avenue | Lakewood Twp | Industrial | 3.41 | $1,852,100 | 64% | 2026-02-03 | $4,500,000 | retained | 1515_1605_9 |
 | 1950 Swarthmore Avenue | Lakewood Twp | Industrial | 3.4 | $2,766,500 | 76% | 2017-10-30 | $3,200,000 | retained | 1515_1606_12 |
 | 1925 Swarthmore Avenue | Lakewood Twp | Industrial | 3.4 | $3,403,200 | 81% | 2013-08-06 | $1,989,190 | retained | 1515_1609_16 |
 | 2085 Lanes Mill Road | Lakewood Twp | Commercial | 3.4 | $4,881,300 | 72% | 1986-05-21 |  | retained | 1515_188_12 |
@@ -326,7 +326,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 895 Towbin Avenue | Lakewood Twp | Industrial | 3.01 | $3,074,000 | 81% | 1979-09-25 | $21,070 | retained | 1515_1160_236 |
 | 1750 Oak Street | Lakewood Twp | Industrial | 3.01 | $3,480,300 | 83% | 2004-12-20 | $2,200,000 | retained | 1515_1160.04_60 |
 | 950 Airport Road | Lakewood Twp | Industrial | 3.01 | $1,250,000 | 53% | 2017-10-02 | $1,250,000 | retained | 1515_1160.04_61 |
-| 1885 Swarthmore Avenue | Lakewood Twp | Industrial | 3.01 | $2,592,100 | 77% | 2021-11-02 | $5,600,000 | retained | 1515_1609_12 |
+| 1885 Swarthmore Avenue | Lakewood Twp | Industrial | 3.01 | $2,592,100 | 77% | 2025-12-30 | $7,150,000 | retained | 1515_1609_12 |
 | 745 Airport Road | Lakewood Twp | Industrial | 3 | $5,717,000 | 90% | 2020-06-11 | $6,250,000 | retained | 1515_1160.01_232 |
 | 1710 Oak Street | Lakewood Twp | Industrial | 3 | $2,738,000 | 79% | 1996-01-01 |  | retained | 1515_1160.04_55 |
 | 1600 Oak Street | Lakewood Twp | Industrial | 3 | $3,102,600 | 81% | 1996-01-01 |  | retained | 1515_1160.05_45 |

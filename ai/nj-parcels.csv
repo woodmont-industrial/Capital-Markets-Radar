@@ -49,7 +49,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0814_56.02_25,Billingsport Rd,Paulsboro Boro,Gloucester,NJ,Industrial,40.25,state file,3018900,19981100,23000000,75000,87,,,,PLANT,,,34015500400,new,no,EXXONMOBIL OIL CORP PAULSBORO LUBE PLANT
 1201_102_5.02,Port Carteret Drive,Carteret Boro,Middlesex,NJ,Vacant land,40.05,measured from map,51647300,,51647300,1289667,0,,,,,,,34023980000,partial,no,US METALS REFINING CO
 1519_73_25,Blacks Branch,Manchester Twp,Ocean,NJ,Vacant land,40,state file,120000,,120000,3000,0,2024-01-15,,,,,PFAS,34029720105,retained,no,
-1225_25_1.01,Smith St,Woodbridge Twp,Middlesex,NJ,Industrial,39.91,state file,2518200,6516700,9034900,63092,72,2024-01-09,50000,,TERMINALS,,,34023004800,retained,no,BUCKEYE PERTH AMBOY TERMINAL PIPELINE UPGRADE PROJECT
+1225_25_1.01,Smith St,Woodbridge Twp,Middlesex,NJ,Industrial,39.91,state file,2518200,6516700,9034900,63092,72,2025-07-02,,,TERMINALS,,,34023004800,retained,no,BUCKEYE PERTH AMBOY TERMINAL PIPELINE UPGRADE PROJECT
 2004_825_39,101-271 Trumbull St,Elizabeth City,Union,NJ,Industrial,39.64,state file,74449400,500000,74949400,1878006,1,1993-12-30,1650000,,,1920,,34039039801,retained,no,BUILDING S @ ELIZABETH IND PK
 1335_2001_1,Trenton Ave,Neptune Twp,Monmouth,NJ,Vacant land,39.61,state file,636500,,636500,16069,0,2007-10-02,16793140,,VACANT LAND,,,34025807700,partial,no,
 1519_77_2,Beckerville Rd,Manchester Twp,Ocean,NJ,Vacant land,39.2,state file,138400,,138400,3531,0,2010-12-23,250000,,,,PFAR,34029720105,retained,no,
@@ -177,7 +177,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 2007_302_2,1441 Chestnut Ave,Hillside Twp,Union,NJ,Industrial,17.49,state file,3089900,653800,3743700,176667,17,2015-11-12,15000000,,B 1S,,,34039032300,partial,no,BAY CRANE SERVICE OF NJ
 1519_77_18,440 Beckerville Rd,Manchester Twp,Ocean,NJ,Commercial,17.15,state file,450000,817800,1267800,26245,65,2013-02-27,,,1SB 5670,1977,BV40,34029720105,retained,no,LAKEHURST BEHAVIORAL HEALTH CHARTER SYSTEMS
 0108_501_2,Corolla Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,17.08,state file,500000,,500000,29274,0,2024-10-11,,,,2025,,34001011702,retained,yes,
-0415_14002_2,500 University Court,Gloucester Twp,Camden,NJ,Industrial,17.08,state file,1287800,10417900,10935000,75398,89,2014-03-04,8100000,,FORM ACM WAREHO,,,34007608210,new,no,
+0415_14002_2,500 University Court,Gloucester Twp,Camden,NJ,Industrial,17.08,state file,1287800,10417900,10935000,75398,89,2025-08-12,36200000,,FORM ACM WAREHO,,,34007608210,new,no,
 0408_1_1,75 Erie St,Camden City,Camden,NJ,Industrial,17.04,measured from map,595500,370800,966300,34941,38,2018-06-12,1100000,,BB'S,1947,,34007600700,retained,no,CAMDEN SHIP REPAIR CO INC
 0108_1404_1,English Creek Avenue,Egg Harbor Twp,Atlantic,NJ,Vacant land,17,state file,137500,,137500,8088,0,,,,,,,34001011702,retained,yes,
 0408_2_2,201 Erie St,Camden City,Camden,NJ,Industrial,17,state file,709500,1446800,2156300,41735,67,2015-01-29,2800000,,CB,1981,,34007600700,retained,no,CAPITOL BUILDING SUPPLY
@@ -259,7 +259,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1335_701_1,720-726 Highway 35,Neptune Twp,Monmouth,NJ,Commercial,13.45,state file,1524400,7100000,8624400,113338,82,2015-12-15,2600000,,VACANT LAND,,,34025807600,retained,no,M&M @ NEPTUNE
 1515_1160.11_4,Commerce Boulevard,Lakewood Twp,Ocean,NJ,Vacant land,13.43,state file,1475100,,1475100,109853,0,2022-09-21,,,,,B5,34029715800,retained,no,
 0262_202_4.07,2 Teterboro Landing Dr,Teterboro Boro,Bergen,NJ,Vacant land,13.27,state file,11279500,,11279500,850000,0,2018-03-23,35350000,,COSTCO,,,34003036100,retained,no,PROLOGIS TETERBORO @ TETERBORO AIRPORT
-1216_430_1.03,1190 State St.,Perth Amboy City,Middlesex,NJ,Industrial,13.24,state file,662000,151300,813300,50000,19,2009-09-18,5100000,,EASEMENT/BULKHD,,,34023004502,retained,no,ASARCO FACILITY FORMER
+1216_430_1.03,1190 State St.,Perth Amboy City,Middlesex,NJ,Industrial,13.24,state file,662000,151300,813300,50000,19,2025-07-22,9250000,,EASEMENT/BULKHD,,,34023004502,retained,no,ASARCO FACILITY FORMER
 1515_1160.02_7.01,1001 New Hampshire Avenue,Lakewood Twp,Ocean,NJ,Industrial,13.18,state file,2570100,6416300,8986400,195000,71,2013-11-12,193017,,"140,000 SF",,M1,34029715800,retained,no,
 1201_2903_1,801 Roosevelt Ave,Carteret Boro,Middlesex,NJ,Commercial,13.05,state file,18681800,11279200,29961000,1431556,38,2007-02-08,10,"nominal price, not a market sale",,1972,,34023980000,partial,no,CARTERET CLEANERS @ CARTERET SHOPPING CENTER
 0108_401_16,Aifam Avenue,Egg Harbor Twp,Atlantic,NJ,Vacant land,13.03,state file,521200,,521200,40000,0,2022-07-29,550000,,,,,34001011702,retained,yes,
@@ -316,7 +316,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_1160.11_3,Commerce Boulevard,Lakewood Twp,Ocean,NJ,Vacant land,11.08,state file,608900,,608900,54970,0,2022-09-21,,,,,B5,34029715800,retained,no,
 0262_306_1.02,275 North St;.,Teterboro Boro,Bergen,NJ,Industrial,11.05,state file,7999700,11088900,19088600,724282,58,2001-01-29,14173930,,1SB,,,34003036100,retained,no,SECURE FREIGHT SEAL INC USA
 1515_1601_1.01,747 Vassar Avenue,Lakewood Twp,Ocean,NJ,Industrial,11,state file,2145000,5507300,7652300,195000,72,2005-06-20,,,1SS 93K WH/8K O,1997,M1,34029715800,retained,no,
-1217_202_42.02,1776 S 2nd St,Piscataway Twp,Middlesex,NJ,Industrial,10.97,state file,5578000,6782000,12360000,508478,55,2018-05-10,9800000,,JESERN IND,1955,,34023000300,new,no,GOLD AMERICAN
+1217_202_42.02,1776 S 2nd St,Piscataway Twp,Middlesex,NJ,Industrial,10.97,state file,5578000,6782000,12360000,508478,55,2025-05-12,,,JESERN IND,1955,,34023000300,new,no,GOLD AMERICAN
 0614_604_6,2621 Freddy Ln,Vineland City,Cumberland,NJ,Industrial,10.95,state file,1008800,6821300,7830100,92128,87,2021-03-15,,,,2010,,34011040901,new,no,
 0108_501_1,2 Ocean Club Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,10.9,state file,31900,,31900,2927,0,2024-10-11,,,RECREATION AREA,,,34001011702,retained,yes,
 1335_1004_14,1930 Heck Ave,Neptune Twp,Monmouth,NJ,Commercial,10.9,state file,1647200,12521200,14168400,151119,88,2024-04-26,,,1S-CB-A-3U,1999,,34025807700,partial,no,EXCELSIOR MEDICAL CORP
@@ -343,7 +343,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0102_61_22.05,801 Boardwalk,Atlantic City City,Atlantic,NJ,Commercial,10.34,state file,7200000,1384200,8584200,696594,16,2022-10-25,10,"nominal price, not a market sale",CASINO,,,34001002400,retained,yes,SHOWBOAT CASINO & HOTEL
 0415_14002_1,300 Freeway Drive,Gloucester Twp,Camden,NJ,Vacant land,10.33,state file,406300,,406300,39332,0,2020-04-20,70000,,FARM OFF 2019,,,34007608210,new,no,LOT 1 HOLDINGS
 1519_83.01_2.02,3000 Hilltop Rd,Manchester Twp,Ocean,NJ,Commercial,10.33,state file,3254100,9660900,12915000,315015,75,2023-03-10,29000000,,NURSING HO81353,1990,WTRC,34029720105,retained,no,MEADOWVIEW E GERIATICS WHITING HEALTHCARE CENTER
-1213_597.02_9,20 Triangle Rd,New Brunswick City,Middlesex,NJ,Industrial,10.29,state file,154300,100000,254300,14995,39,1968-12-01,275000,,INDUSTRIAL,,,34023005500,retained,no,A TO Z CHEMICAL RESOURCE RECOVERY INC
+1213_597.02_9,20 Triangle Rd,New Brunswick City,Middlesex,NJ,Industrial,10.29,state file,154300,100000,254300,14995,39,2025-10-17,,,INDUSTRIAL,,,34023005500,retained,no,A TO Z CHEMICAL RESOURCE RECOVERY INC
 0108_1029_6,1435 Doughty Road,Egg Harbor Twp,Atlantic,NJ,Commercial,10.26,state file,277000,292900,569900,26998,51,,,,OFFICE/WARE.,,,34001011702,retained,yes,SEMINOLE CONSTRUCTION AE STONE PVILLE
 0427_1803_5,9130 Griffith Morgan Ln,Pennsauken Twp,Camden,NJ,Industrial,10.24,state file,2570400,6957600,9528000,251040,73,2023-04-28,30297696,,1SCB,,,34007610800,retained,no,SIMMONS PET FOODS INC
 1111_16001_2,635 S Clinton Ave Unit B,Trenton City,Mercer,NJ,Commercial,10.18,state file,862800,10608700,11471500,84754,92,2023-01-13,17750000,,5SB,,,34021000800,retained,no,ROEBLING STEEL CO
@@ -359,7 +359,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1201_604_4,Lafayette St,Carteret Boro,Middlesex,NJ,Industrial,10.06,measured from map,4608000,457500,5065500,458097,9,2016-02-01,20645654,,,1973,,34023980000,partial,no,
 0614_1005_8,1942 N Mill Rd,Vineland City,Cumberland,NJ,Commercial,10,state file,549000,2588600,3137600,54900,83,2008-09-03,,,,2008,,34011040901,new,no,COMPASS WIRE CLOTH CORP
 1213_597.03_2,14 Terminal Rd,New Brunswick City,Middlesex,NJ,Industrial,10,state file,1450000,16476400,17926400,145000,92,2011-05-12,,,MFG+WHSE 200KSF,,,34023005500,retained,no,
-1219_13_1.04,700 Jernee Mill Road,Sayreville Boro,Middlesex,NJ,Industrial,10,state file,550000,610400,1160400,55000,53,2023-08-16,23475000,,BLK/METAL BLDG,,,34023007103,new,no,AMERICAN TRUCK & TRAILER
+1219_13_1.04,700 Jernee Mill Road,Sayreville Boro,Middlesex,NJ,Industrial,10,state file,550000,610400,1160400,55000,53,2026-09-25,36000000,,BLK/METAL BLDG,,,34023007103,new,no,AMERICAN TRUCK & TRAILER
 1219_25_1.01,287 Cheesequake Road,Sayreville Boro,Middlesex,NJ,Industrial,10,state file,393800,1582500,1976300,39380,80,2007-12-17,850000,,WAREHOUSE,,,34023007103,new,no,
 1515_1077_46,1359 River Avenue,Lakewood Twp,Ocean,NJ,Commercial,10,state file,2500000,3297600,5797600,250000,57,2021-06-22,13600000,,1SCB 6000S32561,1960,HD7,34029715800,retained,no,
 1519_77_5,Beckerville Rd,Manchester Twp,Ocean,NJ,Vacant land,10,state file,38000,,38000,3800,0,2010-12-23,250000,,,,PFAR,34029720105,retained,no,
@@ -372,7 +372,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1102_368_25,1405 Lower Ferry Rd,Ewing Twp,Mercer,NJ,Commercial,9.83,state file,525000,1919900,2444900,53408,79,2015-09-23,2525000,,1SCB,1970,,34021003707,new,no,VENTURE MOLDED PRODUCTS
 1515_1160.04_56,1700 Oak Street,Lakewood Twp,Ocean,NJ,Industrial,9.82,state file,1914900,7594400,9509300,195000,80,1986-12-16,,,"1SCB,184512 SF",1978,M1,34029715800,retained,no,
 0614_2703_3,Almond Rd,Vineland City,Cumberland,NJ,Vacant land,9.8,state file,303800,,303800,31000,0,2018-02-28,,,,,,34011040901,new,no,ALMOND ROAD PROPERTY
-0614_2104_122,775 N Orchard Rd,Vineland City,Cumberland,NJ,Industrial,9.79,state file,111000,285200,396200,11338,72,2012-03-24,,,"1S-F-B- -,22",1992,,34011040901,new,no,CENTEX FIREWORKS & DISPLAY CO INC
+0614_2104_122,775 N Orchard Rd,Vineland City,Cumberland,NJ,Industrial,9.79,state file,111000,285200,396200,11338,72,2025-05-30,,,"1S-F-B- -,22",1992,,34011040901,new,no,CENTEX FIREWORKS & DISPLAY CO INC
 1515_1607_7,1990 Rutgers Boulevard,Lakewood Twp,Ocean,NJ,Industrial,9.79,state file,1909100,10571300,12480400,195005,85,2015-11-17,,,1SS 149402SF,1980,M1,34029715001,retained,no,NITTO INC
 0262_307_3,200 Hollister Rd.,Teterboro Boro,Bergen,NJ,Industrial,9.77,state file,7083300,,7083300,725005,0,2005-06-20,10900000,,1SBM,,,34003036100,retained,no,SMURFIT STONE CONTAINER ENTERPRISES INC
 0614_1101_3,N Mill Rd,Vineland City,Cumberland,NJ,Vacant land,9.77,state file,342000,,342000,35005,0,1986-10-16,,,,1952,,34011040901,new,no,
@@ -415,7 +415,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1213_242_16.03,502 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,9.04,state file,1354000,11563700,12917700,149779,90,2022-05-14,,,2S B / IND'L,1932,,34023005500,retained,no,TUBE LINE CO
 0516_125_1.06,500 John Penn Blvd,Woodbine Boro,Cape May,NJ,Commercial,8.99,state file,198900,3900600,4099500,22125,95,2013-06-06,50000,,1S-S,,,34009020500,new,yes,GENTILLINI GM AUTO DEALERSHIP
 0102_576_1.06,Huron Ave,Atlantic City City,Atlantic,NJ,Commercial,8.98,state file,2245000,400000,2645000,250000,15,2002-09-26,,,,,,34001001400,new,yes,
-0614_303_53,1910 Gallagher Dr,Vineland City,Cumberland,NJ,Industrial,8.96,state file,411200,3907800,4319000,45893,90,1988-12-14,,,1S-CB,1997,,34011040901,new,no,CASA DI BERTACCHI CORP @ VINELAND IND PK
+0614_303_53,1910 Gallagher Dr,Vineland City,Cumberland,NJ,Industrial,8.96,state file,411200,3907800,4319000,45893,90,2024-12-23,4200000,,1S-CB,1997,,34011040901,new,no,CASA DI BERTACCHI CORP @ VINELAND IND PK
 0614_1502_25,1432 N Delsea Dr,Vineland City,Cumberland,NJ,Vacant land,8.95,measured from map,433100,,433100,48391,0,2004-08-24,75000,,,,,34011040901,new,no,
 0614_1003_10,2400 Industrial Way,Vineland City,Cumberland,NJ,Industrial,8.94,state file,538300,2324300,2862600,60213,81,2000-10-18,,,,2000,,34011040901,new,no,SOUTH JERSEY PAPER PRODUCTS
 1102_368_31,2 Graphics Dr,Ewing Twp,Mercer,NJ,Industrial,8.92,state file,582200,601700,1183900,65269,51,2021-12-30,4250000,,1S,1982,,34021003707,new,no,RIVER HORSE BREWING CO @ GRAPHICS DRIVE IND PK
@@ -440,7 +440,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1512_7301_10,741 Brewers Bridge Road,Jackson Twp,Ocean,NJ,Commercial,8.59,state file,6013000,5487000,11500000,700000,48,1996-12-19,,,RETAIL 71996,,HC,34029717002,new,no,ADVANCED SPINE CARE & PHYSICAL REHABILITATION
 1713_104_1,Chestnut St,Salem City,Salem,NJ,Vacant land,8.56,state file,95600,,95600,11168,0,2006-10-23,2500000,,,1973,,34033022100,retained,yes,
 1515_961.03_6.02,500 Boulevard Of Americas,Lakewood Twp,Ocean,NJ,Vacant land,8.53,state file,3412000,,3412000,400000,0,2022-06-22,7253050,,,,DA-1,34029715800,retained,no,
-0262_304_2,333 North St,Teterboro Boro,Bergen,NJ,Industrial,8.51,state file,6148000,24328100,30476100,722444,80,2023-01-31,35500000,,1SB&CB,,,34003036100,retained,no,COSMETIC ESSENCE INC
+0262_304_2,333 North St,Teterboro Boro,Bergen,NJ,Industrial,8.51,state file,6148000,24328100,30476100,722444,80,2025-07-23,74500000,,1SB&CB,,,34003036100,retained,no,COSMETIC ESSENCE INC
 0614_1005_13,2055 Demarco Dr,Vineland City,Cumberland,NJ,Industrial,8.5,state file,501500,4301200,4802700,59000,90,2003-07-10,,,,2007,,34011040901,new,no,DAVY COLD STORAGE CORP
 1219_53.02_1,Jernee Mill Road,Sayreville Boro,Middlesex,NJ,Vacant land,8.5,state file,85000,,85000,10000,0,,,,,,,34023007103,new,no,
 0101_258_1.132,Ables Run Drive-Rear,Absecon City,Atlantic,NJ,Vacant land,8.47,state file,1500,,1500,177,0,2006-12-19,,,COMMON SPACE,,,34001011702,retained,yes,
@@ -473,7 +473,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0516_130_5,1592 De Hirsch Ave,Woodbine Boro,Cape May,NJ,Industrial,8.06,state file,193400,5400,198800,23995,3,2013-08-17,550000,,1S-CB,,,34009020500,new,yes,
 0614_1003_15,1400 N Mill Rd,Vineland City,Cumberland,NJ,Industrial,8.04,state file,442300,392700,835000,55012,47,2015-09-11,675000,,,2004,,34011040901,new,no,
 1102_13_29,1561 N Olden Ave Ext,Ewing Twp,Mercer,NJ,Commercial,8.03,state file,752300,4269300,5021600,93686,85,2022-07-20,,,1 SB,,,34021003400,new,no,NJ DEPT OF TREASURY
-0614_603_18,3119 Chammings Ct,Vineland City,Cumberland,NJ,Industrial,8.01,state file,264600,495400,760000,33034,65,2021-06-07,600000,,1S-M,1990,,34011040901,new,no,AAKERS LABORATORIES INC
+0614_603_18,3119 Chammings Ct,Vineland City,Cumberland,NJ,Industrial,8.01,state file,264600,495400,760000,33034,65,2026-04-16,,,1S-M,1990,,34011040901,new,no,AAKERS LABORATORIES INC
 0906_6902_34.01,321 Seventeenth St.,Jersey City City,Hudson,NJ,Industrial,7.98,measured from map,7709000,2106000,9815000,966161,21,2012-10-05,5868545,,MISC. IND.,,,34017001202,new,no,TEXAS EASTERN TRANSMISSION JERSEY CITY M&R STATION
 0108_701_1,6612 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Commercial,7.92,state file,491000,,491000,61995,0,2017-04-13,265000,,2SF,2020,,34001011702,retained,yes,JSM REALTY
 0614_1502_24,1462 N Delsea Dr,Vineland City,Cumberland,NJ,Commercial,7.92,state file,230500,205700,436200,29086,47,2021-07-30,260000,,"1.5S-S-X-2UG,2",1947,,34011040901,new,no,
@@ -485,7 +485,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0427_2002_4,1800 Hylton Rd,Pennsauken Twp,Camden,NJ,Commercial,7.84,state file,1411200,1274800,2686000,179979,47,1986-09-29,930000,,1SCB,,,34007610800,retained,no,PENSKE TRUCK LEASING CO
 1201_503_2,500 Roosevelt Avenue,Carteret Boro,Middlesex,NJ,Industrial,7.84,state file,4704000,1974700,6678700,600000,30,2014-04-29,5904588,,,1920,,34023980000,partial,no,FMC CARTERET REMEDIAL CONSTRUCTION
 0108_407_5,6577 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Industrial,7.83,state file,587300,1428700,2016000,75006,71,2018-04-24,3250000,,WAREHOUSES,,,34001011702,retained,yes,
-0614_604_8,1299 W Forest Grove Rd,Vineland City,Cumberland,NJ,Industrial,7.82,state file,1031700,1649200,2680900,131982,62,2015-04-01,3600000,,1S-M,1993,,34011040901,new,no,TECTUBES USA
+0614_604_8,1299 W Forest Grove Rd,Vineland City,Cumberland,NJ,Industrial,7.82,state file,1031700,1649200,2680900,131982,62,2025-04-30,,,1S-M,1993,,34011040901,new,no,TECTUBES USA
 1607_1029_13,27-71 Eighth St,Passaic City,Passaic,NJ,Industrial,7.82,state file,2654800,4037700,6692500,339488,60,2006-02-07,4300000,,1CB,1920,,34031175900,retained,no,INDUSTRIAL COMPLEX @ 35 95 8TH STREET
 1515_1606_5,1890 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,7.8,state file,1521000,8791500,10312500,195000,85,2020-07-29,11000000,,"1SSS, 74550",1970,M1,34029715001,retained,no,1890 SWARTHMORE AVENUE
 0108_1029_1.03,202 Decadon Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,7.78,measured from map,496800,,496800,63848,0,,,,,,,34001011702,retained,yes,
@@ -527,7 +527,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1519_79_55,Hwy 539,Manchester Twp,Ocean,NJ,Vacant land,7.35,state file,16700,,16700,2272,0,,,,,,PPA,34029720105,retained,no,
 1216_90_4,541 Smith St.,Perth Amboy City,Middlesex,NJ,Industrial,7.34,state file,1725800,100000,1825800,235219,5,2015-07-10,7100000,,,,,34023004800,retained,no,CELOTEX CORP FORMER
 0427_2007_3,1550 Route 73,Pennsauken Twp,Camden,NJ,Vacant land,7.31,state file,1074300,,1074300,146903,0,2009-01-21,1155000,,,,,34007610800,retained,no,PENNVIEW PARTNERS
-0108_404_37,206 West Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,7.3,state file,530000,2170000,2700000,72603,80,2012-12-04,1600000,,1S WAREHOUSE,1984,,34001011702,retained,yes,THE PRESS OF ATLANTIC CITY
+0108_404_37,206 West Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,7.3,state file,530000,2170000,2700000,72603,80,2026-05-20,,,1S WAREHOUSE,1984,,34001011702,retained,yes,THE PRESS OF ATLANTIC CITY
 1103_2154_10,Phinney Ave,Hamilton Twp,Mercer,NJ,Vacant land,7.3,state file,99900,,99900,13685,0,2001-11-26,,,,,,34021002701,new,no,
 1519_81_1,700 Hwy 70,Manchester Twp,Ocean,NJ,Vacant land,7.3,state file,29200,,29200,4000,0,2012-04-19,13000,,,,PPA,34029720105,retained,no,
 0119_234_1,Lakes Bay-Ikes Creek,Pleasantville City,Atlantic,NJ,Vacant land,7.27,state file,9800,,9800,1348,0,1980-02-11,250000,,,,,34001012100,retained,yes,
@@ -537,7 +537,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_1160.04_59,1200 Paco Way,Lakewood Twp,Ocean,NJ,Industrial,7.25,state file,1413800,12545800,13959600,195007,90,1996-01-01,,,"3-1SCB, 177383",,M1,34029715800,retained,no,
 0108_301_4,2509 Tilton Road,Egg Harbor Twp,Atlantic,NJ,Vacant land,7.23,state file,311200,,311200,43043,0,2022-09-14,,,,,,34001011702,retained,yes,
 0427_2001_4,1051 Rt 73 Aka 720 Hylton,Pennsauken Twp,Camden,NJ,Industrial,7.23,state file,2196000,8009000,10205000,303566,78,2023-08-07,10205000,,1SMEZZSHRMWHSE,,,34007610800,retained,no,AMERICAN APPLIANCE CORP
-1216_239_1,1 Buckingham Ave.,Perth Amboy City,Middlesex,NJ,Industrial,7.23,state file,11345000,18155000,29500000,1569156,62,2021-12-29,41850000,,"1SCBC, L-INDUS",1956,,34023004600,retained,no,VIRA MFG INC
+1216_239_1,1 Buckingham Ave.,Perth Amboy City,Middlesex,NJ,Industrial,7.23,state file,11345000,18155000,29500000,1569156,62,2026-01-29,10,"nominal price, not a market sale","1SCBC, L-INDUS",1956,,34023004600,retained,no,VIRA MFG INC
 1528_97_20.03,N Side Stockton Ave,Seaside Park Boro,Ocean,NJ,Vacant land,7.21,measured from map,537300,,537300,74563,0,2015-11-17,,,BEACH,,B,34029728003,new,no,SEASIDE PARK BORO
 0306_98.20_1,Riverwalk Blvd,Burlington Twp,Burlington,NJ,Vacant land,7.14,measured from map,,,,,,2011-12-23,6375010,,COMMON AREA,,,34005701002,new,no,
 1515_961.02_1.06,1777 Avenue Of The States,Lakewood Twp,Ocean,NJ,Commercial,7.14,state file,2272800,,2272800,318319,0,2019-03-08,2520000,,4S-S,2021,DA-1,34029715800,retained,no,AVENUE OF THE STATES OFFICE
@@ -558,7 +558,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0614_2704_35,270 N Delsea Dr,Vineland City,Cumberland,NJ,Commercial,6.94,state file,190700,478800,669500,27478,72,2017-06-23,300000,,"1S-CB-A- -,2",1992,,34011040901,new,no,
 1515_569_113,1150 Highway 88,Lakewood Twp,Ocean,NJ,Commercial,6.93,state file,2425500,3225800,5651300,350000,57,2004-05-10,100,"nominal price, not a market sale","1CB, ETC 10128",1980,B4,34029715001,retained,no,LARSON FORD INC
 0108_801_113,2533 Saw Mill Road(Basin),Egg Harbor Twp,Atlantic,NJ,Vacant land,6.89,state file,30100,,30100,4369,0,2016-12-07,,,SOLAR FARM,,,34001011702,retained,yes,
-0262_201_8,Industrial Ave,Teterboro Boro,Bergen,NJ,Industrial,6.89,state file,4995300,11380700,16376000,725007,69,2017-10-13,16150000,,1SB,,,34003036100,retained,no,430 INDUSTRIAL AVENUE @ TETERBORO AIRPORT
+0262_201_8,Industrial Ave,Teterboro Boro,Bergen,NJ,Industrial,6.89,state file,4995300,11380700,16376000,725007,69,2025-11-06,51700000,,1SB,,,34003036100,retained,no,430 INDUSTRIAL AVENUE @ TETERBORO AIRPORT
 1201_101_1,Edwin St,Carteret Boro,Middlesex,NJ,Industrial,6.89,state file,9301500,4920000,14221500,1350000,35,2004-09-29,6000000,,,,,34023980000,partial,no,
 1515_1160.02_1,1100 Towbin Avenue,Lakewood Twp,Ocean,NJ,Industrial,6.89,state file,1343600,3592000,4935600,195007,73,1996-01-01,,,"1SB, 64653",1982,M1,34029715800,retained,no,GETINGE INTERNATIONAL INC @ LAKEWOOD IND PK
 1103_2137_2,150 Patterson Ave,Hamilton Twp,Mercer,NJ,Commercial,6.88,state file,462000,2413800,2875800,67151,84,2001-11-26,,,1S CB,1955,,34021002701,new,no,
@@ -597,7 +597,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0259_32_1,19 Wesley St,So Hackensack Twp,Bergen,NJ,Industrial,6.6,state file,3630000,17874500,21504500,550000,83,,,,BCB,1947,,34003036100,retained,no,AEROIL PRODUCTS CO INC
 0818_214_1,1000 Rte 168,Washington Twp,Gloucester,NJ,Commercial,6.6,state file,355200,234700,589900,53818,40,2020-11-30,,,"2SF, 1SM, DG",1840,,34007608210,new,no,
 1213_596.02_5.11,750 Somerset St,New Brunswick City,Middlesex,NJ,Commercial,6.6,state file,1464000,2306200,3770200,221818,61,2024-01-16,,,2S / BUS CO.,1950,,34023005500,retained,no,COACH USA
-1213_597.03_1,12 Industrial Dr,New Brunswick City,Middlesex,NJ,Industrial,6.6,state file,1140000,3420300,4560300,172727,75,2019-06-26,,,1S C / WHSE,1900,,34023005500,retained,no,COLGATE PAPER STOCK CO INC @ NEW BRUNSWICK IND PK
+1213_597.03_1,12 Industrial Dr,New Brunswick City,Middlesex,NJ,Industrial,6.6,state file,1140000,3420300,4560300,172727,75,2025-02-28,10628400,,1S C / WHSE,1900,,34023005500,retained,no,COLGATE PAPER STOCK CO INC @ NEW BRUNSWICK IND PK
 1515_411.01_1,301 Prospect Street,Lakewood Twp,Ocean,NJ,Industrial,6.59,state file,687000,1662100,2349100,104281,71,2022-02-08,7950000,,"1CB, 25000",2000,R10A,34029715600,retained,no,PROSPECT ST BASIN #4002.0001
 1519_44_15.04,2065 Hwy 37,Manchester Twp,Ocean,NJ,Vacant land,6.58,state file,1800000,,1800000,273598,0,2020-08-24,1819124,,,,HD-3,34029720105,retained,no,NJ NATURAL GAS CO MANCHESTER
 0820_350_19,Crown Point Rd,West Deptford Twp,Gloucester,NJ,Vacant land,6.57,state file,16400,,16400,2496,0,,,,,,,34015500400,new,no,
@@ -629,12 +629,12 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_1160_226,725 Airport Road,Lakewood Twp,Ocean,NJ,Industrial,6.29,state file,786300,3735800,4522100,125008,83,2016-12-21,6375000,,1CB-51000 51000,1950,ABC,34029715800,retained,no,ISE AMERICA
 0427_2103_5,1500-1600 Suckle Hwy,Pennsauken Twp,Camden,NJ,Industrial,6.28,measured from map,2469600,5697400,8167000,393311,70,2012-01-03,,,1SB,,,34007610800,retained,no,NACCON @ PENNSAUKEN TWP IND PK #1
 1515_1603_3.01,150 Oberlin Avenue,Lakewood Twp,Ocean,NJ,Industrial,6.28,state file,1218800,5388200,6607000,193984,82,2014-11-07,4987500,,1SM-74400 77500,1970,M1,34029715001,retained,no,ATERES TZIPORA INC @ LAKEWOOD IND CAMPUS
-0427_1804_1,9625 River Rd,Pennsauken Twp,Camden,NJ,Industrial,6.25,state file,561600,488400,1050000,89885,47,2013-12-30,595000,,1SCB,1987,,34007610800,retained,no,JACK ROBINSON WASTE DISPOSAL SERVICE INC
+0427_1804_1,9625 River Rd,Pennsauken Twp,Camden,NJ,Industrial,6.25,state file,561600,488400,1050000,89885,47,2025-12-29,595000,,1SCB,1987,,34007610800,retained,no,JACK ROBINSON WASTE DISPOSAL SERVICE INC
 0108_1029_1.02,1427 Doughty Road,Egg Harbor Twp,Atlantic,NJ,Vacant land,6.24,state file,238400,,238400,38205,0,,,,,,,34001011702,retained,yes,
 1103_2387_3,43 Old Olden Ave,Hamilton Twp,Mercer,NJ,Commercial,6.22,state file,497800,3909200,4407000,80032,89,2006-07-27,7200000,,STORAGE BLDGS,1990,,34021002701,new,no,
 0108_902_20,2623 Fire Road,Egg Harbor Twp,Atlantic,NJ,Commercial,6.18,state file,618000,2397700,3015700,100000,80,2010-11-08,1900000,,SELF STORAGE,,,34001011702,retained,yes,
 0427_2107_3,8300 National Hwy,Pennsauken Twp,Camden,NJ,Industrial,6.18,state file,1291500,987000,2278500,208981,43,2014-05-09,1000000,,1SB,,,34007610800,retained,no,ARMOR METALS & RECYCLING
-0601_189.01_4,6 N Industrial Blvd,Bridgeton City,Cumberland,NJ,Industrial,6.18,state file,123600,3009800,3133400,20000,96,1997-03-20,2100000,,1S-A,,,34011020503,retained,yes,CUMBERLAND FREEZERS CORP
+0601_189.01_4,6 N Industrial Blvd,Bridgeton City,Cumberland,NJ,Industrial,6.18,state file,123600,3009800,3133400,20000,96,2025-06-05,,,1S-A,,,34011020503,retained,yes,CUMBERLAND FREEZERS CORP
 0614_131_5,1570 W Weymouth Rd,Vineland City,Cumberland,NJ,Vacant land,6.18,state file,53500,,53500,8657,0,1934-08-30,,,,,,34011040901,new,no,
 1213_597.03_6,151 How Ln,New Brunswick City,Middlesex,NJ,Industrial,6.14,state file,1065000,1529700,2594700,173453,59,2016-03-09,,,1S C / PSE&G,1980,,34023005500,retained,no,PSE&G NEW BRUNSWICK GAS T&D
 0108_2101_36,6735 Washington Avenue,Egg Harbor Twp,Atlantic,NJ,Vacant land,6.13,state file,101000,,101000,16476,0,2013-07-10,250000,,,,,34001011702,retained,yes,AMERICAN DEMOLITION SITE PLAN
@@ -763,7 +763,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_1605_12,180 Lehigh Avenue,Lakewood Twp,Ocean,NJ,Industrial,5.15,state file,1004300,4584700,5589000,195010,82,2018-06-15,6300000,,"1SCB, 630062700",1987,M1,34029715001,retained,no,SPAR TEX CO INC @ LAKEWOOD IND CAMPUS
 2007_604_26,1350 Liberty Ave,Hillside Twp,Union,NJ,Industrial,5.15,state file,927000,2201000,3128000,180000,70,2022-03-29,5550000,,CB 1-4S,1966,,34039032300,partial,no,
 1713_7_3,W Broadway & Front St,Salem City,Salem,NJ,Industrial,5.14,state file,179300,1570400,1749700,34883,90,2023-04-25,216800,,FAC & WRHSE,1940,,34033022100,retained,yes,COOPER CROUSE HINDS CORP
-1515_175_7.14,1084 Brook Road,Lakewood Twp,Ocean,NJ,Industrial,5.11,measured from map,1773500,250000,2023500,346997,12,,,,"1SCB, 155812206",1968,R15,34029715001,retained,no,
+1515_175_7.14,1084 Brook Road,Lakewood Twp,Ocean,NJ,Industrial,5.11,measured from map,1773500,250000,2023500,346997,12,2025-10-03,5000000,,"1SCB, 155812206",1968,R15,34029715001,retained,no,
 0259_13.02_8,125 Phillips Ave,So Hackensack Twp,Bergen,NJ,Industrial,5.1,state file,2851200,12445600,15296800,559059,81,2005-04-01,10,"nominal price, not a market sale",CBB,1958,,34003036100,retained,no,NATUREX INC
 0516_139_2,2051 D'Ville-Petersbrg Rd,Woodbine Boro,Cape May,NJ,Commercial,5.1,state file,114100,660900,775000,22373,85,2022-04-19,550000,,"1S-M,BOWLING AL",,,34009020500,new,yes,
 0614_604_4,1473 W Forest Grove Rd,Vineland City,Cumberland,NJ,Vacant land,5.1,measured from map,,,,,,1997-03-17,,,COMMON ELEMENT,,,34011040901,new,no,
@@ -799,7 +799,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1519_46_7.01,2671 Hwy 37,Manchester Twp,Ocean,NJ,Vacant land,4.99,state file,598800,,598800,120000,0,2022-01-06,400000,,,,TC,34029720105,retained,no,
 1915_1.01_5,Shady Ln,Newton Town,Sussex,NJ,Vacant land,4.99,state file,62400,,62400,12508,0,2020-10-29,76000,,,,,34037373700,new,yes,
 0516_91_11.01,172 Fremont Ave,Woodbine Boro,Cape May,NJ,Vacant land,4.98,state file,23900,,23900,4796,0,2024-10-11,60000,,,,,34009020500,new,yes,
-1213_598_9.01,594 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,4.98,state file,899700,5900300,6800000,180663,87,2021-05-25,8500000,,68K SF MXD USE,,,34023005500,retained,no,HARRY STRAUSS & SONS INC
+1213_598_9.01,594 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,4.98,state file,899700,5900300,6800000,180663,87,2025-01-25,11950000,,68K SF MXD USE,,,34023005500,retained,no,HARRY STRAUSS & SONS INC
 0108_416_1,Atlantic Avenue,Egg Harbor Twp,Atlantic,NJ,Vacant land,4.96,state file,25900,,25900,5222,0,,,,,,,34001011702,retained,yes,
 0262_308_12,1000 Huyler St.,Teterboro Boro,Bergen,NJ,Industrial,4.96,state file,3596000,12188700,15784700,725000,77,,,,1SB,,,34003036100,retained,no,GTE PRODUCTS CORP
 1515_1160.02_6,1550 Oak Street,Lakewood Twp,Ocean,NJ,Industrial,4.96,state file,967200,5130500,6097700,195000,84,2003-01-02,,,1S-M-B 86086200,,M1,34029715800,retained,no,
@@ -863,7 +863,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1102_368.02_32,1 Graphics Dr,Ewing Twp,Mercer,NJ,Commercial,4.68,state file,525300,2544300,3069600,112244,83,2018-02-15,3325000,,1SM,1990,,34021003707,new,no,RIEGEL COMMUNICATIONS GROUP INC
 0108_407_4,6575 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Industrial,4.66,state file,348800,885200,1234000,74850,72,2018-04-24,3250000,,WAREHOUSE,,,34001011702,retained,yes,
 1213_243_27.01,131 Jersey Ave,New Brunswick City,Middlesex,NJ,Commercial,4.65,state file,1162500,100000,1262500,250000,8,2021-05-06,,,FOUNDATION ONLY,,,34023005500,retained,no,131 JERSEY AVENUE
-1213_597.02_7.01,15 Industrial Dr,New Brunswick City,Middlesex,NJ,Industrial,4.65,state file,731000,4348500,5079500,157204,86,2010-12-01,10,"nominal price, not a market sale",1S CC / IND'L,1950,,34023005500,retained,no,15 INDUSTRIAL DR @ NEW BRUNSWICK IND PK
+1213_597.02_7.01,15 Industrial Dr,New Brunswick City,Middlesex,NJ,Industrial,4.65,state file,731000,4348500,5079500,157204,86,2025-04-30,,,1S CC / IND'L,1950,,34023005500,retained,no,15 INDUSTRIAL DR @ NEW BRUNSWICK IND PK
 1219_10.04_2.49,4470-80 Bordentown Avenue,Sayreville Boro,Middlesex,NJ,Commercial,4.65,state file,233000,750400,983400,50108,76,,,,BLDGS A&B,,,34023007103,new,no,
 1915_1.02_3,200 High St,Newton Town,Sussex,NJ,Commercial,4.65,state file,813800,3871200,4685000,175011,83,2019-07-16,,,AMBULANCE BLDG,1840,,34037373700,new,yes,200 HIGH STREET
 0516_127_1.03,351 Heine Ave,Woodbine Boro,Cape May,NJ,Vacant land,4.64,state file,56400,,56400,12155,0,,,,,,,34009020500,new,yes,
@@ -887,7 +887,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1519_44_6.01,1781 Hwy 37,Manchester Twp,Ocean,NJ,Commercial,4.57,state file,1371000,2352900,3723900,300000,63,2012-02-22,1825000,,1SCB 5720,1950,HD-3,34029720105,retained,no,
 0108_404_8,110 East Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,4.56,state file,216600,,216600,47500,0,1980-04-17,,,,,,34001011702,retained,yes,
 0614_303_55,3603 N Mill Rd,Vineland City,Cumberland,NJ,Industrial,4.56,state file,131600,768400,900000,28860,85,2008-12-17,,,1S-M-A,2008,,34011040901,new,no,IS PARTS INTERNATIONAL INC
-1335_801_2,1001 Neptune Boulevard,Neptune Twp,Monmouth,NJ,Industrial,4.56,state file,1699900,7312100,9012000,372785,81,2006-04-28,10745000,,PUBLIC STORAGE,2002,,34025807700,partial,no,NEPTUNE BOULEVARD PROPERTIES CORP
+1335_801_2,1001 Neptune Boulevard,Neptune Twp,Monmouth,NJ,Industrial,4.56,state file,1699900,7312100,9012000,372785,81,2024-07-17,,,PUBLIC STORAGE,2002,,34025807700,partial,no,NEPTUNE BOULEVARD PROPERTIES CORP
 1515_569_110,1118 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,4.56,state file,1596000,4922300,6518300,350000,76,1997-07-23,2300000,,6550,1980,B4,34029715001,retained,no,
 2007_513_2,625-35 Glenwood Ave,Hillside Twp,Union,NJ,Commercial,4.56,state file,980800,1100000,2080800,215088,53,2010-12-08,7700000,,B 1S,,,34039032300,partial,no,
 0108_701_4,6626 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Commercial,4.54,state file,137400,443700,581100,30264,76,2022-05-27,1700000,,2SF,,,34001011702,retained,yes,SITE ENTERPRISES & JTD REALTY
@@ -897,7 +897,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0108_903_2,6805 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Commercial,4.53,state file,543600,436400,980000,120000,45,2019-11-08,1450000,,WAREHOUSE,,,34001011702,retained,yes,CITY SUPPLY CO INC
 0218_501_8,61 Broad Ave,Fairview Boro,Bergen,NJ,Industrial,4.53,state file,2205000,3911700,6116700,486755,64,2003-07-29,3256000,,1SCB,1952,,34003018200,retained,no,WASTE MANAGEMENT OF NJ INC TRANSFER STATION
 2007_201_1,475-99 Hillside Ave,Hillside Twp,Union,NJ,Industrial,4.53,state file,815400,1434600,2250000,180000,64,2003-09-30,379840,,B&CB 1S & 2S,,,34039032300,partial,no,INDUSTRIAL BUILDING @ 475 499 HILLSIDE AVENUE
-1515_1606_10,1930 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,4.52,state file,881400,951100,1832500,194871,52,1999-06-10,271380,,1S-SS-B 219813,1980,M1,34029715001,retained,no,DIVERSIFIED FIXTURE VITILLO & SON INC
+1515_1606_10,1930 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,4.52,state file,881400,951100,1832500,194871,52,2025-09-30,5895000,,1S-SS-B 219813,1980,M1,34029715001,retained,no,DIVERSIFIED FIXTURE VITILLO & SON INC
 0408_4_1,Ns Milton Es 3 Cr 4th St,Camden City,Camden,NJ,Vacant land,4.51,state file,202700,,202700,44947,0,2023-09-08,,,,,,34007600700,retained,no,BPUM KNOX INDUSTRIAL SITE
 2007_1110_16,125 Long Ave,Hillside Twp,Union,NJ,Industrial,4.5,state file,810000,197600,1007600,180000,20,,,,,,,34039032300,partial,no,HILLSIDE PLASTICS CORP
 1213_242_16.02,520 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,4.49,state file,873500,9206500,10080000,194543,91,2021-04-14,,,IND'L / 67K SF,2020,,34023005500,retained,no,520 JERSEY AVENUE
@@ -913,7 +913,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1219_59_2,Jernee Mill Road,Sayreville Boro,Middlesex,NJ,Vacant land,4.43,state file,10000,,10000,2257,0,2000-11-07,180000,,,,,34023007103,new,no,
 1321_4_2.13,12 Pear Court,Howell Twp,Monmouth,NJ,Vacant land,4.43,state file,520500,,520500,117494,0,2022-03-09,2188008,,,,,34029715001,retained,no,
 0415_13106_1,400 Premium Outlets Drive,Gloucester Twp,Camden,NJ,Vacant land,4.42,state file,642000,,642000,145249,0,2014-06-05,13000000,,,,,34007608210,new,no,CHICK FIL A GLOUCESTER TWP
-0427_2107_2,8290 National Hwy,Pennsauken Twp,Camden,NJ,Industrial,4.42,state file,2257500,12492500,14750000,510747,85,2024-07-09,14750000,,1SCB,,,34007610800,retained,no,LYONS & SONS @ PENNSAUKEN IND PK
+0427_2107_2,8290 National Hwy,Pennsauken Twp,Camden,NJ,Industrial,4.42,state file,2257500,12492500,14750000,510747,85,2025-07-31,18947520,,1SCB,,,34007610800,retained,no,LYONS & SONS @ PENNSAUKEN IND PK
 0108_701_3,6620 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Vacant land,4.41,state file,335200,,335200,76009,0,2001-05-16,,,,,,34001011702,retained,yes,
 0803_403_1,200 W Cohawkin Rd,East Greenwich Twp,Gloucester,NJ,Commercial,4.41,state file,104300,950000,1054300,23672,90,2019-12-27,750000,,DIESEL STATION,,,34015500400,new,no,
 1216_89_14,277 Herbert St,Perth Amboy City,Middlesex,NJ,Industrial,4.41,state file,1067300,100000,1167300,242018,9,2015-07-10,7100000,,,,,34023004800,retained,no,
@@ -1013,13 +1013,13 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0702_391_1,209-229 Grove Street,Bloomfield Twp,Essex,NJ,Commercial,4.01,state file,2807000,6274800,9081800,700000,69,2007-01-24,20822500,,SELF STORAGE,1915,,34013015900,new,no,CREATIVE EMBROIDERY CORP LOGO II DIV
 1515_189.03_192,1379 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,4.01,state file,416500,79200,495700,103839,16,2012-12-20,450000,,0855,1950,B4,34029715001,retained,no,
 1515_961.01_4,300 Boulevard Of Americas,Lakewood Twp,Ocean,NJ,Commercial,4.01,state file,1604000,,1604000,400000,0,2019-06-21,,,2S-M-A 35368,2018,DA-1,34029715800,retained,no,PINE STREET SITE PLAN
-0108_406_5,4 Canale Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,4,state file,300000,1500600,1800600,75000,83,1998-06-09,2100000,,WAREHOUSE,,,34001011702,retained,yes,FEDERAL EXPRESS CORP @ OFFSHORE COMMERCIAL PK
+0108_406_5,4 Canale Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,4,state file,300000,1500600,1800600,75000,83,2026-10-05,4775000,,WAREHOUSE,,,34001011702,retained,yes,FEDERAL EXPRESS CORP @ OFFSHORE COMMERCIAL PK
 0427_2002_5,Hylton Rd,Pennsauken Twp,Camden,NJ,Vacant land,4,state file,720000,,720000,180000,0,2011-11-21,,,,,,34007610800,retained,no,
 0427_2104_3,1615 Suckle Hwy,Pennsauken Twp,Camden,NJ,Industrial,4,state file,1200000,2374000,3574000,299700,66,2005-05-13,900000,,1SCB,,,34007610800,retained,no,US COCOA BARRY CORP @ PENNSAUKEN IND PK #1
 0516_1_2,210 Sumner Ave,Woodbine Boro,Cape May,NJ,Commercial,4,state file,138700,44000,182700,34706,24,2023-11-30,145000,,1S-F,,,34009020500,new,yes,
 1102_13.01_1,Spruce St,Ewing Twp,Mercer,NJ,Vacant land,4,state file,56000,,56000,14000,0,1997-10-27,,,,,,34021003400,new,no,
 1213_597.02_6,11 Industrial Dr,New Brunswick City,Middlesex,NJ,Industrial,4,state file,800000,3035600,3835600,200000,79,2007-08-22,3900000,,1S C / 60K SF,1950,,34023005500,retained,no,PROCEDYNE CORP
-1219_59.01_1.04,301 Hartle Street,Sayreville Boro,Middlesex,NJ,Industrial,4,state file,195000,1107200,1302200,48750,85,2022-01-26,5968000,,BROCKER REBAR,,,34023007103,new,no,HARMAC REBAR & STEEL CORP
+1219_59.01_1.04,301 Hartle Street,Sayreville Boro,Middlesex,NJ,Industrial,4,state file,195000,1107200,1302200,48750,85,2025-05-08,11750000,,BROCKER REBAR,,,34023007103,new,no,HARMAC REBAR & STEEL CORP
 1519_77_9.01,302 Beckerville Rd,Manchester Twp,Ocean,NJ,Vacant land,4,state file,160500,,160500,40125,0,2017-03-23,45000,,,,BV40,34029720105,retained,no,
 1519_79_14,103 Central La,Manchester Twp,Ocean,NJ,Vacant land,4,state file,180000,,180000,45000,0,2017-09-25,501,"nominal price, not a market sale",,,BV40,34029720105,retained,no,
 1519_79_56,Hwy 539,Manchester Twp,Ocean,NJ,Vacant land,4,state file,8000,,8000,2000,0,1980-10-30,,,,,PPA,34029720105,retained,no,
@@ -1070,7 +1070,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1102_368_28,1399 Lower Ferry Rd,Ewing Twp,Mercer,NJ,Commercial,3.82,state file,532000,539300,1071300,139267,50,2008-09-17,1200000,,1SCB,1974,,34021003707,new,no,VERIZON COMMUNICATIONS INC EWING WORK CENTER 59061
 1515_1603_2.01,125 Kenyon Drive,Lakewood Twp,Ocean,NJ,Industrial,3.82,state file,744900,3190700,3861500,194949,81,2016-01-04,3948704,,1S-M-B 45000,1970,M1,34029715001,retained,no,125 KENYON DRIVE BLDG @ LAKEWOOD IND CAMPUS
 1102_368_10,1499 Lower Ferry Rd,Ewing Twp,Mercer,NJ,Commercial,3.81,state file,531000,558500,1089500,139370,51,2008-02-26,,,1SCB,1980,,34021003707,new,no,AMERICAN CYANAMID CO
-2007_1110_10,171 Central Ave,Hillside Twp,Union,NJ,Industrial,3.81,measured from map,900000,991100,1891100,236035,52,2013-10-15,3900000,,S 1S,1926,,34039032300,partial,no,ECD INC
+2007_1110_10,171 Central Ave,Hillside Twp,Union,NJ,Industrial,3.81,measured from map,900000,991100,1891100,236035,52,2025-02-28,,,S 1S,1926,,34039032300,partial,no,ECD INC
 0102_586_2.01,1021 Brigantine Blvd,Atlantic City City,Atlantic,NJ,Vacant land,3.8,state file,1425000,,1425000,375000,0,1998-08-12,802100,,,,,34001001400,new,yes,MARINA TOWERS ASSOC
 1213_597_1.04,1007 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,3.8,state file,810000,16630000,17440000,213158,95,2021-12-09,21800000,,3S SELF STORAGE,2020,,34023005500,retained,no,1007 JERSEY AVENUE OFFICE BUILDING
 1515_1605_1,1750 Cedarbridge Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.8,state file,741000,2678100,3360300,195000,78,2009-11-30,3500000,,WAREHOUSE 35100,1970,M1,34029715001,retained,no,INNOVATIONS IN PRINT CORP @ LAKEWOOD IND CAMP
@@ -1080,10 +1080,10 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_189.03_81.01,1055 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,3.78,state file,1544500,2495500,4040000,409031,62,,,,1SB 16827,1980,B4,34029715001,retained,no,
 0614_2104_93,754 N Delsea Dr,Vineland City,Cumberland,NJ,Commercial,3.77,state file,300000,195000,495000,79576,39,2013-09-23,,,1S-CB-A,1964,,34011040901,new,no,CDDB PROPERTIES
 1515_1603.05_2.03,120 Kenyon Drive,Lakewood Twp,Ocean,NJ,Industrial,3.77,state file,735200,2468600,3129700,194807,77,2016-01-04,3948704,,1S-M-B 4546020,1970,M1,34029715001,retained,no,
-0415_14006_1,100 Freeway Drive,Gloucester Twp,Camden,NJ,Industrial,3.76,state file,476600,1570400,2047000,126621,77,2018-05-25,2500000,,FREEWAY IND PK,,,34007608210,new,no,TRIANGLE TUBE CO PHASE 3
+0415_14006_1,100 Freeway Drive,Gloucester Twp,Camden,NJ,Industrial,3.76,state file,476600,1570400,2047000,126621,77,2025-04-21,8570000,,FREEWAY IND PK,,,34007608210,new,no,TRIANGLE TUBE CO PHASE 3
 0614_314_12,3394 N Delsea Dr,Vineland City,Cumberland,NJ,Commercial,3.76,state file,200000,25000,225000,53124,11,2017-04-06,,,1S-CB-A,1958,,34011040901,new,no,
 1515_569_31,1182 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,3.75,state file,1309000,1418500,2727500,349234,52,2001-03-15,,,3-1SCB&2SST2727,,B4,34029715001,retained,no,ATLANTIC AUTO BODY
-2004_759_1,735-757 S Front St,Elizabeth City,Union,NJ,Industrial,3.75,state file,11249900,10369700,21619600,2999973,48,2020-04-24,6500000,,,,,34039030600,new,no,AMERICAN SELECT DISTRIBUTION CENTER INC
+2004_759_1,735-757 S Front St,Elizabeth City,Union,NJ,Industrial,3.75,state file,11249900,10369700,21619600,2999973,48,2025-11-25,19400000,,,,,34039030600,new,no,AMERICAN SELECT DISTRIBUTION CENTER INC
 0108_605_13,2515 Fire Road,Egg Harbor Twp,Atlantic,NJ,Commercial,3.74,measured from map,237000,151600,388600,63352,39,1997-10-30,250000,,SER.GARAGE,1948,,34001011702,retained,yes,
 0601_189.01_1,180 S Burlington Rd,Bridgeton City,Cumberland,NJ,Vacant land,3.74,state file,74800,,74800,20000,0,1999-06-15,98115,,,,,34011020503,retained,yes,
 1515_1606_11,1942 Swarthmore Ave,Lakewood Twp,Ocean,NJ,Industrial,3.74,state file,729300,2363700,3031200,194948,76,2016-01-04,3290587,,1S-F-B 37500,1970,M1,34029715001,retained,no,COLLECTORS ALLIANCE @ LAKEWOOD IND CAMPUS
@@ -1117,7 +1117,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0408_641_3,600 Morgan St,Camden City,Camden,NJ,Industrial,3.64,measured from map,3768000,14236100,18004100,1035734,79,1987-11-02,1700000,,BB,,,34007601800,unknown,no,
 1213_598_11.01,598 Jersey Ave,New Brunswick City,Middlesex,NJ,Industrial,3.63,state file,693000,1407800,2100800,191172,67,2012-08-02,2000000,,1S C-B / 13K+SF,1965,,34023005500,retained,no,RELIABLE TRUCK & TRAILER REPAIRS INC
 1515_1160.12_261,Cedarbridge Avenue,Lakewood Twp,Ocean,NJ,Vacant land,3.63,state file,453800,,453800,125014,0,2021-02-04,4150000,,,,ABC,34029715800,retained,no,
-2004_825_28.04,28-36 Slater Dr,Elizabeth City,Union,NJ,Industrial,3.63,state file,10889900,1190000,12079900,2999972,10,2016-04-26,4931383,,,,,34039039801,retained,no,
+2004_825_28.04,28-36 Slater Dr,Elizabeth City,Union,NJ,Industrial,3.63,state file,10889900,1190000,12079900,2999972,10,2025-07-10,10000000,,,,,34039039801,retained,no,
 0814_124_2,Lodge Ave,Paulsboro Boro,Gloucester,NJ,Vacant land,3.62,state file,253400,,253400,70000,0,2023-03-03,683988,,,,,34015500400,new,no,
 1515_1606_2.01,185 Lehigh Avenue,Lakewood Twp,Ocean,NJ,Commercial,3.62,state file,705900,500200,1206100,195000,41,2010-10-21,718000,,1S-S-O 111722,2011,M1,34029715001,retained,no,KLARR TRANSPORT SERVICES INC @ LAKEWOOD IND CAMPUS
 1515_1609_18,1995 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.62,state file,352900,897200,1250100,97405,72,2021-07-21,6150000,,"1SSS, 300030000",1970,M1,34029715001,retained,no,1995 SWARTHMORE AVENUE
@@ -1177,7 +1177,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1102_13.01_5,1580 N Olden Ave Ext,Ewing Twp,Mercer,NJ,Commercial,3.41,state file,541000,855900,1396900,158651,61,,,,1S CB,,,34021003400,new,no,
 1210_266_2.02,1 Smalley Ave,Middlesex Boro,Middlesex,NJ,Industrial,3.41,state file,1400000,867600,2267600,410557,38,1988-06-03,700000,,IND BLDG,1970,,34023000300,new,no,SCHIFANO CONSTRUCTION
 1215_5002_1,3239 Bordentown Ave,Old Bridge Twp,Middlesex,NJ,Vacant land,3.41,state file,102300,,102300,30000,0,2022-10-31,4250000,,,,,34023007103,new,no,
-1515_1605_9,150 Lehigh Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.41,state file,665000,1187100,1852100,195015,64,1986-10-17,25290,,WAREHOUSE 24000,1970,M1,34029715001,retained,no,
+1515_1605_9,150 Lehigh Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.41,state file,665000,1187100,1852100,195015,64,2026-02-03,4500000,,WAREHOUSE 24000,1970,M1,34029715001,retained,no,
 2007_1209_2,1209 Central Ave,Hillside Twp,Union,NJ,Industrial,3.41,state file,553900,1549700,2103600,162434,74,1987-11-19,4200000,,B 1 & 2S,1949,,34039032300,partial,no,LALLY PAK INC
 0427_1701_4,217 Griffith Morgan,Pennsauken Twp,Camden,NJ,Vacant land,3.4,state file,221000,,221000,65000,0,2018-12-20,175000,,1SFOFF,,,34007610800,retained,no,H&S GROUP
 0427_2002_22,100 Twinbridge Dr,Pennsauken Twp,Camden,NJ,Industrial,3.4,state file,1020000,3227000,4247000,300000,76,2020-07-30,80100000,,1SCB,1987,,34007610800,retained,no,ARMOR RESEARCH CO
@@ -1188,7 +1188,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_669.01_98,39 Chambersbridge Road,Lakewood Twp,Ocean,NJ,Commercial,3.4,state file,1190000,2031000,3221000,350000,63,2021-10-15,3150000,,6-1SCB 18127,1950,B4,34029715001,retained,no,SIGN DEPOT NJ LIMITED LIABILITY CO
 2007_1209_9,1301 Central Ave,Hillside Twp,Union,NJ,Industrial,3.4,state file,612000,282200,894200,180000,32,2012-12-20,,,B 1S,1944,,34039032300,partial,no,SHOWBEST FIXTURE CORP
 0714_1913_2,175-199 1st St,Newark City,Essex,NJ,Vacant land,3.39,state file,3500000,,3500000,1031384,0,2018-08-23,45300000,,,1900,,34013000900,new,no,GARDEN SPIRES HEAD START CENTER @ GARDEN SPIRES APARTMENTS
-0902_17_1,Passaic Ave.,East Newark Boro,Hudson,NJ,Industrial,3.39,state file,2203500,94000,2297500,650000,4,2021-03-09,6900000,,,,,34017013400,partial,no,BASF CATALYSTS CORP
+0902_17_1,Passaic Ave.,East Newark Boro,Hudson,NJ,Industrial,3.39,state file,2203500,94000,2297500,650000,4,2025-05-02,,,,,,34017013400,partial,no,BASF CATALYSTS CORP
 1512_6501_42.03,2160 W County Line Road,Jackson Twp,Ocean,NJ,Commercial,3.39,state file,3127200,12509000,15636200,922859,80,2020-12-15,,,3SSSC,2023,HC,34029717002,new,no,SAFSTOR COUNTY SELF STORAGE
 2004_825.01_34.01,43-59 Slater Dr&61-63 Atl,Elizabeth City,Union,NJ,Industrial,3.39,state file,10169900,2914800,13084700,2999971,22,2017-05-31,4725000,,,,,34039039801,retained,no,3 SLATER DRIVE
 0427_2106_1,8192 National Hwy,Pennsauken Twp,Camden,NJ,Commercial,3.38,state file,1014000,422400,1436400,300000,29,2023-02-01,4600000,,1SCB,,,34007610800,retained,no,AM TRANSPORTATION @ PENNSAUKEN IND PK 1
@@ -1333,7 +1333,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1515_1160_236,895 Towbin Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.01,state file,587000,2487000,3074000,195017,81,1979-09-25,21070,,"1SCB, 42160",1979,M1,34029715800,retained,no,895 TOWBIN AVENUE @ LAKEWOOD IND PK
 1515_1160.04_60,1750 Oak Street,Lakewood Twp,Ocean,NJ,Industrial,3.01,state file,587000,2893300,3480300,195017,83,2004-12-20,2200000,,"1SCB, 386638400",1970,M1,34029715800,retained,no,LENSER FILTRATION INC
 1515_1160.04_61,950 Airport Road,Lakewood Twp,Ocean,NJ,Industrial,3.01,state file,587000,663000,1250000,195017,53,2017-10-02,1250000,,1S-CB-B 10800,1970,M1,34029715800,retained,no,DALEMARK INDUSTRIES INC @ PINE STREET IND PK
-1515_1609_12,1885 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.01,state file,585000,2007100,2592100,194611,77,2021-11-02,5600000,,1SF,,M1,34029715001,retained,no,DISPERSION TECHNOLOGY INC @ LAKEWOOD IND CAMPUS
+1515_1609_12,1885 Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Industrial,3.01,state file,585000,2007100,2592100,194611,77,2025-12-30,7150000,,1SF,,M1,34029715001,retained,no,DISPERSION TECHNOLOGY INC @ LAKEWOOD IND CAMPUS
 0907_252_8.01,8 Breiderhoft Rd,Kearny Town,Hudson,NJ,Commercial,3,state file,1312300,2245600,3557900,437433,63,2021-08-20,37338924,,"4S 38,600SF",2020,,34017012800,partial,no,
 1335_1004_5,15 Highway 35,Neptune Twp,Monmouth,NJ,Commercial,3,state file,1246700,1363700,2610400,415567,52,2024-06-06,2550000,,ALDI,1996,,34025807700,partial,no,ALDI FOOD STORE
 1515_1160.01_232,745 Airport Road,Lakewood Twp,Ocean,NJ,Industrial,3,state file,585000,5132000,5717000,195000,90,2020-06-11,6250000,,"1SS-51,00051000",1970,M1,34029715800,retained,no,TEXTRON INC SPEIDEL DIV WAREHOUSE
@@ -1369,7 +1369,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1519_82.03_29,Maryland Ave,Manchester Twp,Ocean,NJ,Vacant land,2.92,state file,11700,,11700,4007,0,2010-12-20,,,,,PFAR,34029720105,retained,no,
 2004_825_40,R 101 Trumbull St,Elizabeth City,Union,NJ,Vacant land,2.92,state file,2187000,,2187000,750000,0,1986-02-14,60300,,,,,34039039801,retained,no,
 0108_505_28,Monterey Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,2.91,state file,3500,,3500,1203,0,2023-07-06,9000000,,OPEN SPACE,,,34001011702,retained,yes,
-0427_2106_2,1665 John Tipton Blvd,Pennsauken Twp,Camden,NJ,Industrial,2.91,state file,873000,5127000,6000000,299691,85,2021-12-15,6000000,,1SCB,,,34007610800,retained,no,1665 JOHN TIPTON BOULEVARD
+0427_2106_2,1665 John Tipton Blvd,Pennsauken Twp,Camden,NJ,Industrial,2.91,state file,873000,5127000,6000000,299691,85,2025-09-17,10000000,,1SCB,,,34007610800,retained,no,1665 JOHN TIPTON BOULEVARD
 1323_15_1,250-252 Beachway,Keansburg Boro,Monmouth,NJ,Vacant land,2.91,state file,1891500,,1891500,650000,0,2016-06-30,2250000,,COVE ON BAY(4A),,,34025801700,new,no,KEANSBURG MIXED INCOME & AFFORDABLE HOUSING
 1515_1160.12_263.03,36 Airport Road,Lakewood Twp,Ocean,NJ,Commercial,2.91,state file,1309500,1474400,2783900,450000,53,,,,4S-S-A 61914,2000,PS,34029715800,retained,no,36 AIRPORT ROAD
 1515_1609_1,Swarthmore Avenue,Lakewood Twp,Ocean,NJ,Commercial,2.91,state file,454000,15300,469300,156014,3,1986-12-09,23437,,,,M1,34029715001,retained,no,
@@ -1467,7 +1467,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0601_189.01_3,N Industrial Blvd,Bridgeton City,Cumberland,NJ,Vacant land,2.59,state file,51800,,51800,20000,0,1999-06-15,98115,,,,,34011020503,retained,yes,
 0714_52_4,679-705 Mayor Gibson,Newark City,Essex,NJ,Commercial,2.59,state file,2943400,2926000,5869400,1136141,50,2015-10-05,,,,2015,,34013008100,retained,no,COMMERCIAL BUILDING @ 679 705 BROAD STREET
 1102_13_36,1289 Princeton Ave,Ewing Twp,Mercer,NJ,Vacant land,2.59,state file,151500,,151500,58494,0,2022-12-02,1035000,,,,,34021001700; 34021003400,new,no,PAUL ROBESON CHARTER SCHOOL
-1213_597.01_4.01,3 Terminal Rd,New Brunswick City,Middlesex,NJ,Industrial,2.59,state file,566000,2960000,3526000,218871,84,2012-05-15,10,"nominal price, not a market sale",1S CC / IND'L,1950,,34023005500,retained,no,UNIVERSAL NUTRITION CORP @ NEW BRUNSWICK IND PK
+1213_597.01_4.01,3 Terminal Rd,New Brunswick City,Middlesex,NJ,Industrial,2.59,state file,566000,2960000,3526000,218871,84,2025-04-30,,,1S CC / IND'L,1950,,34023005500,retained,no,UNIVERSAL NUTRITION CORP @ NEW BRUNSWICK IND PK
 0108_404_6,116 East Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,2.58,state file,121900,,121900,47248,0,2019-07-11,90000,,,,,34001011702,retained,yes,
 0108_404_7,114 East Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,2.58,state file,122600,,122600,47519,0,1980-04-17,,,,,,34001011702,retained,yes,
 0614_2104_83,864 N Delsea Dr,Vineland City,Cumberland,NJ,Commercial,2.58,state file,88700,55700,144400,34436,39,2004-05-21,150000,,1S-CB-A-2UG,2003,,34011040901,new,no,
@@ -1524,7 +1524,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1219_55_1.02,580 Jernee Mill Road,Sayreville Boro,Middlesex,NJ,Commercial,2.45,state file,183000,57300,240300,74694,24,1999-12-20,,,MOB BLDG &FENCE,,,34023007103,new,no,AUTO EXCHANGE NJ
 1515_1160.04_42,1195 Route 70,Lakewood Twp,Ocean,NJ,Commercial,2.45,state file,1347500,4277200,5624700,550000,76,1998-06-26,1800000,,1SS 32497,1989,B5,34029715800,retained,no,
 1515_669_21,1430 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,2.45,state file,857500,780500,1638000,350000,48,2019-08-09,2001000,,1SCB 155415920,1989,B4,34029715001,retained,no,ENE GROUP
-2004_752_1,713-743 Amboy Ave,Elizabeth City,Union,NJ,Industrial,2.45,state file,7349900,100000,7449900,2999959,1,,,,,,,34039030600,new,no,
+2004_752_1,713-743 Amboy Ave,Elizabeth City,Union,NJ,Industrial,2.45,state file,7349900,100000,7449900,2999959,1,2025-08-21,22000000,,,,,34039030600,new,no,
 0907_242_26,411 Bergen Ave,Kearny Town,Hudson,NJ,Industrial,2.44,measured from map,514800,154800,669600,211157,23,1999-08-10,,,1SCB,,,34017012800,partial,no,FIORE DEMO & RECYCLING INC
 1515_189.03_211,1159 Ocean Avenue,Lakewood Twp,Ocean,NJ,Commercial,2.44,state file,1079000,503000,1582000,442213,32,1985-01-21,73230,,1SM 2075,1989,B4,34029715001,retained,no,SHURE A LINE AUTOMOTIVE INC
 2007_1404_12,56 Route 22,Hillside Twp,Union,NJ,Commercial,2.44,state file,540000,1309900,1849900,221311,71,1989-02-03,1800000,,CB & S 1S,1974,,34039032300,partial,no,ROUTE 22 NISSAN
@@ -1540,7 +1540,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1103_2137_1,110 Patterson Ave,Hamilton Twp,Mercer,NJ,Commercial,2.41,state file,147100,542100,689200,61025,79,2019-09-05,2,"nominal price, not a market sale",1SCB-TERM-5DORS,1965,,34021002701,new,no,
 0108_407_1,115 Fork Road,Egg Harbor Twp,Atlantic,NJ,Industrial,2.4,state file,180000,1039500,1219500,75000,85,2008-11-11,1125000,,WAREHOUSE,,,34001011702,retained,yes,BRADCO SUPPLY CORP
 0108_902_19,2619 Fire Road,Egg Harbor Twp,Atlantic,NJ,Commercial,2.4,state file,240000,72900,312900,100000,23,1995-07-01,823680,,WAREHOUSE/TOWER,,,34001011702,retained,yes,VERIZON WIRELESS PLEASANTVILLE #35277
-0415_13103_4,500 Davistown Road,Gloucester Twp,Camden,NJ,Industrial,2.4,state file,195500,712700,908200,81458,78,2024-05-03,4250000,,IND STR & TOWER,,,34007608210,new,no,NEW ENGLAND FIRE CAUSE & ORIGIN INC
+0415_13103_4,500 Davistown Road,Gloucester Twp,Camden,NJ,Industrial,2.4,state file,195500,712700,908200,81458,78,2025-06-11,4250000,,IND STR & TOWER,,,34007608210,new,no,NEW ENGLAND FIRE CAUSE & ORIGIN INC
 0714_134_10,Docks,Newark City,Essex,NJ,Commercial,2.4,state file,4238200,254900,4493100,1767758,6,2002-12-30,7050000,,2SB,2015,,34013008000,retained,no,
 1713_115_1,Chestnut St,Salem City,Salem,NJ,Vacant land,2.4,measured from map,1500,,1500,626,0,2011-01-26,300000,,,,,34033022100,retained,yes,
 0108_1114_44,113 Coolidge Avenue,Egg Harbor Twp,Atlantic,NJ,Vacant land,2.39,state file,47900,,47900,20042,0,1996-11-24,28000,,,1940,,34001011702,retained,yes,
@@ -1663,7 +1663,7 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 1102_21_11,120 Stokes Ave,Ewing Twp,Mercer,NJ,Vacant land,2.11,state file,63300,,63300,30000,0,2024-11-21,700000,,,,,34021003400,new,no,
 1216_427.01_2.01,995 High St.,Perth Amboy City,Middlesex,NJ,Vacant land,2.11,state file,266800,,266800,126445,0,,,,,,,34023004502,retained,no,PERTH AMBOY CITY
 1519_46_10.02,1 Hawks Way,Manchester Twp,Ocean,NJ,Vacant land,2.11,state file,364000,,364000,172512,0,2024-07-03,385000,,,,TC,34029720105,retained,no,
-0259_52_2.03,150 Wesley St,So Hackensack Twp,Bergen,NJ,Industrial,2.1,state file,1155000,5666800,6821800,550000,83,2011-11-01,,,1SBCB,1966,,34003036100,retained,no,INDUSTRIAL BUILDING @ 150 WESELY STREET
+0259_52_2.03,150 Wesley St,So Hackensack Twp,Bergen,NJ,Industrial,2.1,state file,1155000,5666800,6821800,550000,83,2025-12-17,14000000,,1SBCB,1966,,34003036100,retained,no,INDUSTRIAL BUILDING @ 150 WESELY STREET
 0259_54_2.02,100 Wesley St.,So Hackensack Twp,Bergen,NJ,Industrial,2.1,state file,1154500,7381800,8536300,550024,86,2012-07-20,4950000,,,1956,,34003036100,retained,no,STRANAHAN FOIL CO
 0717_1602_20,145 Park Street,Orange City Twp,Essex,NJ,Commercial,2.1,state file,600000,900000,1500000,285510,60,1985-11-06,250000,,WHSE/2 UNITS,,,34013018300,retained,no,145 PARK STREET
 0717_2901_1,119 Hill Street,Orange City Twp,Essex,NJ,Industrial,2.1,state file,1000000,2477600,3477600,476190,71,2022-09-01,24600000,,LT.MANUF/WHSE,1980,,34013018600,retained,no,119 HILL STREET @ ORANGE COMMONS INDUSTRIAL PARK
@@ -1725,8 +1725,8 @@ parcel_id,address,town,county,state,recorded_use,acres,acres_basis,land_value,bu
 0714_1880_20,87-105 1st St,Newark City,Essex,NJ,Industrial,2.01,state file,673200,440300,1113500,335510,40,1982-07-22,45000,,5SRC,,,34013001000,partial,no,
 1102_12_1,1605 Calhoun St,Ewing Twp,Mercer,NJ,Commercial,2.01,state file,400000,53400,453400,199134,12,2017-04-24,510000,,1S CB,,,34021003400,new,no,
 1608_1901_2,85-89 5th Ave,Paterson City,Passaic,NJ,Industrial,2.01,state file,1006200,793800,1800000,500597,44,1977-05-19,,,2 B,,,34031180900,new,no,EDWARD B DELEO CO INC @ 85TH AVENUE COMPLEX
-1608_2004_1,185-199 6th Ave,Paterson City,Passaic,NJ,Industrial,2.01,state file,875600,2624400,3500000,435622,75,2002-03-20,100000,,"4 B L,9",,,34031180900,new,no,185 199 6TH AVENUE
-0108_405_4,111 East Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,2,state file,150000,473000,623000,75000,76,2006-12-07,1100000,,WAREHOUSE,,,34001011702,retained,yes,ANASTASIA BRAND CO @ OFFSHORE COMMERCIAL PK
+1608_2004_1,185-199 6th Ave,Paterson City,Passaic,NJ,Industrial,2.01,state file,875600,2624400,3500000,435622,75,2025-01-17,6000000,,"4 B L,9",,,34031180900,new,no,185 199 6TH AVENUE
+0108_405_4,111 East Parkway Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,2,state file,150000,473000,623000,75000,76,2026-06-29,,,WAREHOUSE,,,34001011702,retained,yes,ANASTASIA BRAND CO @ OFFSHORE COMMERCIAL PK
 0108_406_3,302 Commerce Drive,Egg Harbor Twp,Atlantic,NJ,Vacant land,2,state file,95000,,95000,47500,0,1980-04-17,,,,,,34001011702,retained,yes,
 0108_406_7,8 Canale Drive,Egg Harbor Twp,Atlantic,NJ,Industrial,2,state file,150000,925700,1075700,75000,86,2023-06-22,1568000,,WAREHOUSE,,,34001011702,retained,yes,IRELAND COFFEE & TEA INC @ OFFSHORE COMMERCIAL PK
 0108_704_12,6728 Delilah Road,Egg Harbor Twp,Atlantic,NJ,Vacant land,2,state file,160000,,160000,80000,0,2024-08-26,,,,,,34001011702,retained,yes,

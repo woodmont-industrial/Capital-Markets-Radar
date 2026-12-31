@@ -30,5 +30,5 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 127-143 E 7th St | Paterson City | Commercial | 2.1 | $1,506,200 | 9% | 2019-05-22 | $837,900 | new | 1608_1805_2 |
 | 98-124 6th Ave | Paterson City | Industrial | 2.07 | $2,690,900 | 57% | 2011-04-12 | $2,300,000 | new | 1608_1905_1 |
 | 85-89 5th Ave | Paterson City | Industrial | 2.01 | $1,800,000 | 44% | 1977-05-19 |  | new | 1608_1901_2 |
-| 185-199 6th Ave | Paterson City | Industrial | 2.01 | $3,500,000 | 75% | 2002-03-20 | $100,000 | new | 1608_2004_1 |
+| 185-199 6th Ave | Paterson City | Industrial | 2.01 | $3,500,000 | 75% | 2025-01-17 | $6,000,000 | new | 1608_2004_1 |
 | 68-92 E 15th St | Paterson City | Commercial | 2 | $2,584,000 | 31% | 2022-07-27 | $4,750,000 | new | 1608_2103_1 |

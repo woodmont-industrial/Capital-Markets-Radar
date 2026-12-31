@@ -18,14 +18,14 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | Route 46 Hm | Teterboro Boro | Vacant land | 9.66 | $8,211,000 | 0% | 2018-11-02 | $52,071,000 | retained | 0262_202_4.08 |
 | 300 North St. | Teterboro Boro | Industrial | 9.5 | $19,759,300 | 65% | 2019-11-25 |  | retained | 0262_303_12 |
 | 30 Wesley St | So Hackensack Twp | Industrial | 8.85 | $38,798,100 | 87% | 2017-06-09 | $26,800,000 | retained | 0259_40_1.01 |
-| 333 North St | Teterboro Boro | Industrial | 8.51 | $30,476,100 | 80% | 2023-01-31 | $35,500,000 | retained | 0262_304_2 |
+| 333 North St | Teterboro Boro | Industrial | 8.51 | $30,476,100 | 80% | 2025-07-23 | $74,500,000 | retained | 0262_304_2 |
 | 100 Hollister Road | Teterboro Boro | Industrial | 8.35 | $24,572,100 | 75% | 2018-10-01 | $31,114,770 | retained | 0262_307_2 |
 | 111 Central Ave. | Teterboro Boro | Industrial | 8.27 | $30,563,300 | 80% | 2023-07-06 | $36,200,000 | retained | 0262_307_29 |
 | Route 46 Hm | Teterboro Boro | Vacant land | 7.89 | $6,706,500 | 0% | 2017-07-06 | $35,500,000 | retained | 0262_202_4.09 |
 | 194-210 So River St | Hackensack City | Industrial | 7.68 | $5,608,600 | 9% | 2020-09-10 |  | partial | 0223_39.08_1 |
 | 45 E. Wesley St. | So Hackensack Twp | Industrial | 7.4 | $27,010,200 | 86% | 2005-08-23 | $842,500 | retained | 0259_33.01_8 |
 | 101 E Broadway | Hackensack City | Commercial | 7 | $11,500,000 | 42% | 2002-12-20 | nominal | partial | 0223_39.09_22.02 |
-| Industrial Ave | Teterboro Boro | Industrial | 6.89 | $16,376,000 | 69% | 2017-10-13 | $16,150,000 | retained | 0262_201_8 |
+| Industrial Ave | Teterboro Boro | Industrial | 6.89 | $16,376,000 | 69% | 2025-11-06 | $51,700,000 | retained | 0262_201_8 |
 | 290 River Dr | Garfield City | Industrial | 6.83 | $999,500 | 9% | 2022-04-28 | $925,000 | retained | 0221_50.01_1 |
 | 19 Wesley St | So Hackensack Twp | Industrial | 6.6 | $21,504,500 | 83% |  |  | retained | 0259_32_1 |
 | 450 Huyler St. | So Hackensack Twp | Industrial | 6.05 | $18,290,900 | 82% | 2000-10-24 | $10,000 | retained | 0259_23.01_2.01 |
@@ -69,7 +69,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | North Street | Teterboro Boro | Industrial | 2.27 | $4,178,900 | 61% | 2006-05-11 | $5,265,000 | retained | 0262_307_12 |
 | 330 Phillips Avenue | So Hackensack Twp | Industrial | 2.23 | $5,263,500 | 59% | 1995-08-14 |  | retained | 0259_1.02_4 |
 | 13 Division St. | Fairview Boro | Industrial | 2.13 | $8,625,300 | 88% | 2020-12-07 | $8,860,000 | retained | 0218_501_13 |
-| 150 Wesley St | So Hackensack Twp | Industrial | 2.1 | $6,821,800 | 83% | 2011-11-01 |  | retained | 0259_52_2.03 |
+| 150 Wesley St | So Hackensack Twp | Industrial | 2.1 | $6,821,800 | 83% | 2025-12-17 | $14,000,000 | retained | 0259_52_2.03 |
 | 100 Wesley St. | So Hackensack Twp | Industrial | 2.1 | $8,536,300 | 86% | 2012-07-20 | $4,950,000 | retained | 0259_54_2.02 |
 | Route 46 Hm | Teterboro Boro | Vacant land | 2.06 | $1,751,000 | 0% | 2018-11-02 | $5,805,000 | retained | 0262_202_4.10 |
 | 127 Bergen Blvd | Fairview Boro | Commercial | 2.04 | $2,304,200 | 25% | 1992-12-25 |  | retained | 0218_605_3 |

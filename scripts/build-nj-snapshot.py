@@ -3,7 +3,8 @@
 
 Same fields, geometry and precision the live search requests. The browser compares the state's own
 "data last edited" stamp with the one saved here and says so when the state has published newer data.
-Run again when that happens: python3 scripts/build-nj-snapshot.py
+A scheduled job runs this with --if-newer: it records that it looked, and rebuilds only when the state has newer data.
+Each rebuild also records what changed, for the files AI assistants read.
 """
 import datetime as dt, json, pathlib, sys, time, urllib.parse, urllib.request
 from shapely.geometry import shape
@@ -52,11 +53,33 @@ def wet_share(s):
         return round(100*cover.intersection(s).area/s.area) if cover else 0
     except Exception: return None
 
+def load_saved():
+    """The copy already in the repository, by parcel ID."""
+    if not (OUT/'index.json').exists(): return None,{}
+    index=json.loads((OUT/'index.json').read_text()); rows={}
+    for c in index['counties'].values():
+        for r in json.loads((OUT/c['file']).read_text())['rows']: rows[r[index['fields'].index('PAMS_PIN')]]=dict(zip(index['fields'],r))
+    return index,rows
+
+def compare(old,new,minimum=2):
+    """Facts a person would act on: parcels that became or stopped being industrial, and newly recorded deeds."""
+    big=lambda p:(p.get('CALC_ACRE') or 0)>=minimum
+    brief=lambda p:{k:p.get(k) for k in ('PAMS_PIN','PROP_LOC','MUN_NAME','COUNTY','CALC_ACRE','DEED_DATE','SALE_PRICE')}
+    size=lambda items:sorted(items,key=lambda p:(-(p['CALC_ACRE'] or 0),p['PAMS_PIN']))
+    added=[brief(p) for k,p in new.items() if k not in old and big(p)]; gone=[brief(p) for k,p in old.items() if k not in new and big(p)]
+    deeds=[{**brief(p),'previousDeedDate':old[k].get('DEED_DATE')} for k,p in new.items() if k in old and big(p) and p.get('DEED_DATE') and p['DEED_DATE']!=old[k].get('DEED_DATE')]
+    return {'minimumAcres':minimum,'counts':{'added':len(added),'removed':len(gone),'newDeeds':len(deeds)},'added':size(added)[:150],'removed':size(gone)[:150],'newDeeds':size(deeds)[:150]}
+
 def main():
+    today=dt.date.today().isoformat(); before,old=load_saved()
     edited=get(URL,f='json')['editingInfo']['dataLastEditDate']
+    if before and '--if-newer' in sys.argv and edited<=before['stateDataEdited']:
+        (OUT/'status.json').write_text(json.dumps({'lastChecked':today,'stateDataEdited':edited,'result':'nothing newer'},indent=1)+'\n')
+        print('The state has published nothing newer.'); return
     total=get(URL+'/query',f='json',where=WHERE,returnCountOnly='true')['count']
     features=list(pages(URL,1000,'OBJECTID ASC',where=WHERE,outFields=','.join(FIELDS),geometryPrecision='5',maxAllowableOffset='0.00002'))
     if len(features)!=total or len({f['properties']['OBJECTID'] for f in features})!=total: sys.exit(f'Expected {total} parcels, received {len(features)}. Nothing was written.')
+    if before and total<before['count']*.9: sys.exit(f"{total} parcels is far below the saved {before['count']}. Nothing was written; check the source.")
     fills=[(make_valid(shape(f['geometry'])),f['properties']) for f in pages(LANDFILL,500,'OBJECTID ASC',where='1=1',outFields='*') if f.get('geometry')]
     tree=STRtree([g for g,_ in fills]); counties={}; flagged=0; empty=0
     large=[f for f in features if f.get('geometry') and (f['properties']['CALC_ACRE'] or 0)>=WETLAND_MIN_ACRES]
@@ -76,11 +99,17 @@ def main():
         b=s.bounds; c=counties.setdefault(p['COUNTY'].title(),{'bounds':[180,90,-180,-90],'rows':[]}); c['rows'].append(row)
         c['bounds']=[min(c['bounds'][0],b[0]),min(c['bounds'][1],b[1]),max(c['bounds'][2],b[2]),max(c['bounds'][3],b[3])]
     OUT.mkdir(parents=True,exist_ok=True); index={}
+    history=json.loads((OUT/'changes.json').read_text())['updates'] if (OUT/'changes.json').exists() else []
+    if before and edited>before['stateDataEdited']:
+        fresh={r[FIELDS.index('PAMS_PIN')]:dict(zip(FIELDS,r)) for c in counties.values() for r in c['rows']}
+        history=[{'savedAt':today,'stateDataEdited':edited,'previousStateDataEdited':before['stateDataEdited'],**compare(old,fresh)}]+history[:7]
+    (OUT/'changes.json').write_text(json.dumps({'updates':history},separators=(',',':'))+'\n')
+    (OUT/'status.json').write_text(json.dumps({'lastChecked':today,'stateDataEdited':edited,'result':'updated' if before and edited>before['stateDataEdited'] else 'saved'},indent=1)+'\n')
     for name,c in sorted(counties.items()):
         file=name.lower().replace(' ','-')+'.json'
         (OUT/file).write_text(json.dumps({'rows':c['rows']},separators=(',',':'))+'\n')
         index[name]={'file':file,'count':len(c['rows']),'bounds':[round(v,5) for v in c['bounds']]}
-    (OUT/'index.json').write_text(json.dumps({'format':'RadarNJIndustrialSnapshot','version':1,'source':URL,'where':WHERE,'savedAt':dt.date.today().isoformat(),'stateDataEdited':edited,'landfillSource':LANDFILL,'landfillRule':'at least half of the parcel lies inside a state-mapped landfill','count':total-empty,'withoutGeometry':empty,'landfillParcels':flagged,'fields':FIELDS+['LANDFILL_NAME','WETLAND_PCT','rings'],'wetlandSource':WETLAND,'wetlandRule':'percent of the parcel mapped as wetland or water in the 2015 state land-use map; parcels of 10+ acres only','wetlandChecked':len(large)-missed,'mostlyWet':sum((v or 0)>=50 for v in wet.values()),'scale':SCALE,'counties':index},indent=1)+'\n')
+    (OUT/'index.json').write_text(json.dumps({'format':'RadarNJIndustrialSnapshot','version':1,'source':URL,'where':WHERE,'savedAt':today,'stateDataEdited':edited,'landfillSource':LANDFILL,'landfillRule':'at least half of the parcel lies inside a state-mapped landfill','count':total-empty,'withoutGeometry':empty,'landfillParcels':flagged,'fields':FIELDS+['LANDFILL_NAME','WETLAND_PCT','rings'],'wetlandSource':WETLAND,'wetlandRule':'percent of the parcel mapped as wetland or water in the 2015 state land-use map; parcels of 10+ acres only','wetlandChecked':len(large)-missed,'mostlyWet':sum((v or 0)>=50 for v in wet.values()),'scale':SCALE,'counties':index},indent=1)+'\n')
     print(len(large),'checked for wetlands,',missed,'missed,',sum((v or 0)>=50 for v in wet.values()),'mostly wet;',total,'parcels,',empty,'without geometry,',flagged,'on landfills, state data edited',dt.datetime.fromtimestamp(edited/1000,dt.timezone.utc).date())
 
 if __name__=='__main__': main()

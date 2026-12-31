@@ -22,7 +22,7 @@ Recorded as industrial, largest first. 634 match; showing 50.
 | 2321 Industrial Way | Vineland City | Cumberland | Industrial | 46.22 | $21,635,400 | 89% | 2015-10-21 |  | new | 0614_1003_11.01 |
 | 800 Airport Road | Lakewood Twp | Ocean | Industrial | 42.09 | $15,242,300 | 53% | 1998-07-15 | $5,800,000 | retained | 1515_1160_269 |
 | Billingsport Rd | Paulsboro Boro | Gloucester | Industrial | 40.25 | $23,000,000 | 87% |  |  | new | 0814_56.02_25 |
-| Smith St | Woodbridge Twp | Middlesex | Industrial | 39.91 | $9,034,900 | 72% | 2024-01-09 | $50,000 | retained | 1225_25_1.01 |
+| Smith St | Woodbridge Twp | Middlesex | Industrial | 39.91 | $9,034,900 | 72% | 2025-07-02 |  | retained | 1225_25_1.01 |
 | 101-271 Trumbull St | Elizabeth City | Union | Industrial | 39.64 | $74,949,400 | 1% | 1993-12-30 | $1,650,000 | retained | 2004_825_39 |
 | 381 Maurer Rd. | Perth Amboy City | Middlesex | Industrial | 39.14 | $24,886,800 | 37% | 2012-07-26 | $179,500,000 | retained | 1216_462_1 |
 | 2554 N Delsea Dr | Vineland City | Cumberland | Industrial | 38.1 | $1,375,000 | 26% | 1990-11-30 |  | new | 0614_604_14 |
@@ -84,7 +84,7 @@ Industrial parcels of 4+ acres where buildings are 25% or less of assessed value
 | 1441 Chestnut Ave | Hillside Twp | Union | Industrial | 17.49 | $3,743,700 | 17% | 2015-11-12 | $15,000,000 | partial | 2007_302_2 |
 | 2617 N Mill Rd | Vineland City | Cumberland | Industrial | 16.43 | $575,100 | 0% | 2022-01-03 | $25,850,000 | new | 0614_604_1.01 |
 | 9101 Tonnelle Ave | North Bergen Twp | Hudson | Industrial | 14 | $18,400,700 | 6% | 2005-09-28 | nominal | retained | 0908_460.01_5 |
-| 1190 State St. | Perth Amboy City | Middlesex | Industrial | 13.24 | $813,300 | 19% | 2009-09-18 | $5,100,000 | retained | 1216_430_1.03 |
+| 1190 State St. | Perth Amboy City | Middlesex | Industrial | 13.24 | $813,300 | 19% | 2025-07-22 | $9,250,000 | retained | 1216_430_1.03 |
 | 200 Jersey Ave | New Brunswick City | Middlesex | Industrial | 11.38 | $1,900,000 | 4% | 2023-05-30 |  | retained | 1213_242_5.06 |
 | 920 High St. | Perth Amboy City | Middlesex | Industrial | 11.08 | $5,227,800 | 21% | 2009-03-19 |  | retained | 1216_425_1.01 |
 | 64-138 Atalanta Plaza | Elizabeth City | Union | Industrial | 10.76 | $36,169,200 | 14% | 2011-03-11 |  | retained | 2004_825_36 |
@@ -112,7 +112,7 @@ Industrial parcels of 4+ acres where buildings are 25% or less of assessed value
 | 750 Jersey Ave | New Brunswick City | Middlesex | Industrial | 5.78 | $1,067,000 | 0% | 2020-05-06 |  | retained | 1213_598_3.04 |
 | 675 Jersey Ave | New Brunswick City | Middlesex | Industrial | 5.77 | $7,250,000 | 1% | 2024-05-24 |  | retained | 1213_597.05_2 |
 | 2-74 S Front St | Elizabeth City | Union | Industrial | 5.34 | $17,327,200 | 8% | 2015-05-22 |  | new | 2004_769_7 |
-| 1084 Brook Road | Lakewood Twp | Ocean | Industrial | 5.11 | $2,023,500 | 12% |  |  | retained | 1515_175_7.14 |
+| 1084 Brook Road | Lakewood Twp | Ocean | Industrial | 5.11 | $2,023,500 | 12% | 2025-10-03 | $5,000,000 | retained | 1515_175_7.14 |
 | 351 Roosevelt Ave | Carteret Boro | Middlesex | Industrial | 5.03 | $13,314,400 | 9% | 2020-04-07 | $4,000,000 | partial | 1201_304_5 |
 | 346-532 S Front St | Elizabeth City | Union | Industrial | 4.73 | $19,181,800 | 6% | 1997-06-19 | $1,050,000 | new | 2004_769_3 |
 | 125 Long Ave | Hillside Twp | Union | Industrial | 4.5 | $1,007,600 | 20% |  |  | partial | 2007_1110_16 |
@@ -120,7 +120,7 @@ Industrial parcels of 4+ acres where buildings are 25% or less of assessed value
 
 ## Industrial, no recorded deed in 20 years
 
-Industrial parcels of 4+ acres with a last deed before 2006-11-17. A missing date is left out, not counted as old. 98 match; showing 50.
+Industrial parcels of 4+ acres with a last deed before 2006-11-17. A missing date is left out, not counted as old. 92 match; showing 50.
 
 | Address | Town | County | Use | Acres | Assessed total | Building share | Last deed | Deed price | OZ vs 2018 | Parcel ID |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -151,7 +151,6 @@ Industrial parcels of 4+ acres with a last deed before 2006-11-17. A missing dat
 | 747 Vassar Avenue | Lakewood Twp | Ocean | Industrial | 11 | $7,652,300 | 72% | 2005-06-20 |  | retained | 1515_1601_1.01 |
 | 775 Vassar Avenue | Lakewood Twp | Ocean | Industrial | 10.61 | $5,060,200 | 59% | 1989-02-22 |  | retained | 1515_1601_1 |
 | 8030 National Hwy | Pennsauken Twp | Camden | Industrial | 10.37 | $11,158,000 | 78% | 1994-04-26 | $3,350,000 | retained | 0427_2105_1 |
-| 20 Triangle Rd | New Brunswick City | Middlesex | Industrial | 10.29 | $254,300 | 39% | 1968-12-01 | $275,000 | retained | 1213_597.02_9 |
 | 1300 Suckle Hwy | Pennsauken Twp | Camden | Industrial | 10.13 | $5,236,000 | 57% | 2006-05-11 | $4,150,000 | retained | 0427_2103_1 |
 | 920 High St. | Perth Amboy City | Middlesex | Industrial | 9.99 | $5,068,400 | 26% | 2001-11-08 | $26,790,200 | retained | 1216_353_1.04 |
 | 620 Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 9.91 | $1,150,300 | 51% | 2002-05-03 | $830,000 | new | 1219_13_1.01 |
@@ -162,7 +161,6 @@ Industrial parcels of 4+ acres with a last deed before 2006-11-17. A missing dat
 | 1316 Almond Rd | Vineland City | Cumberland | Industrial | 9.43 | $318,400 | 69% | 2005-01-02 |  | new | 0614_2104_113 |
 | 710 Vassar Avenue | Lakewood Twp | Ocean | Industrial | 9.4 | $5,926,600 | 69% | 1984-07-19 |  | retained | 1515_1602_10 |
 | 2-72 Eighth St. | Passaic City | Passaic | Industrial | 9.23 | $5,966,400 | 54% | 2006-06-30 | $4,500,000 | retained | 1607_1024_54 |
-| 1910 Gallagher Dr | Vineland City | Cumberland | Industrial | 8.96 | $4,319,000 | 90% | 1988-12-14 |  | new | 0614_303_53 |
 | 2400 Industrial Way | Vineland City | Cumberland | Industrial | 8.94 | $2,862,600 | 81% | 2000-10-18 |  | new | 0614_1003_10 |
 | 2055 Demarco Dr | Vineland City | Cumberland | Industrial | 8.5 | $4,802,700 | 90% | 2003-07-10 |  | new | 0614_1005_13 |
 | 1-31 Jefferson St Etc. | Passaic City | Passaic | Industrial | 8.22 | $3,914,500 | 29% | 1993-02-23 | $1,500,000 | retained | 1607_1076_1 |
@@ -174,6 +172,8 @@ Industrial parcels of 4+ acres with a last deed before 2006-11-17. A missing dat
 | 3366 N Mill Rd | Vineland City | Cumberland | Industrial | 7.65 | $959,000 | 75% | 1998-01-29 | $450,000 | new | 0614_302_9 |
 | 8295 National Hwy | Pennsauken Twp | Camden | Industrial | 7.57 | $8,496,000 | 76% | 1998-04-21 |  | retained | 0427_1905_12 |
 | 180 N Mill Rd | Vineland City | Cumberland | Industrial | 7.5 | $370,600 | 8% | 2004-03-31 | $2,600,000 | new | 0614_2605_13 |
+| 45 E. Wesley St. | So Hackensack Twp | Bergen | Industrial | 7.4 | $27,010,200 | 86% | 2005-08-23 | $842,500 | retained | 0259_33.01_8 |
+| 1200 Paco Way | Lakewood Twp | Ocean | Industrial | 7.25 | $13,959,600 | 90% | 1996-01-01 |  | retained | 1515_1160.04_59 |
 
 ## Largest vacant parcels
 
@@ -260,7 +260,7 @@ Industrial parcels whose tract had no overlap with the 2018 Opportunity Zone map
 | 601 Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 19.97 | $13,650,300 | 87% |  |  | new | 1219_14_4.02 |
 | 215 N Mill Rd | Vineland City | Cumberland | Industrial | 18.23 | $4,545,700 | 68% | 2022-07-26 | $22,500,000 | new | 0614_2708_1.01 |
 | Off Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 17.76 | $1,095,000 | 7% |  |  | new | 1219_14_4.01 |
-| 500 University Court | Gloucester Twp | Camden | Industrial | 17.08 | $10,935,000 | 89% | 2014-03-04 | $8,100,000 | new | 0415_14002_2 |
+| 500 University Court | Gloucester Twp | Camden | Industrial | 17.08 | $10,935,000 | 89% | 2025-08-12 | $36,200,000 | new | 0415_14002_2 |
 | 3254 N Mill Rd | Vineland City | Cumberland | Industrial | 16.83 | $5,870,000 | 81% | 2020-12-22 | $21,950,000 | new | 0614_602_1 |
 | 2617 N Mill Rd | Vineland City | Cumberland | Industrial | 16.43 | $575,100 | 0% | 2022-01-03 | $25,850,000 | new | 0614_604_1.01 |
 | 2260 Industrial Way | Vineland City | Cumberland | Industrial | 16.33 | $8,521,000 | 88% | 2005-06-17 | $10,500,000 | new | 0614_1004_3 |
@@ -272,19 +272,19 @@ Industrial parcels whose tract had no overlap with the 2018 Opportunity Zone map
 | 2073 W Garden Rd | Vineland City | Cumberland | Industrial | 11.45 | $5,081,200 | 89% | 2024-02-23 |  | new | 0614_1005_2.01 |
 | 249 Cheesequake Road | Sayreville Boro | Middlesex | Industrial | 11.34 | $2,732,100 | 79% | 2019-02-01 | nominal | new | 1219_36_1 |
 | 100-210 Bayway | Elizabeth City | Union | Industrial | 11.14 | $61,319,600 | 50% | 2011-06-13 |  | new | 2004_749_1 |
-| 1776 S 2nd St | Piscataway Twp | Middlesex | Industrial | 10.97 | $12,360,000 | 55% | 2018-05-10 | $9,800,000 | new | 1217_202_42.02 |
+| 1776 S 2nd St | Piscataway Twp | Middlesex | Industrial | 10.97 | $12,360,000 | 55% | 2025-05-12 |  | new | 1217_202_42.02 |
 | 2621 Freddy Ln | Vineland City | Cumberland | Industrial | 10.95 | $7,830,100 | 87% | 2021-03-15 |  | new | 0614_604_6 |
 | 3546 N Mill Rd | Vineland City | Cumberland | Industrial | 10.44 | $1,019,200 | 64% | 2022-05-04 |  | new | 0614_302_6.01 |
-| 700 Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 10 | $1,160,400 | 53% | 2023-08-16 | $23,475,000 | new | 1219_13_1.04 |
+| 700 Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 10 | $1,160,400 | 53% | 2026-09-25 | $36,000,000 | new | 1219_13_1.04 |
 | 287 Cheesequake Road | Sayreville Boro | Middlesex | Industrial | 10 | $1,976,300 | 80% | 2007-12-17 | $850,000 | new | 1219_25_1.01 |
 | 620 Jernee Mill Road | Sayreville Boro | Middlesex | Industrial | 9.91 | $1,150,300 | 51% | 2002-05-03 | $830,000 | new | 1219_13_1.01 |
-| 775 N Orchard Rd | Vineland City | Cumberland | Industrial | 9.79 | $396,200 | 72% | 2012-03-24 |  | new | 0614_2104_122 |
+| 775 N Orchard Rd | Vineland City | Cumberland | Industrial | 9.79 | $396,200 | 72% | 2025-05-30 |  | new | 0614_2104_122 |
 | 1316 Almond Rd | Vineland City | Cumberland | Industrial | 9.43 | $318,400 | 69% | 2005-01-02 |  | new | 0614_2104_113 |
 | 2640 Freddy Ln | Vineland City | Cumberland | Industrial | 9.31 | $4,354,000 | 86% | 2024-07-24 | $4,596,500 | new | 0614_604_3.11 |
 | 530-614 Trenton Ave | Elizabeth City | Union | Industrial | 9.29 | $25,451,100 | 9% |  |  | new | 2004_525_5 |
 | 700-758 S Front St | Elizabeth City | Union | Industrial | 9.18 | $57,153,700 | 52% | 2017-09-28 | $17,000,000 | new | 2004_761_2.02 |
 | 1301 Almond Rd | Vineland City | Cumberland | Industrial | 9.12 | $226,800 | 1% | 2019-11-04 | nominal | new | 0614_2704_13 |
-| 1910 Gallagher Dr | Vineland City | Cumberland | Industrial | 8.96 | $4,319,000 | 90% | 1988-12-14 |  | new | 0614_303_53 |
+| 1910 Gallagher Dr | Vineland City | Cumberland | Industrial | 8.96 | $4,319,000 | 90% | 2024-12-23 | $4,200,000 | new | 0614_303_53 |
 | 2400 Industrial Way | Vineland City | Cumberland | Industrial | 8.94 | $2,862,600 | 81% | 2000-10-18 |  | new | 0614_1003_10 |
 | 2 Graphics Dr | Ewing Twp | Mercer | Industrial | 8.92 | $1,183,900 | 51% | 2021-12-30 | $4,250,000 | new | 1102_368_31 |
 | 1585 W Forest Grove Rd | Vineland City | Cumberland | Industrial | 8.8 | $10,848,600 | 95% | 2016-10-04 | nominal | new | 0614_604_3 |
