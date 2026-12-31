@@ -75,7 +75,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1100 Clematis Ave | Pleasantville City | Commercial | 7.6 | $3,817,000 | 70% | 2015-12-11 | nominal | retained | 0119_4_26.01 |
 | 2542 Fire Road | Egg Harbor Twp | Commercial | 7.57 | $2,678,300 | 76% | 2012-12-06 |  | retained | 0108_801_4 |
 | 6818 Delilah Road | Egg Harbor Twp | Vacant land | 7.4 | $306,000 | 0% | 2021-12-27 | $11,616,786 | retained | 0108_801_10 |
-| 206 West Parkway Drive | Egg Harbor Twp | Industrial | 7.3 | $2,700,000 | 80% | 2012-12-04 | $1,600,000 | retained | 0108_404_37 |
+| 206 West Parkway Drive | Egg Harbor Twp | Industrial | 7.3 | $2,700,000 | 80% | 2026-05-20 |  | retained | 0108_404_37 |
 | Lakes Bay-Ikes Creek | Pleasantville City | Vacant land | 7.27 | $9,800 | 0% | 1980-02-11 | $250,000 | retained | 0119_234_1 |
 | 6634 Delilah Road | Egg Harbor Twp | Commercial | 7.26 | $639,800 | 55% | 2015-12-30 | $755,000 | retained | 0108_701_6 |
 | 6548 Delilah Road | Egg Harbor Twp | Vacant land | 7.25 | $225,400 | 0% | 2005-09-20 | $2,300,000 | retained | 0108_401_7 |
@@ -132,7 +132,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 218 West Parkway Drive | Egg Harbor Twp | Vacant land | 4.23 | $237,900 | 0% | 2023-01-19 | $625,000 | retained | 0108_404_42 |
 | 23 Stafford Avenue | Egg Harbor Twp | Vacant land | 4.2 | $32,000 | 0% | 2019-03-08 | $60,000 | retained | 0108_1048_30 |
 | 6726 Delilah Road | Egg Harbor Twp | Commercial | 4.09 | $1,987,900 | 84% | 2003-09-26 | $1,800,000 | retained | 0108_704_10 |
-| 4 Canale Drive | Egg Harbor Twp | Industrial | 4 | $1,800,600 | 83% | 1998-06-09 | $2,100,000 | retained | 0108_406_5 |
+| 4 Canale Drive | Egg Harbor Twp | Industrial | 4 | $1,800,600 | 83% | 2026-10-05 | $4,775,000 | retained | 0108_406_5 |
 | Highgate Road | Egg Harbor Twp | Vacant land | 3.99 | $21,000 | 0% |  |  | retained | 0108_1504_2 |
 | 2546 Fire Road | Egg Harbor Twp | Commercial | 3.99 | $734,400 | 46% | 1997-12-24 | nominal | retained | 0108_801_3 |
 | 6821 Delilah Road | Egg Harbor Twp | Commercial | 3.97 | $1,550,000 | 57% | 2011-08-12 | $1,100,000 | retained | 0108_903_13 |
@@ -220,7 +220,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 6740 Washington Avenue | Egg Harbor Twp | Vacant land | 2.03 | $121,200 | 0% |  |  | retained | 0108_1048_115 |
 | 2675 Fire Road | Egg Harbor Twp | Commercial | 2.02 | $1,600,000 | 87% | 2015-06-25 | nominal | retained | 0108_902_22 |
 | 114 Fork Road | Egg Harbor Twp | Vacant land | 2.01 | $107,600 | 0% | 2021-04-09 | $159,000 | retained | 0108_411_1 |
-| 111 East Parkway Drive | Egg Harbor Twp | Industrial | 2 | $623,000 | 76% | 2006-12-07 | $1,100,000 | retained | 0108_405_4 |
+| 111 East Parkway Drive | Egg Harbor Twp | Industrial | 2 | $623,000 | 76% | 2026-06-29 |  | retained | 0108_405_4 |
 | 302 Commerce Drive | Egg Harbor Twp | Vacant land | 2 | $95,000 | 0% | 1980-04-17 |  | retained | 0108_406_3 |
 | 8 Canale Drive | Egg Harbor Twp | Industrial | 2 | $1,075,700 | 86% | 2023-06-22 | $1,568,000 | retained | 0108_406_7 |
 | 6728 Delilah Road | Egg Harbor Twp | Vacant land | 2 | $160,000 | 0% | 2024-08-26 |  | retained | 0108_704_12 |

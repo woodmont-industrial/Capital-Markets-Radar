@@ -1,0 +1,17 @@
+parcel_id,address,town,county,acres,acres_basis,land_value,building_value,total_assessed_value,building_share_of_value_pct,last_deed_date,last_deed_price,price_note,price_per_acre,building_description,year_built,wetland_or_water_pct,landfill,oz2_tract,lat,lon
+0511_479_76,900 North Shore Rd,Upper Twp,Cape May,289.19,state file,2362600,50000,2412600,2,2023-09-28,,,,PLANT,,61,,,39.28574,-74.63783
+0516_125_7,1585 De Hirsch Ave,Woodbine Boro,Cape May,62.32,state file,852500,197500,1050000,19,2015-02-24,,,,1S-CB,,1,,34009020500,39.21845,-74.78220
+0516_130_5,1592 De Hirsch Ave,Woodbine Boro,Cape May,8.06,state file,193400,5400,198800,3,2013-08-17,550000,,68238,1S-CB,,,,34009020500,39.22254,-74.77908
+0506_1434_18,3 Satt Blvd,Middle Twp,Cape May,6.02,state file,366100,1436000,1802100,80,1986-12-01,,,,SEASHORE FOOD,1983,,,,39.02287,-74.87417
+0514_189_1,505 W Oak Ave,Wildwood City,Cape May,2.85,state file,728000,385000,1113000,35,,,,,1S-CB,,,,,38.99587,-74.82102
+0516_71_1,808 De Hirsch Ave,Woodbine Boro,Cape May,1.98,state file,248500,1169500,1418000,82,2023-01-06,10000000,,5050505,"1S-B,1S-METAL",,,,,39.24009,-74.81119
+0514_89_4,670 W Montgomery Ave,Wildwood City,Cape May,1.72,state file,876600,135300,1011900,13,2017-08-02,400000,,232558,1S SS SHOP,,,,,38.99264,-74.82910
+0506_331_2,502 S Main St,Middle Twp,Cape May,1.58,state file,703000,440200,1143200,39,1974-08-05,,,,PRINTING BLDG,1938,,,,39.07501,-74.82684
+0514_169_5,3600 Park Blvd,Wildwood City,Cape May,0.63,measured from map,703500,433500,1137000,38,2004-05-05,169000,,268254,WAREHOUSE,1950,,,,38.99254,-74.81937
+0516_71_2,417 Madison Ave,Woodbine Boro,Cape May,0.63,state file,119900,156100,276000,57,2004-02-19,325000,,515873,"2S-CB,2S-CB,PB",,,,,39.24072,-74.81102
+0516_12_10,714 Washington Ave,Woodbine Boro,Cape May,0.52,state file,112500,108600,221100,49,1991-07-12,,,,1S-CB,,,,,39.23827,-74.81937
+0508_4505_2,4501-15 Simpson Ave,Ocean City City,Cape May,0.45,state file,355800,,355800,0,1983-10-03,,,,1S-M-4B,,,OCEAN CITY SANITARY LANDFILL,,39.23856,-74.62656
+0508_4505_3,4504-18 Haven Ave,Ocean City City,Cape May,0.45,state file,355800,21700,377500,6,1983-10-03,,,,3-1S-M,,,OCEAN CITY SANITARY LANDFILL,,39.23835,-74.62619
+0516_64_7,517 Adams Ave,Woodbine Boro,Cape May,0.35,state file,74700,10500,85200,12,2023-10-17,,,,1S-CB,,,,,39.24016,-74.81490
+0514_172_4,115 E Lincoln Ave,Wildwood City,Cape May,0.18,state file,165000,140200,305200,46,2026-08-04,500000,,2777778,2S-CB,1904,,,,38.98983,-74.81584
+0514_161_14,328 W Lincoln Ave,Wildwood City,Cape May,0.16,state file,135000,91900,226900,41,2022-01-21,300000,,1875000,1S-CB,1960,,,,38.99252,-74.82012

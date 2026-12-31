@@ -1,0 +1,66 @@
+name: Refresh data for AI assistants
+# Every weekday: ask New Jersey for newer parcels and sales, rebuild the files in ai/, test, and publish.
+# Commits only when the data changed, or once a week so "last checked" stays honest. A failed run changes nothing.
+on:
+  schedule:
+    - cron: '23 9 * * 1-5' # weekdays, 09:23 UTC, before the New Jersey workday
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: refresh-ai-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      # cryptography: npm test builds a throwaway contact vault.
+      - run: python -m pip install shapely cryptography
+      - run: npm ci
+      - name: Parcels, only when the state has newer data
+        run: python scripts/build-nj-snapshot.py --if-newer
+      - name: Industrial sales
+        run: python scripts/build-nj-sales.py
+      - name: Rebuild the files assistants read
+        run: node scripts/build-ai-feed.mjs
+      - name: Test before anything is saved
+        run: |
+          npm run build
+          npm test
+      - name: Commit only when something changed
+        id: commit
+        run: |
+          status=assets/data/nj-industrial/status.json
+          last=$(git show "HEAD:$status" | python -c "import json,sys;print(json.load(sys.stdin)['lastChecked'])")
+          age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          if git diff --quiet -- assets/data ":(exclude)$status" && [ "$age" -lt 7 ]; then
+            echo "Nothing new. Last recorded check was $age days ago."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/data/nj-industrial assets/data/nj-industrial-sales.json ai llms.txt
+          git commit -m 'Refresh New Jersey parcels and sales for AI assistants'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      # A commit made with this token does not start other workflows, so ask for the publish directly.
+      - name: Test in browsers and publish
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages-build.yml --ref main

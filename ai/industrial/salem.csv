@@ -1,0 +1,61 @@
+parcel_id,address,town,county,acres,acres_basis,land_value,building_value,total_assessed_value,building_share_of_value_pct,last_deed_date,last_deed_price,price_note,price_per_acre,building_description,year_built,wetland_or_water_pct,landfill,oz2_tract,lat,lon
+1702_185_1,600 Shell Rd,Carneys Point Township,Salem,1133.55,state file,5502000,7294500,12796500,57,,,,,WASTEWATER,,49,,,39.70166,-75.48861
+1709_301_1,67 Canal Rd,Pennsville Twp,Salem,412.7,state file,18101000,61899000,80000000,77,2015-04-09,,,,CHAMBERS WORKS,,3,,,39.69081,-75.49942
+1702_247_12.03,24 + 30 N Game Creek Rd,Carneys Point Township,Salem,150.6,state file,20571200,,20571200,0,2022-08-10,10,"nominal price, not a market sale",,,,34,,,39.69492,-75.44589
+1706_60_4,75-95 Mannington Mills Rd,Mannington Twp,Salem,126.3,state file,3400000,25444500,28844500,88,2019-11-18,,,,"75GHSE,95HS,CT",,33,,,39.58008,-75.45409
+1702_250_11,747 Courses Landing Road,Carneys Point Township,Salem,118.77,state file,37991400,,37991400,0,2020-10-29,,,,,,11,,,39.68579,-75.42924
+1705_26_4,Alloways Creek Neck Rd,Lower Alloway Creek Twp,Salem,115.49,measured from map,3169600,107728700,110898300,97,2000-08-21,51455964,,445545,67 BLDGS,,6,,,39.46728,-75.53884
+1709_4801_4,33 Industrial Park Rd,Pennsville Twp,Salem,113.56,state file,6128000,10053900,16181900,62,2013-05-29,,,,INDUSTRIAL BLDG,,43,,,39.62874,-75.53512
+1707_38_12,"70, 76 Porcupine Rd",Oldmans Twp,Salem,97.11,state file,8879000,3521000,12400000,28,2013-05-30,24000000,,247142,,,10,,,39.76711,-75.42262
+1707_29_5,2 Gateway Blvd,Oldmans Twp,Salem,68.75,state file,1207500,,1207500,0,2011-01-20,,,,LAND ASMT ONLY,,1,,,39.74477,-75.40900
+1706_2_20,Haines Neck Rd Rr,Mannington Twp,Salem,67,state file,53600,2200,55800,4,2015-04-09,,,,ALONG SALEM CRK,,75,,,39.66184,-75.42476
+1707_29_6.02,5 Gateway Blvd,Oldmans Twp,Salem,59.78,state file,1046200,,1046200,0,2023-10-09,35350000,,591335,LAND ASMT ONLY,,2,,,39.73718,-75.41367
+1707_40_7,243 Us Route 130,Oldmans Twp,Salem,51,state file,510000,10200000,10710000,95,2024-08-21,11000001,,215686,,,1,,,39.75903,-75.43409
+1702_252_6,742 Courses Landing Road,Carneys Point Township,Salem,50,state file,12504400,29359500,41863900,70,2004-03-26,,,,WAREHOUSE,2004,29,,,39.68514,-75.43694
+1707_28.01_64,3 Sorbello Road,Oldmans Twp,Salem,45.23,state file,3166100,,3166100,0,,,,,LAND ASMT ONLY,,4,,,39.73871,-75.39996
+1714_70_8.03,Bridgeton Road,Upper Pittsgrove Twp,Salem,43.98,state file,1134500,64700,1199200,5,2007-09-05,879680,,20002,SUBSTATION,2005,0,,,39.58566,-75.24986
+1702_250_3,970 Harding Highway,Carneys Point Township,Salem,41.27,state file,14017500,,14017500,0,2025-01-02,10,"nominal price, not a market sale",,,,7,,,39.68538,-75.42025
+1706_60_6,Mannington Mills Rd Rr,Mannington Twp,Salem,35.15,state file,965000,440000,1405000,31,,,,,,,39,,,39.58318,-75.45292
+1707_39_10,201 Us Route 130,Oldmans Twp,Salem,34,state file,281300,440300,721600,61,2013-02-01,825000,,24265,,,55,,,39.76047,-75.42967
+1711_3003_1,899 Landis Ave,Pittsgrove Twp,Salem,30.41,state file,136200,1613000,1749200,92,2020-12-30,1480000,,48668,1S-CB-B,,9,,,39.48342,-75.12041
+1707_29_6.03,7 Gateway Blvd,Oldmans Twp,Salem,30.1,state file,1505000,13178000,14683000,90,2015-09-22,,,,,,19,,,39.74038,-75.41709
+1707_28.01_66,2 Sorbello Road,Oldmans Twp,Salem,29.57,state file,443500,,443500,0,,,,,LAND ASMT PILOT,,24,,,39.74581,-75.40476
+1702_55_14,25 N Golfwood Ave,Carneys Point Township,Salem,29.05,state file,12985000,,12985000,0,2021-12-22,14840000,,510843,,,1,,,39.71401,-75.44615
+1709_4802_3,88 Industrial Park Rd,Pennsville Twp,Salem,27.54,state file,1210200,789800,2000000,39,2023-03-29,6500000,,236020,2SRC,,12,,,39.63663,-75.53899
+1702_185_1_C0001,500 Shell Rd,Carneys Point Township,Salem,26.64,state file,3996000,23622800,27618800,86,,,,,,,0,,,39.69465,-75.48589
+1707_29_6,1 Gateway Blvd,Oldmans Twp,Salem,22.39,state file,1567300,11742400,13309700,88,2024-06-26,28850000,,1288522,,,8,,,39.73953,-75.40758
+1707_29_6.01,3 Gateway Blvd,Oldmans Twp,Salem,21.39,state file,1497300,19152600,20649900,93,2026-08-31,126601493,,5918723,,,11,,,39.73984,-75.41005
+1707_45_5.01,Us Rte 130,Oldmans Twp,Salem,19.15,state file,42200,100,42300,0,2021-11-16,,,,,,9,,,39.75469,-75.44600
+1702_246_8.01,431 S Pennsville-Auburn R,Carneys Point Township,Salem,17.19,state file,340000,641000,981000,65,2014-07-10,260000,,15125,,1966,68,,,39.69050,-75.46782
+1707_28.01_63,1 Sorbello Road,Oldmans Twp,Salem,16.96,state file,1187200,,1187200,0,,,,,LAND ASMT ONLY,,1,,,39.73953,-75.40402
+1707_29_6.06,1 Industrial Way,Oldmans Twp,Salem,16.8,state file,1176000,9454100,10630100,89,2010-01-07,10,"nominal price, not a market sale",,,,0,,,39.73701,-75.40994
+1713_3_23,Griffith St,Salem City,Salem,16.38,state file,459500,4760500,5220000,91,2025-06-18,45000,,2747,GLASS FACTORY,1940,0,,,39.57601,-75.47112
+1707_29_6.10,9 Gateway Blvd,Oldmans Twp,Salem,16.13,state file,1129100,,1129100,0,2023-10-09,9163557,,568106,LAND ASMT ONLY,,11,,,39.73716,-75.41679
+1707_38_12.02,Porcupine Road,Oldmans Twp,Salem,15.18,state file,1138500,3361500,4500000,75,1999-04-23,,,,,,44,,,39.76477,-75.42500
+1707_45_5.04,Us Route 130,Oldmans Twp,Salem,14.52,state file,37500,100,37600,0,2024-06-26,1099,,76,REDEVL ZONE,,0,,,39.75354,-75.44989
+1707_39_21,56 Pennsgrv-Pedrktn Rd,Oldmans Twp,Salem,14.31,state file,100,,100,0,1983-02-10,,,,,,7,,,39.76049,-75.42597
+1713_10_1,45 Griffith St,Salem City,Salem,12.13,state file,353300,765900,1119200,68,2022-09-30,6435000,,530503,FACTORY,1940,0,,,39.57543,-75.47455
+1702_68_5.03,424 Harding Highway,Carneys Point Township,Salem,11.76,state file,1071400,,1071400,0,2017-06-22,220000,,18707,,,11,,,39.71276,-75.45255
+1707_45_5.06,Us Route 130,Oldmans Twp,Salem,11.52,state file,72600,100,72700,0,2021-11-16,,,,,,0,,,39.75444,-75.44863
+1702_29_4.01,399 N Virginia Ave,Carneys Point Township,Salem,7.63,state file,841500,3109000,3950500,79,2022-06-16,4000000,,524246,WISTAR EQUIP CO,,,,,39.74448,-75.45209
+1713_4_1,Griffith St,Salem City,Salem,7.23,state file,230800,4700,235500,2,2021-01-08,100,"nominal price, not a market sale",,FACTORY & LAND,,,,,39.57746,-75.47457
+1707_38_12.01,76 Porcupine Rd,Oldmans Twp,Salem,6.94,state file,517500,1982500,2500000,79,2001-02-28,3000000,,432277,,1969,,,,39.76355,-75.42100
+1707_38_1,177 Us Route 130,Oldmans Twp,Salem,6.46,state file,131900,382900,514800,74,2018-04-11,,,,1CB SS,1976,,,,39.76419,-75.42707
+1713_12_19,91 Griffith St,Salem City,Salem,6.24,state file,206000,3294000,3500000,94,2021-08-23,6500000,,1041667,,1940,,,,39.57438,-75.47066
+1707_37_5,30 Porcupine Rd,Oldmans Twp,Salem,5.8,state file,80600,148300,228900,65,,,,,F AL & STEEL,,,,,39.75963,-75.41845
+1713_46_5.01,23 S Front St,Salem City,Salem,5.36,state file,184300,759700,944000,80,2021-12-14,1070000,,199627,BB,1940,,,34033022100,39.57239,-75.47785
+1713_7_3,W Broadway & Front St,Salem City,Salem,5.14,state file,179300,1570400,1749700,90,2023-04-25,216800,,42179,FAC & WRHSE,1940,,,34033022100,39.57557,-75.47725
+1702_169_26,250 S Golfwood Ave,Carneys Point Township,Salem,5.1,state file,76500,10000,86500,12,,,,,,1968,,,,39.70264,-75.46366
+1707_37_3,32 Pennsgrv-Pedrktn Rd,Oldmans Twp,Salem,5.04,state file,79100,199600,278700,72,2022-12-23,,,,,1955,,,,39.76047,-75.42291
+1707_45_5.09,Us Route 130,Oldmans Twp,Salem,4.95,state file,5800,100,5900,2,2022-05-27,,,,,,,,,39.75303,-75.44585
+1707_45_5.07,Us Route 130,Oldmans Twp,Salem,4.72,measured from map,14700,100,14800,1,2021-11-15,,,,,,,,,39.75308,-75.45306
+1713_11_47,Griffith St,Salem City,Salem,3.9,state file,147500,52900,200400,26,2021-01-08,100,"nominal price, not a market sale",,BRK BLDG & LOT,1960,,,,39.57509,-75.47257
+1702_230_17,541 Harding Highway,Carneys Point Township,Salem,3.58,state file,426400,1798600,2225000,81,2022-01-17,2225000,,621508,WAREHOUSE,2000,,,,39.70379,-75.44075
+1713_47_1.01,Tilbury Road,Salem City,Salem,3.33,state file,133300,1233400,1366700,90,2005-02-18,,,,1SB&WAREHSE,1980,,,34033022100,39.57048,-75.48561
+1707_45_5.08,Us Route 130,Oldmans Twp,Salem,1.56,measured from map,7900,100,8000,1,,,,,,,,,,39.75389,-75.44949
+1707_39_17,Penns Grove-Pedricktwn Rd,Oldmans Twp,Salem,1.4,state file,100,,100,0,1983-02-10,,,,,,,,,39.76154,-75.42517
+1713_3_24,Griffith St,Salem City,Salem,1.34,state file,83500,100,83600,0,1980-06-25,,,,,,,,,39.57543,-75.47097
+1713_3_1,17-25 Fifth St,Salem City,Salem,1.02,state file,75500,121900,197400,62,,,,,BB PLANT & LOT,1960,,,,39.57675,-75.46904
+1707_45_5.03,Us Route 130,Oldmans Twp,Salem,0.9,state file,22000,1000,23000,4,2021-12-09,10000,,11111,WATER TOWER,,,,,39.75015,-75.44886
+1713_11_28,83 Griffith St,Salem City,Salem,0.41,measured from map,35900,189200,225100,84,2021-01-08,100,"nominal price, not a market sale",,B OFFICE,,,,,39.57531,-75.47209
+1706_65_1,Route 45,Mannington Twp,Salem,0.19,state file,20900,3700,24600,15,,,,,,,,,,39.58062,-75.46354

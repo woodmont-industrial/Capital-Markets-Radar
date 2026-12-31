@@ -23,7 +23,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 95 Sanford Ave | Kearny Town | Industrial | 3.58 | $754,200 | 69% | 2009-04-24 | $5,600,000 | partial | 0907_279_14.04 |
 | 1 Amity Street | Jersey City City | Industrial | 3.47 | $8,100,000 | 61% | 2006-10-31 | $10,400,000 | partial | 0906_13605_1 |
 | 60 Arlington Ave | Kearny Town | Industrial | 3.42 | $775,000 | 79% | 1981-05-15 |  | partial | 0907_226_13 |
-| Passaic Ave. | East Newark Boro | Industrial | 3.39 | $2,297,500 | 4% | 2021-03-09 | $6,900,000 | partial | 0902_17_1 |
+| Passaic Ave. | East Newark Boro | Industrial | 3.39 | $2,297,500 | 4% | 2025-05-02 |  | partial | 0902_17_1 |
 | 8 Breiderhoft Rd | Kearny Town | Commercial | 3 | $3,557,900 | 63% | 2021-08-20 | $37,338,924 | partial | 0907_252_8.01 |
 | 417 Communipaw Ave. | Jersey City City | Industrial | 2.82 | $25,468,500 | 0% | 2002-05-30 |  | retained | 0906_18901_23 |
 | 411 Bergen Ave | Kearny Town | Industrial | 2.44 | $669,600 | 23% | 1999-08-10 |  | partial | 0907_242_26 |

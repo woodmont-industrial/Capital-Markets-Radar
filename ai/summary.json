@@ -3,6 +3,13 @@
  "version": 1,
  "parcelDataAssembled": "2026-11-17",
  "designationRelease": "2026-11-05",
+ "statewideIndustrial": {
+  "parcels": 16433,
+  "fourPlusAcresUsable": 4239,
+  "stateDataLastUpdated": "2026-08-18",
+  "lastChecked": "2026-12-31",
+  "newestDeed": "2026-11-17"
+ },
  "newJersey": {
   "parcels": 1749,
   "acres": 18850,
@@ -12,7 +19,7 @@
   "vacant": 568,
   "commercial": 547,
   "designatedTracts": 130,
-  "withDeedDate": 1566,
+  "withDeedDate": 1568,
   "withZoningCode": 381
  },
  "florida": {

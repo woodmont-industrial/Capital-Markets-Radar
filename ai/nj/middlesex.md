@@ -17,7 +17,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 1200 State St | Perth Amboy City | Industrial | 52.97 | $39,125,900 | 46% | 2012-07-26 | $179,500,000 | retained | 1216_481_1 |
 | 4000 Bordentown Avenue | Sayreville Boro | Industrial | 47.57 | $12,000,000 | 75% | 2014-08-07 | $24,000,000 | new | 1219_14_1 |
 | Port Carteret Drive | Carteret Boro | Vacant land | 40.05 | $51,647,300 | 0% |  |  | partial | 1201_102_5.02 |
-| Smith St | Woodbridge Twp | Industrial | 39.91 | $9,034,900 | 72% | 2024-01-09 | $50,000 | retained | 1225_25_1.01 |
+| Smith St | Woodbridge Twp | Industrial | 39.91 | $9,034,900 | 72% | 2025-07-02 |  | retained | 1225_25_1.01 |
 | 381 Maurer Rd. | Perth Amboy City | Industrial | 39.14 | $24,886,800 | 37% | 2012-07-26 | $179,500,000 | retained | 1216_462_1 |
 | 400 Salt Meadow Road | Carteret Boro | Industrial | 37.15 | $23,683,100 | 0% | 2021-08-12 |  | partial | 1201_602_1.02 |
 | 380 Middlesex Ave. | Carteret Boro | Industrial | 36.09 | $168,548,983 | 62% | 2008-01-29 | $39,151,165 | partial | 1201_102_1 |
@@ -54,7 +54,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 650 Jernee Mill Road | Sayreville Boro | Industrial | 14.36 | $2,225,000 | 65% | 2000-03-02 | $420,914 | new | 1219_13_1.03 |
 | 400 Maurer Rd. | Perth Amboy City | Vacant land | 14.04 | $5,619,000 | 0% |  |  | retained | 1216_478.02_2 |
 | Garretson Tyrell La. | Perth Amboy City | Industrial | 13.81 | $11,756,900 | 53% | 2012-07-26 | $179,500,000 | retained | 1216_461_1 |
-| 1190 State St. | Perth Amboy City | Industrial | 13.24 | $813,300 | 19% | 2009-09-18 | $5,100,000 | retained | 1216_430_1.03 |
+| 1190 State St. | Perth Amboy City | Industrial | 13.24 | $813,300 | 19% | 2025-07-22 | $9,250,000 | retained | 1216_430_1.03 |
 | 801 Roosevelt Ave | Carteret Boro | Commercial | 13.05 | $29,961,000 | 38% | 2007-02-08 | nominal | partial | 1201_2903_1 |
 | Cutters Dock Rd | Woodbridge Twp | Vacant land | 12.33 | $123,300 | 0% |  |  | retained | 1225_523_3.03 |
 | 377 Roosevelt Ave | Carteret Boro | Industrial | 11.98 | $56,613,000 | 37% | 2012-03-13 | $15,728,684 | partial | 1201_404_3 |
@@ -63,15 +63,15 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 200 Jersey Ave | New Brunswick City | Industrial | 11.38 | $1,900,000 | 4% | 2023-05-30 |  | retained | 1213_242_5.06 |
 | 249 Cheesequake Road | Sayreville Boro | Industrial | 11.34 | $2,732,100 | 79% | 2019-02-01 | nominal | new | 1219_36_1 |
 | 920 High St. | Perth Amboy City | Industrial | 11.08 | $5,227,800 | 21% | 2009-03-19 |  | retained | 1216_425_1.01 |
-| 1776 S 2nd St | Piscataway Twp | Industrial | 10.97 | $12,360,000 | 55% | 2018-05-10 | $9,800,000 | new | 1217_202_42.02 |
+| 1776 S 2nd St | Piscataway Twp | Industrial | 10.97 | $12,360,000 | 55% | 2025-05-12 |  | new | 1217_202_42.02 |
 | 14 Van Dyke Ave | New Brunswick City | Industrial | 10.75 | $6,529,000 | 77% | 2011-06-29 |  | retained | 1213_596.01_9.20 |
 | 501 Jersey Ave | New Brunswick City | Industrial | 10.51 | $40,000,000 | 94% | 2021-06-23 |  | retained | 1213_596_7.06 |
-| 20 Triangle Rd | New Brunswick City | Industrial | 10.29 | $254,300 | 39% | 1968-12-01 | $275,000 | retained | 1213_597.02_9 |
+| 20 Triangle Rd | New Brunswick City | Industrial | 10.29 | $254,300 | 39% | 2025-10-17 |  | retained | 1213_597.02_9 |
 | Off Jernees Mill Road | Sayreville Boro | Vacant land | 10.13 | $76,000 | 0% |  |  | new | 1219_51.01_1 |
 | 100 So Washington Ave | Dunellen Boro | Commercial | 10.09 | $360,000 | 0% |  |  | new | 1203_85_1.01 |
 | Lafayette St | Carteret Boro | Industrial | 10.06 | $5,065,500 | 9% | 2016-02-01 | $20,645,654 | partial | 1201_604_4 |
 | 14 Terminal Rd | New Brunswick City | Industrial | 10 | $17,926,400 | 92% | 2011-05-12 |  | retained | 1213_597.03_2 |
-| 700 Jernee Mill Road | Sayreville Boro | Industrial | 10 | $1,160,400 | 53% | 2023-08-16 | $23,475,000 | new | 1219_13_1.04 |
+| 700 Jernee Mill Road | Sayreville Boro | Industrial | 10 | $1,160,400 | 53% | 2026-09-25 | $36,000,000 | new | 1219_13_1.04 |
 | 287 Cheesequake Road | Sayreville Boro | Industrial | 10 | $1,976,300 | 80% | 2007-12-17 | $850,000 | new | 1219_25_1.01 |
 | 920 High St. | Perth Amboy City | Industrial | 9.99 | $5,068,400 | 26% | 2001-11-08 | $26,790,200 | retained | 1216_353_1.04 |
 | 620 Jernee Mill Road | Sayreville Boro | Industrial | 9.91 | $1,150,300 | 51% | 2002-05-03 | $830,000 | new | 1219_13_1.01 |
@@ -94,7 +94,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 10 Van Dyke Ave | New Brunswick City | Industrial | 7.52 | $7,379,400 | 84% | 2023-09-12 |  | retained | 1213_596.01_9.09 |
 | 3143 Bordentown Avenue | Sayreville Boro | Industrial | 7.45 | $2,244,800 | 75% | 2018-02-28 | nominal | new | 1219_29.04_1.01 |
 | 541 Smith St. | Perth Amboy City | Industrial | 7.34 | $1,825,800 | 5% | 2015-07-10 | $7,100,000 | retained | 1216_90_4 |
-| 1 Buckingham Ave. | Perth Amboy City | Industrial | 7.23 | $29,500,000 | 62% | 2021-12-29 | $41,850,000 | retained | 1216_239_1 |
+| 1 Buckingham Ave. | Perth Amboy City | Industrial | 7.23 | $29,500,000 | 62% | 2026-01-29 | nominal | retained | 1216_239_1 |
 | 25 Van Dyke Ave | New Brunswick City | Industrial | 7.09 | $13,811,000 | 92% | 2020-01-24 |  | retained | 1213_596_7.04 |
 | Edwin St | Carteret Boro | Industrial | 6.89 | $14,221,500 | 35% | 2004-09-29 | $6,000,000 | partial | 1201_101_1 |
 | 300 Hartle Street | Sayreville Boro | Commercial | 6.88 | $90,200 | 13% | 2023-12-29 | $72,517 | new | 1219_59.02_1.08 |
@@ -104,7 +104,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 665 North Ave | Dunellen Boro | Industrial | 6.7 | $2,895,800 | 59% | 2018-11-15 | $3,500,000 | new | 1203_49_36.01 |
 | Paterson St. | Perth Amboy City | Vacant land | 6.67 | $875,000 | 0% | 2006-01-04 | $250,000 | retained | 1216_38_1 |
 | 750 Somerset St | New Brunswick City | Commercial | 6.6 | $3,770,200 | 61% | 2024-01-16 |  | retained | 1213_596.02_5.11 |
-| 12 Industrial Dr | New Brunswick City | Industrial | 6.6 | $4,560,300 | 75% | 2019-06-26 |  | retained | 1213_597.03_1 |
+| 12 Industrial Dr | New Brunswick City | Industrial | 6.6 | $4,560,300 | 75% | 2025-02-28 | $10,628,400 | retained | 1213_597.03_1 |
 | 975 High St. | Perth Amboy City | Industrial | 6.41 | $4,067,100 | 55% | 2013-05-22 | nominal | retained | 1216_426_3.06 |
 | 107 How Ln | New Brunswick City | Industrial | 6.4 | $12,500,000 | 9% | 2024-08-07 | $19,500,000 | retained | 1213_597_12.01 |
 | Prospect Pl | Middlesex Boro | Vacant land | 6.35 | $9,500 | 0% |  |  | retained | 1210_127_21 |
@@ -126,11 +126,11 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 6 Industrial Dr | New Brunswick City | Industrial | 5.2 | $1,994,200 | 51% | 1997-11-06 | $1,150,000 | retained | 1213_597.01_9.04 |
 | 401 Riverview Dr. | Perth Amboy City | Commercial | 5.1 | $2,364,500 | 37% | 2005-12-30 | $1,050,000 | retained | 1216_15_2 |
 | 351 Roosevelt Ave | Carteret Boro | Industrial | 5.03 | $13,314,400 | 9% | 2020-04-07 | $4,000,000 | partial | 1201_304_5 |
-| 594 Jersey Ave | New Brunswick City | Industrial | 4.98 | $6,800,000 | 87% | 2021-05-25 | $8,500,000 | retained | 1213_598_9.01 |
+| 594 Jersey Ave | New Brunswick City | Industrial | 4.98 | $6,800,000 | 87% | 2025-01-25 | $11,950,000 | retained | 1213_598_9.01 |
 | 15 Home News Row | New Brunswick City | Industrial | 4.87 | $6,061,200 | 85% | 1992-09-03 | $2,785,000 | retained | 1213_597.04_5 |
 | 233 Elm St. | Perth Amboy City | Industrial | 4.78 | $8,638,700 | 82% | 2005-07-08 | $13,670,000 | retained | 1216_40_1.03 |
 | 131 Jersey Ave | New Brunswick City | Commercial | 4.65 | $1,262,500 | 8% | 2021-05-06 |  | retained | 1213_243_27.01 |
-| 15 Industrial Dr | New Brunswick City | Industrial | 4.65 | $5,079,500 | 86% | 2010-12-01 | nominal | retained | 1213_597.02_7.01 |
+| 15 Industrial Dr | New Brunswick City | Industrial | 4.65 | $5,079,500 | 86% | 2025-04-30 |  | retained | 1213_597.02_7.01 |
 | 4470-80 Bordentown Avenue | Sayreville Boro | Commercial | 4.65 | $983,400 | 76% |  |  | new | 1219_10.04_2.49 |
 | Roosevelt Ave. | Carteret Boro | Vacant land | 4.63 | $2,580,000 | 0% |  |  | partial | 1201_700_1 |
 | 99 Jersey Ave | New Brunswick City | Industrial | 4.61 | $6,400,000 | 86% | 2021-03-04 | $7,875,000 | retained | 1213_243_25 |
@@ -150,7 +150,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 769 Jersey Ave | New Brunswick City | Industrial | 4.07 | $2,858,400 | 72% | 2009-12-08 |  | retained | 1213_597.06_13 |
 | 3310 Bordentown Ave | Old Bridge Twp | Commercial | 4.02 | $470,500 | 73% | 2020-02-28 | $1,295,000 | new | 1215_6017.11_1.11 |
 | 11 Industrial Dr | New Brunswick City | Industrial | 4 | $3,835,600 | 79% | 2007-08-22 | $3,900,000 | retained | 1213_597.02_6 |
-| 301 Hartle Street | Sayreville Boro | Industrial | 4 | $1,302,200 | 85% | 2022-01-26 | $5,968,000 | new | 1219_59.01_1.04 |
+| 301 Hartle Street | Sayreville Boro | Industrial | 4 | $1,302,200 | 85% | 2025-05-08 | $11,750,000 | new | 1219_59.01_1.04 |
 | 440 Florida Grove Rd. | Perth Amboy City | Industrial | 3.97 | $5,000,000 | 23% | 2023-06-22 | $36,000,000 | retained | 1216_93.02_1.02 |
 | 3145 Bordentown Avenue | Sayreville Boro | Commercial | 3.93 | $995,000 | 70% |  |  | new | 1219_29.04_2 |
 | 1281 State St | Perth Amboy City | Industrial | 3.86 | $1,653,400 | 7% | 2012-07-26 | $179,500,000 | retained | 1216_479_1 |
@@ -196,7 +196,7 @@ Source dates: parcel records assembled 2026-11-17. Assessed value is not a price
 | 444 Hartle Street | Sayreville Boro | Industrial | 2.61 | $639,200 | 76% | 2021-09-28 | $2,800,000 | new | 1219_59.02_1.07 |
 | 920 High St./Rear/Parker | Perth Amboy City | Industrial | 2.6 | $1,364,300 | 8% | 2001-11-08 | $26,790,200 | retained | 1216_426_3.08 |
 | 701 Hartle Street | Sayreville Boro | Industrial | 2.6 | $562,400 | 73% |  |  | new | 1219_60.06_3 |
-| 3 Terminal Rd | New Brunswick City | Industrial | 2.59 | $3,526,000 | 84% | 2012-05-15 | nominal | retained | 1213_597.01_4.01 |
+| 3 Terminal Rd | New Brunswick City | Industrial | 2.59 | $3,526,000 | 84% | 2025-04-30 |  | retained | 1213_597.01_4.01 |
 | 680 Somerset St | New Brunswick City | Commercial | 2.51 | $2,708,100 | 54% | 1996-08-01 |  | retained | 1213_596.02_5.10 |
 | 60 Grant Avenue | Carteret Boro | Industrial | 2.5 | $8,781,000 | 19% | 2002-05-10 | nominal | partial | 1201_5301_5 |
 | 990 Jersey Ave | New Brunswick City | Industrial | 2.47 | $2,384,700 | 77% | 2020-05-08 | $3,155,000 | retained | 1213_598_7 |
