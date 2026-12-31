@@ -114,27 +114,27 @@ Source: New Jersey Treasury SR1A sales files, newest published 2026-12-17. Indus
 
 ## Medians by county, arm's-length single-parcel sales only
 
-Sales recorded in the last two and a half years. Shown only with five or more sales.
+Sales recorded in the last two and a half years. Shown only with five or more sales. The number in brackets is how many sales that figure rests on.
 
 | County | Sales | Median price | Median $/building SF | Median $/acre |
 |---|---|---|---|---|
-| Essex | 47 | $2,200,000 | $236 | $3,780,488 |
-| Union | 46 | $1,837,500 | $260 | $4,310,345 |
-| Bergen | 43 | $2,000,000 | too few (3) | $4,673,913 |
-| Passaic | 32 | $1,945,000 | $119 | $4,108,527 |
-| Camden | 31 | $1,200,000 | $111 | $1,026,931 |
-| Hudson | 21 | $1,900,000 | $225 | $8,514,958 |
-| Burlington | 21 | $1,100,000 | $123 | $599,811 |
-| Morris | 20 | $5,650,000 |  | $1,522,634 |
-| Monmouth | 18 | $1,712,500 | too few (3) | $2,178,871 |
-| Middlesex | 15 | $4,100,000 | $371 | $2,399,598 |
-| Gloucester | 9 | $500,000 | $87 | $505,051 |
-| Somerset | 8 | $3,991,100 | too few (2) | $1,691,729 |
-| Ocean | 8 | $5,695,000 | $298 | $977,765 |
-| Atlantic | 7 | $1,100,000 | $91 | $593,750 |
-| Hunterdon | 7 | $1,530,000 | $201 | $214,008 |
-| Cumberland | 6 | $3,400,000 |  | $478,736 |
-| Sussex | 5 | $1,250,000 |  | too few (4) |
-| Warren | 5 | $1,075,000 | too few (2) | $981,013 |
+| Essex | 47 | $2,200,000 (47) | $236 (11) | $3,780,488 (45) |
+| Union | 46 | $1,837,500 (46) | $260 (8) | $4,310,345 (41) |
+| Bergen | 43 | $2,000,000 (43) | too few (3) | $4,673,913 (37) |
+| Passaic | 32 | $1,945,000 (32) | $119 (6) | $4,108,527 (31) |
+| Camden | 31 | $1,200,000 (31) | $111 (9) | $1,026,931 (22) |
+| Hudson | 21 | $1,900,000 (21) | $225 (11) | $8,514,958 (18) |
+| Burlington | 21 | $1,100,000 (21) | $123 (6) | $599,811 (20) |
+| Morris | 20 | $5,650,000 (20) |  | $1,522,634 (19) |
+| Monmouth | 18 | $1,712,500 (18) | too few (3) | $2,178,871 (16) |
+| Middlesex | 15 | $4,100,000 (15) | $371 (6) | $2,399,598 (13) |
+| Gloucester | 9 | $500,000 (9) | $87 (7) | $505,051 (5) |
+| Somerset | 8 | $3,991,100 (8) | too few (2) | $1,691,729 (7) |
+| Ocean | 8 | $5,695,000 (8) | $298 (7) | $977,765 (6) |
+| Atlantic | 7 | $1,100,000 (7) | $91 (6) | $593,750 (7) |
+| Hunterdon | 7 | $1,530,000 (7) | $201 (6) | $214,008 (7) |
+| Cumberland | 6 | $3,400,000 (6) |  | $478,736 (6) |
+| Sussex | 5 | $1,250,000 (5) |  | too few (4) |
+| Warren | 5 | $1,075,000 (5) | too few (2) | $981,013 (5) |
 | Mercer | 4 | too few (4) | too few (1) | too few (4) |
 | Cape May | 1 | too few (1) | too few (1) | too few (1) |
